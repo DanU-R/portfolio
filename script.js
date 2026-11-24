@@ -1,98 +1,181 @@
+/**
+ * Danu Ranggana Portfolio - Interactive & Kinetic Motion Script
+ * Features:
+ * - Magnetic Glowing Dual Cursor (Lerp follow & hover expand)
+ * - 3D Perspective Tilt Card with Dynamic Specular Glare
+ * - Scroll-linked Parallax, Rotations, Translations, and Orbital Gauge
+ * - Print Trigger for CV Mode
+ * - Smooth Section Highlighting on Dock Navigation
+ */
 
-    (function(){
-      var button=document.querySelector('.theme');
-      var nav=document.querySelector('.nav');
-      var menu=document.querySelector('.menu');
-      var systemLight=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;
-      document.body.classList.add(systemLight?'light-view':'dark-view');
-      button.setAttribute('aria-pressed',String(systemLight));
-      button.addEventListener('click',function(){
-        var isLight=document.body.classList.contains('light-view');
-        document.body.classList.toggle('light-view',!isLight);
-        document.body.classList.toggle('dark-view',isLight);
-        button.setAttribute('aria-pressed',String(isLight));
-      });
+(function () {
+  'use strict';
 
-      Array.prototype.forEach.call(document.querySelectorAll('[data-print]'),function(trigger){
-        trigger.addEventListener('click',function(){window.print()});
-      });
-      function closeMenu(){
-        nav.classList.remove('nav-open');
-        menu.setAttribute('aria-expanded','false');
-        menu.setAttribute('aria-label','Buka menu navigasi');
+  // 1. Download / Print CV Trigger
+  var printButtons = document.querySelectorAll('[data-print]');
+  printButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      window.print();
+    });
+  });
+
+  // 2. Custom Magnetic Glowing Cursor
+  (function initCursor() {
+    var dot = document.getElementById('cursor-dot');
+    var aura = document.getElementById('cursor-aura');
+    if (!dot || !aura) return;
+
+    var mouseX = window.innerWidth / 2;
+    var mouseY = window.innerHeight / 2;
+    var auraX = mouseX;
+    var auraY = mouseY;
+    var hasMoved = false;
+
+    window.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+      if (!hasMoved) {
+        dot.style.opacity = '1';
+        aura.style.opacity = '1';
+        hasMoved = true;
       }
-      menu.addEventListener('click',function(){
-        var open=nav.classList.toggle('nav-open');
-        menu.setAttribute('aria-expanded',String(open));
-        menu.setAttribute('aria-label',open?'Tutup menu navigasi':'Buka menu navigasi');
-      });
-      document.addEventListener('click',function(event){if(!nav.contains(event.target)){closeMenu()}});
-      document.addEventListener('keydown',function(event){if(event.key==='Escape'){closeMenu()}});
+    });
 
-      var links=Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-      var sections=links.map(function(link){return document.querySelector(link.getAttribute('href'))}).filter(Boolean);
-      function setActive(id){
-        links.forEach(function(link){link.classList.toggle('active',link.getAttribute('href')==='#'+id)});
-      }
-      links.forEach(function(link){
-        link.addEventListener('click',function(event){
-          var target=document.querySelector(link.getAttribute('href'));
-          if(!target){return}
-          event.preventDefault();
-          target.scrollIntoView({behavior:'smooth',block:'start'});
-          setActive(target.id);
-          closeMenu();
-        });
+    function loopAura() {
+      auraX += (mouseX - auraX) * 0.16;
+      auraY += (mouseY - auraY) * 0.16;
+      aura.style.left = auraX + 'px';
+      aura.style.top = auraY + 'px';
+      requestAnimationFrame(loopAura);
+    }
+    requestAnimationFrame(loopAura);
+
+    var interactiveSelectors = 'a, button, .tilt-card, .sticker, .sticker-chip, .btn-card-demo, .btn-card-code, input';
+    var interactives = document.querySelectorAll(interactiveSelectors);
+
+    interactives.forEach(function (el) {
+      el.addEventListener('mouseenter', function () {
+        document.body.classList.add('cursor-hover');
       });
-      document.querySelectorAll('.actions a[href^="#"]').forEach(function(link){
-        link.addEventListener('click',function(event){
-          var target=document.querySelector(link.getAttribute('href'));
-          if(!target){return}
-          event.preventDefault();
-          target.scrollIntoView({behavior:'smooth',block:'start'});
-          setActive(target.id);
-        });
+      el.addEventListener('mouseleave', function () {
+        document.body.classList.remove('cursor-hover');
       });
-      if('IntersectionObserver' in window){
-        var observer=new IntersectionObserver(function(entries){
-          var visible=entries.filter(function(entry){return entry.isIntersecting}).sort(function(a,b){return b.intersectionRatio-a.intersectionRatio})[0];
-          if(visible){setActive(visible.target.id)}
-        },{rootMargin:'-22% 0px -62% 0px',threshold:[0,.1,.3]});
-        sections.forEach(function(section){observer.observe(section)});
+    });
+  })();
+
+  // 3. 3D Perspective Tilt Cards with Dynamic Specular Glare
+  (function initTilt() {
+    var cards = document.querySelectorAll('.tilt-card');
+    cards.forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
+
+        var rotateX = ((y - centerY) / centerY) * -7;
+        var rotateY = ((x - centerX) / centerX) * 7;
+
+        card.style.transform = 'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) scale3d(1.02, 1.02, 1.02)';
+        card.style.setProperty('--mx', ((x / rect.width) * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', ((y / rect.height) * 100).toFixed(1) + '%');
+      });
+
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+      });
+    });
+  })();
+
+  // 4. Scroll-Linked Kinetics & Orbital Gauge
+  (function initScrollKinetics() {
+    var scrollProgress = document.getElementById('scroll-progress');
+    var rotatables = document.querySelectorAll('.scroll-rotate');
+    var translatables = document.querySelectorAll('.scroll-translate-x');
+    var scalables = document.querySelectorAll('.scroll-scale');
+    var parallaxes = document.querySelectorAll('.scroll-parallax');
+
+    function onScroll() {
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var scrollPercent = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+      var roundedPercent = Math.min(100, Math.max(0, Math.round(scrollPercent)));
+
+      // Orbital progress gauge
+      if (scrollProgress) {
+        scrollProgress.style.setProperty('--scroll', roundedPercent + '%');
+        scrollProgress.textContent = roundedPercent + '%';
       }
 
-      var projectCards=Array.prototype.slice.call(document.querySelectorAll('.project'));
-      function setProject(card,open){
-        card.classList.toggle('is-expanded',open);
-        var toggle=card.querySelector('.detail-toggle');
-        if(toggle){
-          toggle.setAttribute('aria-expanded',String(open));
-          var label=toggle.getAttribute('aria-label')||'Lihat detail proyek';
-          if(!toggle.dataset.openLabel){toggle.dataset.openLabel=label.replace(/^Lihat/i,'Tutup')}
-          if(!toggle.dataset.closedLabel){toggle.dataset.closedLabel=label}
-          toggle.setAttribute('aria-label',open?toggle.dataset.openLabel:toggle.dataset.closedLabel);
+      // Parallax text & backgrounds
+      parallaxes.forEach(function (el) {
+        var speed = parseFloat(el.getAttribute('data-speed') || '0.1');
+        el.style.transform = 'translateY(' + (scrollY * speed).toFixed(1) + 'px)';
+      });
+
+      // Rotating elements on scroll (preserving base degree)
+      rotatables.forEach(function (el) {
+        var speed = parseFloat(el.getAttribute('data-speed') || '0.1');
+        var styleAttr = el.getAttribute('style') || '';
+        var baseMatch = styleAttr.match(/--r:\s*([-\d.]+)deg/);
+        var baseDeg = baseMatch ? parseFloat(baseMatch[1]) : 0;
+        el.style.transform = 'rotate(' + (baseDeg + (scrollY * speed)).toFixed(1) + 'deg)';
+      });
+
+      // Translating hazard tapes & marquees
+      translatables.forEach(function (el) {
+        var speed = parseFloat(el.getAttribute('data-speed') || '0.5');
+        el.style.transform = 'translateX(' + (scrollY * speed).toFixed(1) + 'px)';
+      });
+
+      // Viewport visibility scale trigger
+      scalables.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        var isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+        if (isVisible) {
+          el.style.opacity = '1';
+        } else {
+          el.style.opacity = '0.5';
         }
-      }
-      projectCards.forEach(function(card){
-        var toggle=card.querySelector('.detail-toggle');
-        card.addEventListener('click',function(event){
-          if(event.target.closest('.detail-toggle')||event.target.closest('a')){return}
-          if(window.matchMedia('(hover: none)').matches){
-            setProject(card,!card.classList.contains('is-expanded'));
-          }
-        });
-        card.addEventListener('keydown',function(event){
-          if((event.key==='Enter'||event.key===' ')&&!event.target.closest('.detail-toggle')&&!event.target.closest('a')){
-            event.preventDefault();
-            setProject(card,!card.classList.contains('is-expanded'));
-          }
-        });
-        if(toggle){
-          toggle.addEventListener('click',function(event){
-            event.stopPropagation();
-            setProject(card,!card.classList.contains('is-expanded'));
-          });
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // 5. Navigation Dock Active Link Highlighting
+  (function initNavDock() {
+    var navLinks = document.querySelectorAll('.nav-dock-link');
+    var sections = Array.prototype.slice.call(navLinks).map(function (link) {
+      var href = link.getAttribute('href');
+      return href && href.startsWith('#') ? document.querySelector(href) : null;
+    }).filter(Boolean);
+
+    function updateActiveNav() {
+      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      var currentId = '';
+
+      sections.forEach(function (sec) {
+        var top = sec.offsetTop - 180;
+        var height = sec.offsetHeight;
+        if (scrollY >= top && scrollY < top + height) {
+          currentId = sec.getAttribute('id');
         }
       });
-    })();
-  
+
+      if (currentId) {
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+  })();
+
+})();

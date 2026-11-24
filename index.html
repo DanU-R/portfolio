@@ -1,77 +1,759 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark light" />
-  <title>Danu Ranggana · Web Developer</title>
-  <meta name="description" content="Fresh graduate S1 Teknik Informatika dengan IPK 3,53 (Dengan Pujian). Web development (PHP, Laravel, JavaScript) dan database (MySQL, PostgreSQL). Magang pengolahan data & IT support di BPS Pemalang." />
+  <meta name="color-scheme" content="dark" />
+  <title>Danu Ranggana | Web Developer</title>
+  <meta name="description"
+    content="Fresh graduate S1 Teknik Informatika (IPK 3.53). Web developer spesialisasi Laravel, Next.js, modern UI/UX, dan AI agents. Pemalang, Jawa Tengah." />
   <meta name="author" content="Danu Ranggana" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Danu Ranggana" />
-  <meta property="og:title" content="Danu Ranggana · Web Developer" />
-  <meta property="og:description" content="Fresh graduate S1 Teknik Informatika. Web development (PHP, Laravel, JavaScript) dan AI agent." />
+  <meta property="og:title" content="Danu Ranggana | Web Developer" />
+  <meta property="og:description"
+    content="Portfolio Danu Ranggana — Web Developer & Fresh Graduate S1 TI. Explore selected works, tech arsenal, dan background." />
   <meta property="og:image" content="og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Danu Ranggana — Web Developer" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="theme-color" content="#06121a" />
+  <meta name="theme-color" content="#0a0a0c" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
   <script src="script.js" defer></script>
 </head>
-<body>
-  <nav class="nav" aria-label="Navigasi utama">
-    <span class="seal" aria-hidden="true">丹 · 云</span>
-    <div class="nav-links" id="nav-links"><a class="active" href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
-    <div class="nav-tools"><button class="theme" type="button" aria-label="Ganti tampilan" title="Ganti tampilan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z"/><circle cx="12" cy="12" r="9"/></svg></button><button class="menu" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links"><span></span></button></div>
-  </nav>
 
-  <main>
-    <header class="cv-head">
-      <h1>Danu Ranggana</h1>
-      <p class="cv-tagline">Web Developer · Fresh Graduate S1 Teknik Informatika</p>
-      <p class="cv-contact">danuranggana9@gmail.com · +62 895-0192-7317 · linkedin.com/in/danuranggana · github.com/DanU-R · Pemalang, Jawa Tengah</p>
-    </header>
-    <section class="hero" id="home">
-      <div class="hero-art" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div>
-      <svg class="dragon-energy" viewBox="0 0 1440 790" preserveAspectRatio="none" aria-hidden="true"><path d="M488 152 C650 44 931 36 1168 116 S1380 214 1415 78"/><path d="M521 187 C710 89 968 102 1168 189 S1336 286 1432 233"/></svg>
-      <div class="data-stream" aria-hidden="true"><span>01001101 01110101 01110011 01100101 00100000 01000011 01101111 01100100 01100101</span><span>云 阙 10110 BUILD 01101 DEPLOY 11010</span></div>
-      <div class="code-hud" aria-hidden="true"><div class="command">$ git commit -m "udah fix kok"</div><div class="result">&gt; 1 file changed, 47 bugs created</div></div>
-      <i class="cloud c1" aria-hidden="true"></i><i class="cloud c2" aria-hidden="true"></i><i class="cloud c3" aria-hidden="true"></i><span class="circuit-orb" aria-hidden="true"></span>
-      <div class="wrap hero-inner"><div class="hero-copy">
-        <div class="eyebrow">Web Developer · Digital Craftsman</div>
-        <h1>Merancang Dunia Digital <span>Code flows like water.</span></h1>
-        <p class="lede">Saya Danu Ranggana. Fresh graduate S1 Teknik Informatika, mengubah ide menjadi pengalaman web yang tajam, intuitif, dan siap berkembang dengan kode, kreativitas, serta AI.</p>
-        <div class="actions"><a class="btn primary" href="#projects">Jelajahi Karya <span aria-hidden="true">↗</span></a><button class="btn cv" type="button" data-print>Download CV</button><a class="btn secondary" href="#contact">Hubungi Saya</a></div>
-        <div class="hero-note"><span>云</span><span>BUILD · LEARN · EVOLVE</span></div>
-      </div></div>
+<body>
+  <!-- Custom Magnetic Cursor Elements -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Orbital Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true" style="--scroll: 0%">0%</div>
+
+  <!-- Print-Only CV Header -->
+  <header class="cv-head">
+    <h1>Danu Ranggana</h1>
+    <p class="cv-tagline">Web Developer · Fresh Graduate S1 Teknik Informatika (IPK 3.53)</p>
+    <p class="cv-contact">danuranggana9@gmail.com · +62 895-0192-7317 · linkedin.com/in/danuranggana · github.com/DanU-R
+      · Pemalang, Jawa Tengah</p>
+  </header>
+
+  <div class="site-container" id="main-container">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <!-- Background Grid & Graphic Overlays -->
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+    <div class="hud-top-left" aria-hidden="true">+ X:1440 Y:900 / GRID:ON</div>
+    <div class="hud-top-right" aria-hidden="true">REC ◈</div>
+    <div class="hud-bottom-left" aria-hidden="true">Pemalang, ID · UTC+7</div>
+    <div class="soundwave-indicator" aria-hidden="true">
+      <div class="sw-bar"></div>
+      <div class="sw-bar"></div>
+      <div class="sw-bar"></div>
+      <div class="sw-bar"></div>
+    </div>
+
+    <!-- Navigation Dock -->
+    <nav class="nav-dock" id="main-nav" aria-label="Navigasi Utama">
+      <a href="#hero" class="nav-dock-link active" id="nav-home">Home</a>
+      <a href="#arsenal" class="nav-dock-link" id="nav-skills">Skills</a>
+      <a href="#work" class="nav-dock-link" id="nav-work">Work</a>
+      <a href="#experience" class="nav-dock-link" id="nav-experience">Experience</a>
+      <button type="button" class="nav-dock-btn" id="nav-cv" data-print title="Cetak / Download CV">
+        <span>CV</span>
+        <iconify-icon icon="lucide:download" aria-hidden="true"></iconify-icon>
+      </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <!-- Ambient Glows -->
+      <div class="ambient-glow glow-1" aria-hidden="true"></div>
+      <div class="ambient-glow glow-2" aria-hidden="true"></div>
+      <div class="ambient-glow glow-3" aria-hidden="true"></div>
+
+      <!-- Parallax Typography Watermarks -->
+      <div class="parallax-watermark wm-1 scroll-parallax" data-speed="0.05" aria-hidden="true">DEV</div>
+      <div class="parallax-watermark wm-2 scroll-parallax" data-speed="-0.03" aria-hidden="true">SYS</div>
+
+      <div class="hero-content">
+        <div class="hero-grid-layout">
+          <!-- Left Column: Copy & Headlines -->
+          <div class="hero-col-left">
+            <div class="hero-status-pill">
+              <span class="status-ping">
+                <span class="ping-wave"></span>
+                <span class="ping-dot"></span>
+              </span>
+              <span class="status-text">Open for Opportunities</span>
+            </div>
+
+            <h1 class="hero-name scroll-parallax" data-speed="0.1">
+              <span class="glitch-text neon-strobe" data-text="Danu">Danu</span> <br>
+              <span class="gradient-text glitch-text" data-text="Ranggana">Ranggana</span>
+            </h1>
+
+            <h2 class="hero-tagline glitch-text neon-strobe scroll-parallax" data-speed="0.15"
+              data-text="Merancang Dunia Digital">
+              Merancang Dunia Digital
+            </h2>
+
+            <p class="hero-bio">
+              Saya Danu Ranggana. Fresh graduate S1 Teknik Informatika (IPK 3.53), mengubah ide menjadi pengalaman web
+              yang tajam, intuitif, dan siap berkembang dengan kode, kreativitas modern, serta AI agents.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#work" class="cta-primary">
+                <span>Jelajahi Karya</span>
+                <iconify-icon icon="lucide:arrow-down-right" aria-hidden="true"></iconify-icon>
+              </a>
+              <button type="button" class="cta-secondary" data-print>
+                <iconify-icon icon="lucide:file-text" aria-hidden="true"></iconify-icon>
+                <span>Download CV</span>
+              </button>
+              <a href="mailto:danuranggana9@gmail.com" class="cta-ghost">
+                <span>Hubungi Saya</span>
+              </a>
+            </div>
+
+            <!-- Floating Stickers -->
+            <div class="sticker sticker-hero-1 scroll-rotate" style="--r:-5deg" data-speed="0.2" aria-hidden="true">
+              LARAVEL 12 ARCHITECT
+            </div>
+            <div class="sticker sticker-hero-2 scroll-rotate" style="--r:8deg" data-speed="-0.15" aria-hidden="true">
+              BPS PEMALANG ALUMNI
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Terminal & Rotating Badge -->
+          <div class="hero-col-right">
+            <!-- Terminal Widget -->
+            <div class="terminal-card tilt-card scroll-parallax" data-speed="0.05">
+              <div class="shine"></div>
+              <div class="terminal-header">
+                <div class="traffic-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">guest@danu-terminal:~</span>
+              </div>
+              <div class="terminal-body">
+                <div><span class="t-prompt">$</span> cat init.sh</div>
+                <div class="t-dim">&gt; Initializing Danu Ranggana profile...</div>
+                <div><span class="t-prompt">$</span> laravel -v</div>
+                <div class="t-dim">&gt; Laravel Framework 12.0.x [Ready]</div>
+                <div><span class="t-prompt">$</span> ping bps_pemalang -c 1</div>
+                <div class="t-dim">&gt; 64 bytes from data_systems: time=0.01ms</div>
+                <div><span class="t-prompt">$</span> status --academic</div>
+                <div class="t-dim">&gt; S1 TI IPK 3.53 · Available For Work</div>
+                <div class="t-cursor-line"><span class="t-prompt">$</span> <span class="t-blink"></span></div>
+              </div>
+            </div>
+
+            <!-- Rotating Badge & Central Icon -->
+            <div class="rotating-badge-wrap scroll-rotate" data-speed="0.5" aria-hidden="true">
+              <svg viewBox="0 0 100 100" class="animate-rotate">
+                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"></path>
+                <text class="circular-text" fill="currentColor">
+                  <textPath href="#circlePath">
+                    Danu Ranggana • Web Developer • Fresh Graduate • Available For Work •
+                  </textPath>
+                </text>
+              </svg>
+              <div class="rotating-badge-center">
+                <div class="badge-icon-box wiggle-hover">
+                  <iconify-icon icon="lucide:code-2"></iconify-icon>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Stickers Right Side -->
+            <div class="sticker sticker-seal scroll-rotate" style="--r:-15deg" data-speed="0.3" aria-hidden="true">
+              丹 · 云
+            </div>
+            <div class="sticker sticker-db scroll-rotate" style="--r:12deg" data-speed="-0.2" aria-hidden="true">
+              POSTGRESQL &amp; MYSQL
+            </div>
+            <div class="sticker sticker-ai scroll-rotate" style="--r:5deg" data-speed="0.1" aria-hidden="true">
+              HERMES AI AGENT
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="content" id="projects"><div class="wrap">
-      <header class="section-head"><div><div class="section-label">Selected Work</div><h2>Project Pilihan</h2></div><p>Eksperimen dan solusi digital yang memadukan fondasi teknis, pemikiran produk, dan eksekusi visual.</p></header>
-      <div class="projects">
-        <article class="project school" tabindex="0"><span class="project-mark" aria-hidden="true">学</span><div class="project-top"><span class="badge featured-tag">Featured · Web App</span><button class="arrow detail-toggle" type="button" aria-expanded="false" aria-label="Lihat detail Website Profil Sekolah"><span aria-hidden="true">↗</span></button></div><div class="project-lines" aria-hidden="true"><i></i><i></i><i></i></div><div class="project-copy"><h3>Website Profil Sekolah</h3><p>Laravel · Tailwind CSS · MySQL</p></div><div class="project-detail"><p>Platform web profil sekolah: informasi sekolah ditampilkan secara digital dan terpusat — profil, struktur, kegiatan, dan kontak dalam satu halaman dengan pengelolaan konten berbasis Laravel.</p><div class="plinks"><a class="plink" href="https://github.com/DanU-R/Digitalisasi_Sistem_Informasi_Sekolah" target="_blank" rel="noopener">Repo ↗</a></div></div></article>
-        <article class="project invite" tabindex="0"><span class="project-mark" aria-hidden="true">礼</span><div class="project-top"><span class="badge">Web Experience</span><button class="arrow detail-toggle" type="button" aria-expanded="false" aria-label="Lihat detail Temanten Undangan Digital"><span aria-hidden="true">↗</span></button></div><div class="project-copy"><h3>Temanten — Undangan Digital</h3><p>Laravel 12 · Alpine.js · MySQL</p></div><div class="project-detail"><p>Platform undangan pernikahan digital: tema kustom, RSVP tamu, galeri foto, dan dashboard klien. Repositori privat.</p></div></article>
-        <article class="project readme" tabindex="0"><span class="project-mark" aria-hidden="true">智</span><div class="project-top"><span class="badge">Dev Tool</span><button class="arrow detail-toggle" type="button" aria-expanded="false" aria-label="Lihat detail Readmeify"><span aria-hidden="true">↗</span></button></div><div class="project-copy"><h3>Readmeify</h3><p>Laravel · Tailwind CSS · Vite</p></div><div class="project-detail"><p>Web tool untuk menyusun README proyek secara cepat, dengan antarmuka modern dan bundling Vite.</p><div class="plinks"><a class="plink" href="https://github.com/DanU-R/Readmeify" target="_blank" rel="noopener">Repo ↗</a></div></div></article>
-        <article class="project stock" tabindex="0"><span class="project-mark" aria-hidden="true">数</span><div class="project-top"><span class="badge">Data Tools</span><button class="arrow detail-toggle" type="button" aria-expanded="false" aria-label="Lihat detail Traffic Index"><span aria-hidden="true">↗</span></button></div><div class="project-copy"><h3>Traffic Index</h3><p>Python · Jupyter Notebook</p></div><div class="project-detail"><p>Analisis dan visualisasi data lalu lintas: pengolahan dataset mentah menjadi indeks kemacetan yang mudah dibaca.</p><div class="plinks"><a class="plink" href="https://github.com/DanU-R/traffic-index" target="_blank" rel="noopener">Repo ↗</a></div></div></article>
+    <!-- Double Kinetic Marquee -->
+    <div class="double-marquee-wrap scroll-parallax" data-speed="0.05" aria-hidden="true">
+      <div class="marquee-track orange-track">
+        <div class="animate-marquee">
+          <span>Laravel 12</span><span class="glyph-pulse">✦</span>
+          <span>AI Agent Hermes</span><span class="glyph-pulse">⚡</span>
+          <span>MySQL &amp; PostgreSQL</span><span class="glyph-pulse">◈</span>
+          <span>Data Systems</span><span class="glyph-pulse">✦</span>
+          <span>Next.js</span><span class="glyph-pulse">⚡</span>
+          <span>Tailwind CSS</span><span class="glyph-pulse">◈</span>
+          <span>REST API</span><span class="glyph-pulse">✦</span>
+          <span>Laravel 12</span><span class="glyph-pulse">✦</span>
+          <span>AI Agent Hermes</span><span class="glyph-pulse">⚡</span>
+          <span>MySQL &amp; PostgreSQL</span><span class="glyph-pulse">◈</span>
+          <span>Data Systems</span><span class="glyph-pulse">✦</span>
+          <span>Next.js</span><span class="glyph-pulse">⚡</span>
+          <span>Tailwind CSS</span><span class="glyph-pulse">◈</span>
+          <span>REST API</span><span class="glyph-pulse">✦</span>
+        </div>
+      </div>
+      <div class="marquee-track cyan-track">
+        <div class="animate-marquee-reverse">
+          <span>Frontend</span><span class="glyph-pulse">●</span>
+          <span>Backend</span><span class="glyph-pulse">◈</span>
+          <span>DevOps</span><span class="glyph-pulse">●</span>
+          <span>UI/UX</span><span class="glyph-pulse">⚡</span>
+          <span>Problem Solver</span><span class="glyph-pulse">●</span>
+          <span>Full Stack Flow</span><span class="glyph-pulse">◈</span>
+          <span>Frontend</span><span class="glyph-pulse">●</span>
+          <span>Backend</span><span class="glyph-pulse">◈</span>
+          <span>DevOps</span><span class="glyph-pulse">●</span>
+          <span>UI/UX</span><span class="glyph-pulse">⚡</span>
+          <span>Problem Solver</span><span class="glyph-pulse">●</span>
+          <span>Full Stack Flow</span><span class="glyph-pulse">◈</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Arsenal Sticker Board Matrix -->
+    <section id="arsenal" class="arsenal-section">
+      <div class="hazard-tape-wrap" aria-hidden="true">
+        <div class="hazard-tape-text scroll-translate-x" data-speed="-1">
+          CAUTION /// HIGH VOLTAGE KNOWLEDGE BASE /// DO NOT CROSS /// CAUTION /// HIGH VOLTAGE KNOWLEDGE BASE /// DO
+          NOT CROSS ///
+        </div>
       </div>
 
-      <div class="story">
-        <article class="panel about" id="about"><div class="section-label">Tentang</div><h2>Logika yang rapi.<br>Imajinasi tanpa batas.</h2><p>Fresh graduate S1 Teknik Informatika dengan IPK 3,53 (Dengan Pujian). Fondasi kuat di pengembangan web (PHP, Laravel, JavaScript) dan pengelolaan database (MySQL, PostgreSQL). Berpengalaman magang di Badan Pusat Statistik (BPS) dalam pengolahan data &amp; IT support. Teliti dan cepat belajar. Saat ini juga mendalami AI agent (Hermes) secara mandiri.</p><span class="status">Open to Opportunity</span></article>
-        <article class="panel experience" id="experience"><div class="section-label">Perjalanan</div><h3>Pengalaman</h3><div class="timeline" aria-label="Linimasa pengalaman"><div class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><strong>Magang — Pengolahan Data &amp; IT Support</strong><strong class="place">Badan Pusat Statistik (BPS) Kabupaten Pemalang</strong><div class="date">Maret – Juni 2024</div><ul><li>Menjaga operasional aplikasi internal (monitoring &amp; maintenance).</li><li>Troubleshooting dan testing aplikasi internal.</li><li>Verifikasi dan validasi data.</li><li>Menyusun dokumentasi teknis.</li><li>Berkoordinasi dengan tim dalam menyelesaikan tugas.</li></ul></div></div></article>
+      <div class="section-container">
+        <div class="section-heading-wrap scroll-parallax" data-speed="0.05">
+          <h2 class="section-title glitch-text" data-text="TECH ARSENAL MATRIX">TECH ARSENAL MATRIX</h2>
+          <div class="heading-line"></div>
+        </div>
+
+        <!-- Interactive Sticker Pile Matrix (No boring progress bars!) -->
+        <div class="sticker-cloud">
+          <!-- Central Large Badges -->
+          <div class="tilt-card sticker-chip chip-laravel scroll-scale" style="transform: rotate(-3deg)">
+            <iconify-icon icon="logos:laravel"></iconify-icon>
+            <span class="chip-text">Laravel 12</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-php scroll-scale" style="transform: rotate(2deg)">
+            <iconify-icon icon="logos:php"></iconify-icon>
+            <span class="chip-text">PHP 8.x</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-nextjs scroll-scale" style="transform: rotate(-1deg)">
+            <iconify-icon icon="logos:nextjs-icon"></iconify-icon>
+            <span class="chip-text dark">Next.js</span>
+          </div>
+
+          <!-- Medium Badges -->
+          <div class="tilt-card sticker-chip chip-js scroll-scale" style="transform: rotate(5deg)">
+            <iconify-icon icon="logos:javascript"></iconify-icon>
+            <span class="chip-text">JavaScript</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-mysql scroll-scale" style="transform: rotate(-6deg)">
+            <iconify-icon icon="logos:mysql"></iconify-icon>
+            <span class="chip-text">MySQL</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-postgres scroll-scale" style="transform: rotate(4deg) skewX(-10deg)">
+            <iconify-icon icon="logos:postgresql"></iconify-icon>
+            <span class="chip-text skew-back">PostgreSQL</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-python scroll-scale" style="transform: rotate(-8deg)">
+            <iconify-icon icon="logos:python"></iconify-icon>
+            <span class="chip-text dark">Python</span>
+          </div>
+
+          <!-- Small Vibrant Badges -->
+          <div class="tilt-card sticker-chip chip-tailwind scroll-scale" style="transform: rotate(12deg)">
+            Tailwind CSS
+          </div>
+
+          <div class="tilt-card sticker-chip chip-git scroll-scale" style="transform: rotate(-15deg)">
+            Git / GitHub
+          </div>
+
+          <div class="tilt-card sticker-chip chip-linux scroll-scale" style="transform: rotate(8deg)">
+            Linux
+          </div>
+
+          <div class="tilt-card sticker-chip chip-rest scroll-scale" style="transform: rotate(-4deg)">
+            <iconify-icon icon="lucide:network"></iconify-icon>
+            <span>REST API</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-docker scroll-scale" style="transform: rotate(7deg)">
+            <span class="sub-label">Container</span>
+            <span class="chip-bold"><iconify-icon icon="logos:docker-icon"></iconify-icon> Docker</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-vite scroll-scale" style="transform: rotate(-10deg)">
+            Vite.js
+          </div>
+
+          <div class="tilt-card sticker-chip chip-bootstrap scroll-scale" style="transform: rotate(18deg)">
+            Bootstrap 5
+          </div>
+
+          <div class="tilt-card sticker-chip chip-node scroll-scale" style="transform: rotate(-12deg)">
+            <iconify-icon icon="logos:nodejs-icon"></iconify-icon>
+            <span>Node.js</span>
+          </div>
+
+          <div class="tilt-card sticker-chip chip-excel scroll-scale" style="transform: rotate(6deg)">
+            Excel / Data
+          </div>
+
+          <div class="tilt-card sticker-chip chip-ai scroll-scale" style="transform: rotate(-18deg)">
+            Hermes AI Agent
+          </div>
+
+          <div class="tilt-card sticker-chip chip-alpine scroll-scale" style="transform: rotate(22deg)">
+            Alpine.js
+          </div>
+        </div>
       </div>
-      <div class="lower">
-        <article class="panel" id="skills"><div class="section-label">Arsenal</div><h3>Teknologi</h3><div class="skill-groups"><section class="skill-group" aria-labelledby="skill-frontend"><h4 id="skill-frontend">Frontend</h4><div class="skills"><span class="skill"><b>JS</b>JavaScript</span><span class="skill"><b>&lt;/&gt;</b>HTML/CSS</span><span class="skill"><b>N</b>Next.js</span><span class="skill"><b>〰</b>Tailwind</span><span class="skill"><b>B</b>Bootstrap</span></div></section><section class="skill-group" aria-labelledby="skill-backend"><h4 id="skill-backend">Backend &amp; Data</h4><div class="skills"><span class="skill"><b>php</b>PHP</span><span class="skill"><b>◈</b>Laravel</span><span class="skill"><b>API</b>REST API</span><span class="skill"><b>⌁</b>MySQL</span><span class="skill"><b>PG</b>PostgreSQL</span><span class="skill"><b>Py</b>Python</span></div></section><section class="skill-group" aria-labelledby="skill-tools"><h4 id="skill-tools">Workflow</h4><div class="skills"><span class="skill"><b>◆</b>Git</span><span class="skill"><b>X</b>Excel</span><span class="skill"><b>VS</b>VS Code</span><span class="skill"><b>&gt;_</b>Linux</span></div></section></div></article>
-        <article class="panel contact" id="contact"><div class="section-label">Contact</div><h3>Mari Terhubung</h3><p>Terbuka untuk pekerjaan, magang, maupun kolaborasi di bidang IT / web development. Biasanya membalas di hari yang sama.</p><div class="contact-links" aria-label="Kanal kontak"><a class="contact-link" href="mailto:danuranggana9@gmail.com" title="danuranggana9@gmail.com" aria-label="Kirim email ke danuranggana9@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg></a><a class="contact-link" href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener" title="linkedin.com/in/danuranggana" aria-label="LinkedIn Danu Ranggana"><b>in</b></a><a class="contact-link" href="https://github.com/DanU-R" target="_blank" rel="noopener" title="github.com/DanU-R" aria-label="GitHub DanU-R"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.9c0-1 .1-1.4-.5-2 2.8-.3 5.7-1.4 5.7-6.2 0-1.4-.5-2.5-1.3-3.4.1-.3.6-1.6-.1-3.4 0 0-1.1-.3-3.6 1.3a12.4 12.4 0 0 0-6.5 0C6.2 1.7 5.1 2 5.1 2c-.7 1.8-.2 3.1-.1 3.4A5 5 0 0 0 3.7 9c0 4.8 2.9 5.9 5.7 6.2-.4.4-.7 1-.7 1.9V21"/></svg></a><a class="contact-link" href="https://wa.me/6289501927317" target="_blank" rel="noopener" title="WhatsApp +62 895-0192-7317" aria-label="WhatsApp +62 895-0192-7317"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.6 8.9c0 3 2.5 5.5 5.5 5.5l1.1-1.4-1.9-.7-.8.9c-.9-.4-1.6-1.1-2-2l.9-.8-.7-1.9-1.4 1.1"/></svg></a><a class="contact-link" href="tel:+6289501927317" title="+62 895-0192-7317" aria-label="Telepon +62 895-0192-7317"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z"/></svg></a></div><p class="contact-note">Pemalang, Jawa Tengah · <a href="mailto:danuranggana9@gmail.com">danuranggana9@gmail.com</a> · <a href="tel:+6289501927317">+62 895-0192-7317</a></p></article>
-        <article class="panel education" id="education"><div class="section-label">Pendidikan</div><h3>Latar Belakang Akademik</h3><div class="timeline" aria-label="Riwayat pendidikan dan sertifikasi"><div class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><strong>S1 Teknik Informatika</strong><strong class="place">Institut Widya Pratama Pekalongan</strong><div class="date">2021 – 2025</div><p>IPK 3,53 (Dengan Pujian).</p></div><div class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><strong>SMK TKJ — Teknik Komputer &amp; Jaringan</strong><strong class="place">SMK Texmaco Pemalang</strong><div class="date">2019 – 2021</div></div><div class="timeline-item"><span class="timeline-dot" aria-hidden="true"></span><strong>Sertifikasi Profesi</strong><strong class="place">CCNAv7 · BNSP TKJ</strong></div></div></article>
+    </section>
+
+    <!-- Work Bento Section -->
+    <section id="work" class="work-section">
+      <div class="parallax-watermark wm-work scroll-parallax" data-speed="-0.1" aria-hidden="true">04</div>
+
+      <div class="section-container">
+        <div class="work-header-wrap">
+          <h2 class="section-title-large scroll-parallax" data-speed="0.05">
+            Selected <br><span class="text-outline glitch-text" data-text="Work">Work</span>
+          </h2>
+          <div class="work-header-meta">
+            <div class="work-nodes-badge">[ 04 ] ACTIVE NODES</div>
+            <div class="work-meter">
+              <div class="work-meter-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-bento-grid">
+          <!-- Project 1: Website Profil Sekolah -->
+          <article class="project-bento-card tilt-card laser-border scroll-scale"
+            style="--laser-color:#00F0FF; --laser-color2:#FF4D00;">
+            <div class="shine"></div>
+            <!-- Browser Chrome Bar -->
+            <div class="browser-chrome">
+              <div class="traffic-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-url-bar">
+                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>https://profil-sekolah.id</span>
+              </div>
+              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+            </div>
+
+            <div class="card-tag-row">
+              <span class="tag client-tag">Client Project</span>
+            </div>
+
+            <div class="card-content-wrap">
+              <h3 class="card-title glitch-text" data-text="Website Profil Sekolah">Website Profil Sekolah</h3>
+              <p class="card-desc">
+                CMS profil sekolah berbasis Laravel dengan dashboard admin terintegrasi, direktori guru &amp; staf,
+                portal berita &amp; pengumuman, serta galeri kegiatan siswa dengan manajemen akses berbasis role.
+              </p>
+              <div class="tech-pills-row">
+                <span class="tech-pill pill-laravel"><iconify-icon icon="logos:laravel"></iconify-icon> Laravel
+                  10</span>
+                <span class="tech-pill pill-mysql"><iconify-icon icon="logos:mysql"></iconify-icon> MySQL</span>
+                <span class="tech-pill pill-tailwind"><iconify-icon icon="logos:tailwindcss-icon"></iconify-icon>
+                  Tailwind CSS</span>
+              </div>
+            </div>
+
+            <!-- Faux Browser Mockup Preview -->
+            <div class="mockup-frame">
+              <div class="mockup-gradient-bg"></div>
+              <div class="mockup-subnav">
+                <div class="subnav-pill"></div>
+                <div class="subnav-spacer"></div>
+                <div class="subnav-link"></div>
+                <div class="subnav-link"></div>
+              </div>
+              <div class="mockup-inner-body">
+                <div class="mockup-left-col">
+                  <div class="mockup-line-1"></div>
+                  <div class="mockup-line-2"></div>
+                  <div class="mockup-action-chip">Daftar</div>
+                </div>
+                <div class="mockup-right-col">
+                  <iconify-icon icon="lucide:school" class="mockup-school-icon"></iconify-icon>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-btn-row">
+              <a href="https://github.com/DanU-R/Digitalisasi_Sistem_Informasi_Sekolah" target="_blank"
+                rel="noopener noreferrer" class="btn-card-code" id="proj-code-1">
+                <span>View Code</span>
+                <iconify-icon icon="lucide:github"></iconify-icon>
+              </a>
+              <a href="https://github.com/DanU-R/Digitalisasi_Sistem_Informasi_Sekolah" target="_blank"
+                rel="noopener noreferrer" class="btn-card-demo cyan-glow" id="proj-demo-1">
+                <span>Live Demo</span>
+                <iconify-icon icon="lucide:external-link"></iconify-icon>
+              </a>
+            </div>
+
+            <div class="card-watermark-num" aria-hidden="true">01</div>
+          </article>
+
+          <!-- Project 2: Temanten -->
+          <article class="project-bento-card tilt-card laser-border scroll-scale"
+            style="--laser-color:#E7BC69; --laser-color2:#00F0FF;">
+            <div class="shine"></div>
+            <div class="browser-chrome">
+              <div class="traffic-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-url-bar">
+                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>https://temanten.id</span>
+              </div>
+              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+            </div>
+
+            <div class="card-tag-row">
+              <span class="tag gold-tag">Client Project</span>
+            </div>
+
+            <div class="card-content-wrap">
+              <h3 class="card-title glitch-text" data-text="Temanten">Temanten</h3>
+              <p class="card-desc">
+                Platform undangan pernikahan digital interaktif dengan sistem RSVP real-time, live countdown timer,
+                audio background player, dan generator link undangan tamu yang dapat dikustomisasi secara elegan.
+              </p>
+              <div class="tech-pills-row">
+                <span class="tech-pill pill-laravel"><iconify-icon icon="logos:laravel"></iconify-icon> Laravel
+                  12</span>
+                <span class="tech-pill pill-alpine">Alpine.js</span>
+                <span class="tech-pill pill-mysql"><iconify-icon icon="logos:mysql"></iconify-icon> MySQL</span>
+              </div>
+            </div>
+
+            <div class="mockup-frame mockup-center">
+              <div class="mockup-gradient-bg gold-grad"></div>
+              <div class="mockup-phone">
+                <iconify-icon icon="lucide:heart" class="phone-heart-icon"></iconify-icon>
+                <div class="phone-line-1"></div>
+                <div class="phone-line-2"></div>
+                <div class="phone-badge">Nama Tamu</div>
+                <div class="phone-btn-group">
+                  <div class="phone-btn-rsvp">Hadir</div>
+                  <div class="phone-btn-absent">Absen</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-btn-row">
+              <button type="button" disabled class="btn-card-disabled" id="proj-code-2"
+                title="Repositori proyek ini bersifat privat">
+                <span>Private Repo</span>
+                <iconify-icon icon="lucide:lock"></iconify-icon>
+              </button>
+              <a href="#contact" class="btn-card-demo gold-glow" id="proj-demo-2">
+                <span>Request Demo</span>
+                <iconify-icon icon="lucide:external-link"></iconify-icon>
+              </a>
+            </div>
+
+            <div class="card-watermark-num" aria-hidden="true">02</div>
+          </article>
+
+          <!-- Project 3: Readmeify -->
+          <article class="project-bento-card tilt-card laser-border scroll-scale"
+            style="--laser-color:#00F0FF; --laser-color2:#E7BC69;">
+            <div class="shine"></div>
+            <div class="browser-chrome">
+              <div class="traffic-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-url-bar">
+                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>https://readmeify.dev</span>
+              </div>
+              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+            </div>
+
+            <div class="card-tag-row">
+              <span class="tag open-source-tag">Open Source</span>
+            </div>
+
+            <div class="card-content-wrap">
+              <h3 class="card-title glitch-text" data-text="Readmeify">Readmeify</h3>
+              <p class="card-desc">
+                Automated GitHub README generator tool. Cukup masukkan username GitHub untuk menghasilkan README profil
+                yang rapi dengan live stats, badges, dan showcase cards via split-view markdown preview.
+              </p>
+              <div class="tech-pills-row">
+                <span class="tech-pill pill-laravel"><iconify-icon icon="logos:laravel"></iconify-icon> Laravel</span>
+                <span class="tech-pill pill-tailwind"><iconify-icon icon="logos:tailwindcss-icon"></iconify-icon>
+                  Tailwind</span>
+                <span class="tech-pill pill-vite"><iconify-icon icon="logos:vitejs"></iconify-icon> Vite</span>
+              </div>
+            </div>
+
+            <div class="mockup-frame">
+              <div class="split-editor-mock">
+                <div class="editor-left">
+                  <div class="code-comment"># Hi there 👋</div>
+                  <div class="code-dim">## About Me</div>
+                  <div>- 💻 Web Developer</div>
+                  <div>- 🎓 GPA 3.53</div>
+                  <div>- 🚀 Laravel &amp; Next.js</div>
+                  <div class="code-dim">```bash</div>
+                  <div>$ npm run build</div>
+                  <div class="code-dim">```</div>
+                </div>
+                <div class="editor-right">
+                  <div class="preview-h">Hi there 👋</div>
+                  <div class="preview-sub">About Me</div>
+                  <div class="preview-bar-1"></div>
+                  <div class="preview-bar-2"></div>
+                  <div class="preview-cmd">$ npm run build</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-btn-row">
+              <a href="https://github.com/DanU-R/Readmeify" target="_blank" rel="noopener noreferrer"
+                class="btn-card-code" id="proj-code-3">
+                <span>View Code</span>
+                <iconify-icon icon="lucide:github"></iconify-icon>
+              </a>
+              <a href="https://github.com/DanU-R/Readmeify" target="_blank" rel="noopener noreferrer"
+                class="btn-card-demo cyan-glow" id="proj-demo-3">
+                <span>Live Demo</span>
+                <iconify-icon icon="lucide:external-link"></iconify-icon>
+              </a>
+            </div>
+
+            <div class="card-watermark-num" aria-hidden="true">03</div>
+          </article>
+
+          <!-- Project 4: Traffic Index -->
+          <article class="project-bento-card tilt-card laser-border scroll-scale"
+            style="--laser-color:#FF4D00; --laser-color2:#00F0FF;">
+            <div class="shine"></div>
+            <div class="browser-chrome">
+              <div class="traffic-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="browser-url-bar">
+                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>https://traffic-index.local</span>
+              </div>
+              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+            </div>
+
+            <div class="card-tag-row">
+              <span class="tag ml-tag">Research / ML</span>
+            </div>
+
+            <div class="card-content-wrap">
+              <h3 class="card-title glitch-text" data-text="Traffic Index">Traffic Index</h3>
+              <p class="card-desc">
+                Analisis densitas dan volume kendaraan berbasis computer vision &amp; machine learning menggunakan
+                YOLOv8 dan OpenCV. Memproses rekaman video lalu lintas menjadi kalkulasi indeks kemacetan.
+              </p>
+              <div class="tech-pills-row">
+                <span class="tech-pill pill-python"><iconify-icon icon="logos:python"></iconify-icon> Python</span>
+                <span class="tech-pill pill-opencv">OpenCV</span>
+                <span class="tech-pill pill-yolo">YOLOv8</span>
+                <span class="tech-pill pill-jupyter"><iconify-icon icon="logos:jupyter"></iconify-icon> Jupyter</span>
+                <span class="tech-pill pill-pandas">Pandas</span>
+              </div>
+            </div>
+
+            <div class="mockup-frame mockup-bars-frame">
+              <div class="density-bar b1"><span class="bar-num">1.2k</span></div>
+              <div class="density-bar b2"><span class="bar-num">3.4k</span></div>
+              <div class="density-bar b3"><span class="bar-num">2.1k</span></div>
+              <div class="density-bar b4"><span class="bar-num">5.8k</span></div>
+              <div class="density-bar b5 cyan-bar"><span class="bar-num">4.2k</span></div>
+            </div>
+
+            <div class="card-btn-row">
+              <a href="https://github.com/DanU-R/traffic-index" target="_blank" rel="noopener noreferrer"
+                class="btn-card-code" id="proj-code-4">
+                <span>View Code</span>
+                <iconify-icon icon="lucide:github"></iconify-icon>
+              </a>
+              <a href="https://github.com/DanU-R/traffic-index" target="_blank" rel="noopener noreferrer"
+                class="btn-card-demo orange-glow" id="proj-demo-4">
+                <span>Case Study</span>
+                <iconify-icon icon="lucide:external-link"></iconify-icon>
+              </a>
+            </div>
+
+            <div class="card-watermark-num" aria-hidden="true">04</div>
+          </article>
+        </div>
       </div>
-      <footer class="footer"><span>© 2026 Danu Ranggana</span><span><em>构建</em> · Learn · Improve · Repeat</span></footer>
-    </div></section>
-  </main>
+    </section>
+
+    <!-- Credentials & Journey Section -->
+    <section id="experience" class="credentials-section">
+      <div class="credentials-tape" aria-hidden="true">
+        <div class="credentials-tape-text scroll-translate-x" data-speed="1.5">
+          SYSTEM INITIALIZED /// CREDENTIALS VERIFIED /// S1 TI IPK 3.53 /// SYSTEM INITIALIZED /// CREDENTIALS VERIFIED
+          ///
+        </div>
+      </div>
+
+      <div class="section-container">
+        <div class="credentials-grid">
+          <!-- Experience Card -->
+          <div class="tilt-card credential-card scroll-scale">
+            <div class="shine"></div>
+            <div class="card-ghost-icon" aria-hidden="true">
+              <iconify-icon icon="lucide:briefcase"></iconify-icon>
+            </div>
+            <div class="cred-category cyan-text">Experience</div>
+            <h3 class="cred-title">BPS Pemalang</h3>
+            <div class="cred-role">Magang — Pengolahan Data &amp; IT Support</div>
+            <div class="cred-date">Maret – Juni 2024</div>
+            <ul class="cred-list">
+              <li>Menjaga operasional dan maintenance aplikasi sistem data internal.</li>
+              <li>Troubleshooting, testing, dan validasi keakuratan data.</li>
+              <li>Penyusunan dokumentasi teknis infrastruktur dan operasional sistem.</li>
+            </ul>
+          </div>
+
+          <!-- Academic Card (No Cum Laude - Just Clean IPK 3.53) -->
+          <div class="tilt-card credential-card gold-border scroll-scale" style="transition-delay: 100ms">
+            <div class="shine"></div>
+            <div class="card-ghost-icon gold-text" aria-hidden="true">
+              <iconify-icon icon="lucide:graduation-cap"></iconify-icon>
+            </div>
+            <div class="cred-category gold-text">Academic</div>
+            <h3 class="cred-metric gold-text">GPA 3.53</h3>
+            <div class="cred-role">S1 Teknik Informatika</div>
+            <div class="cred-place">Institut Widya Pratama Pekalongan</div>
+            <div class="cred-date">2021 – 2025</div>
+            <p class="cred-body">
+              Fokus pada rekayasa perangkat lunak web, arsitektur database, dan algoritma cerdas. Mempertahankan
+              konsistensi akademik tinggi sepanjang perkuliahan.
+            </p>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="tilt-card credential-card scroll-scale" style="transition-delay: 200ms">
+            <div class="shine"></div>
+            <div class="card-ghost-icon orange-text" aria-hidden="true">
+              <iconify-icon icon="lucide:award"></iconify-icon>
+            </div>
+            <div class="cred-category orange-text">Certifications</div>
+            <h3 class="cred-title">Kompetensi</h3>
+            <div class="cert-list">
+              <div class="cert-item">
+                <div class="cert-icon-box orange-box">
+                  <iconify-icon icon="lucide:network"></iconify-icon>
+                </div>
+                <div>
+                  <h4 class="cert-name">CCNA v7</h4>
+                  <p class="cert-issuer">Cisco Networking Academy</p>
+                </div>
+              </div>
+              <div class="cert-item">
+                <div class="cert-icon-box cyan-box">
+                  <iconify-icon icon="lucide:shield-check"></iconify-icon>
+                </div>
+                <div>
+                  <h4 class="cert-name">BNSP TKJ</h4>
+                  <p class="cert-issuer">Badan Nasional Sertifikasi Profesi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer Strip -->
+    <footer id="contact" class="site-footer">
+      <div class="footer-soundwave" aria-hidden="true">
+        <div class="f-bar"></div>
+        <div class="f-bar"></div>
+        <div class="f-bar"></div>
+        <div class="f-bar orange-bar"></div>
+        <div class="f-bar"></div>
+        <div class="f-bar cyan-bar"></div>
+        <div class="f-bar"></div>
+      </div>
+
+      <div class="sticker sticker-footer scroll-rotate" style="--r:-5deg" data-speed="0.1" aria-hidden="true">
+        CODE FLOWS LIKE WATER
+      </div>
+
+      <div class="section-container footer-inner">
+        <h2 class="footer-title glitch-text scroll-parallax" data-speed="0.05" data-text="Code Flows Like Water">
+          Code Flows Like Water
+        </h2>
+
+        <p class="footer-sub">
+          Terbuka untuk posisi Web Developer, Fullstack Engineer, atau kolaborasi proyek digital inovatif.
+        </p>
+
+        <div class="footer-social-links">
+          <a href="mailto:danuranggana9@gmail.com" class="social-btn" title="Email: danuranggana9@gmail.com">
+            <iconify-icon icon="lucide:mail"></iconify-icon>
+            <span>Email</span>
+          </a>
+          <a href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener noreferrer" class="social-btn"
+            title="LinkedIn: Danu Ranggana">
+            <iconify-icon icon="lucide:linkedin"></iconify-icon>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/DanU-R" target="_blank" rel="noopener noreferrer" class="social-btn"
+            title="GitHub: DanU-R">
+            <iconify-icon icon="lucide:github"></iconify-icon>
+            <span>GitHub</span>
+          </a>
+          <a href="https://wa.me/6289501927317" target="_blank" rel="noopener noreferrer" class="social-btn"
+            title="WhatsApp: +62 895-0192-7317">
+            <iconify-icon icon="lucide:message-circle"></iconify-icon>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <p class="copyright-text">
+          &copy; 2026 Danu Ranggana · Pemalang, Jawa Tengah · Living Portfolio &amp; Interactive Resume.
+        </p>
+      </div>
+    </footer>
+  </div>
 </body>
+
 </html>
