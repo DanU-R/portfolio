@@ -1,186 +1,115 @@
-/**
- * Danu Ranggana Portfolio - Interactive & Kinetic Motion Script
- * Features:
- * - Magnetic Glowing Dual Cursor (Lerp follow & hover expand)
- * - 3D Perspective Tilt Card with Dynamic Specular Glare
- * - Scroll-linked Parallax, Rotations, Translations, and Orbital Gauge
- * - Print Trigger for CV Mode
- * - Smooth Section Highlighting on Dock Navigation
- */
-
-(function () {
+(() => {
   'use strict';
+  const gallery = document.querySelector('.gallery');
+  const stage = gallery?.querySelector('.stage');
+  const panels = [...(gallery?.querySelectorAll('[data-panel]') || [])];
+  const notes = [...document.querySelectorAll('[data-note]')];
+  const dots = [...(gallery?.querySelectorAll('[data-select]') || [])];
+  const count = gallery?.querySelector('[data-current]');
+  const announce = document.getElementById('gallery-announcement');
+  const wing = gallery?.querySelector('.wing-target');
+  const names = ['RuangASN', 'Temanten'];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let transitionTimer;
+  let startPoint = null;
+  let cancelClickUntil = 0;
 
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  function allowEffects() { return !reducedMotion.matches && finePointer.matches; }
-
-  // 1. Download / Print CV Trigger
-  var printButtons = document.querySelectorAll('[data-print]');
-  printButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      window.print();
+  function select(index, { animate = true, speak = true } = {}) {
+    if (!stage || panels.length !== 2 || notes.length !== 2) return;
+    const next = ((index % panels.length) + panels.length) % panels.length;
+    const changed = next !== current;
+    const previousPanel = panels[current];
+    if (changed && previousPanel.contains(document.activeElement)) {
+      dots[next]?.focus({ preventScroll: true });
+    }
+    current = next;
+    clearTimeout(transitionTimer);
+    stage.classList.remove('is-switching');
+    if (changed && animate && !reduced.matches) {
+      void stage.offsetWidth;
+      stage.classList.add('is-switching');
+      transitionTimer = setTimeout(() => stage.classList.remove('is-switching'), 980);
+    }
+    panels.forEach((panel, i) => {
+      const active = i === current;
+      panel.classList.toggle('is-active', active);
+      panel.classList.toggle('is-wing', !active);
+      panel.inert = !active;
+      if (active) panel.removeAttribute('aria-hidden');
+      else panel.setAttribute('aria-hidden', 'true');
     });
-  });
-
-  // 2. Custom Magnetic Glowing Cursor
-  (function initCursor() {
-    var dot = document.getElementById('cursor-dot');
-    var aura = document.getElementById('cursor-aura');
-    if (!dot || !aura || !allowEffects()) return;
-
-    var mouseX = window.innerWidth / 2;
-    var mouseY = window.innerHeight / 2;
-    var auraX = mouseX;
-    var auraY = mouseY;
-    var hasMoved = false;
-
-    window.addEventListener('mousemove', function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.left = mouseX + 'px';
-      dot.style.top = mouseY + 'px';
-      if (!allowEffects()) return;
-      if (!hasMoved) {
-        document.body.classList.add('has-custom-cursor');
-        dot.style.opacity = '1';
-        aura.style.opacity = '1';
-        hasMoved = true;
+    notes.forEach((note, i) => { note.hidden = i !== current; });
+    dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+    count.textContent = String(current + 1).padStart(2, '0');
+    const other = names[1 - current];
+    wing.setAttribute('aria-label', 'Tampilkan ' + other);
+    wing.firstElementChild.firstChild.nodeValue = other + ' ';
+    if (changed && speak) announce.textContent = `${names[current]}, proyek ${current + 1} dari ${panels.length}.`;
+  }
+  if (gallery && stage && panels.length === 2 && notes.length === 2 && count && wing && announce) {
+    stage.classList.add('is-initializing');
+    document.documentElement.classList.add('js-gallery');
+    select(0, { animate: false, speak: false });
+    // Resolve the initial panel geometry without an entrance flip on page load.
+    void stage.offsetWidth;
+    stage.classList.remove('is-initializing');
+    gallery.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => select(current + Number(button.dataset.step))));
+    dots.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.select))));
+    wing.addEventListener('click', () => select(1 - current));
+    gallery.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        select(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        select(event.key === 'Home' ? 0 : panels.length - 1);
       }
     });
-
-    function loopAura() {
-      auraX += (mouseX - auraX) * 0.16;
-      auraY += (mouseY - auraY) * 0.16;
-      aura.style.left = auraX + 'px';
-      aura.style.top = auraY + 'px';
-      if (allowEffects()) requestAnimationFrame(loopAura);
-      else document.body.classList.remove('has-custom-cursor');
-    }
-    requestAnimationFrame(loopAura);
-
-    var interactiveSelectors = 'a, button, .tilt-card, .sticker, .sticker-chip, .btn-card-demo, .btn-card-code, input';
-    var interactives = document.querySelectorAll(interactiveSelectors);
-
-    interactives.forEach(function (el) {
-      el.addEventListener('mouseenter', function () {
-        document.body.classList.add('cursor-hover');
-      });
-      el.addEventListener('mouseleave', function () {
-        document.body.classList.remove('cursor-hover');
-      });
+    // Horizontal gesture only: vertical scrolling remains native, and links still work on taps.
+    stage.style.touchAction = 'pan-y pinch-zoom';
+    stage.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+      if (event.target.closest('a,button')) return;
+      startPoint = { x: event.clientX, y: event.clientY, id: event.pointerId };
     });
-  })();
-
-  // 3. 3D Perspective Tilt Cards with Dynamic Specular Glare
-  (function initTilt() {
-    if (!allowEffects()) return;
-    var cards = document.querySelectorAll('.tilt-card');
-    cards.forEach(function (card) {
-      var baseTransform = card.style.transform;
-      card.addEventListener('mousemove', function (e) {
-        if (!allowEffects()) return;
-        var rect = card.getBoundingClientRect();
-        var x = e.clientX - rect.left;
-        var y = e.clientY - rect.top;
-        var centerX = rect.width / 2;
-        var centerY = rect.height / 2;
-
-        var rotateX = ((y - centerY) / centerY) * -7;
-        var rotateY = ((x - centerX) / centerX) * 7;
-
-        card.style.transform = 'perspective(1000px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) scale3d(1.02, 1.02, 1.02)';
-        card.style.setProperty('--mx', ((x / rect.width) * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', ((y / rect.height) * 100).toFixed(1) + '%');
-      });
-
-      card.addEventListener('mouseleave', function () {
-        card.style.transform = baseTransform;
-      });
+    stage.addEventListener('pointerup', event => {
+      if (!startPoint || startPoint.id !== event.pointerId) return;
+      const dx = event.clientX - startPoint.x;
+      const dy = event.clientY - startPoint.y;
+      startPoint = null;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        cancelClickUntil = performance.now() + 350;
+        select(current + (dx < 0 ? 1 : -1));
+      }
     });
-  })();
+    stage.addEventListener('pointercancel', () => { startPoint = null; });
+    stage.addEventListener('click', event => {
+      if (performance.now() < cancelClickUntil) { event.preventDefault(); event.stopPropagation(); }
+    }, true);
+    reduced.addEventListener?.('change', () => { clearTimeout(transitionTimer); stage.classList.remove('is-switching'); });
+  }
 
-  // 4. Scroll-Linked Kinetics & Orbital Gauge
-  (function initScrollKinetics() {
-    var scrollProgress = document.getElementById('scroll-progress');
-    var rotatables = document.querySelectorAll('.scroll-rotate');
-    var translatables = document.querySelectorAll('.scroll-translate-x');
-    var scalables = document.querySelectorAll('.scroll-scale');
-    // Only decorative overlays may move out of normal layout; text/buttons remain in place.
-    var parallaxes = Array.from(document.querySelectorAll('.scroll-parallax')).filter(function(el){return el.getAttribute('aria-hidden')==='true';});
-
-    function onScroll() {
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var scrollPercent = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-      var roundedPercent = Math.min(100, Math.max(0, Math.round(scrollPercent)));
-
-      // Orbital progress gauge
-      if (scrollProgress) {
-        scrollProgress.style.setProperty('--scroll', roundedPercent + '%');
-        scrollProgress.textContent = roundedPercent + '%';
-      }
-
-      if (!allowEffects()) return;
-
-      // Bounded parallax for decoration only.
-      parallaxes.forEach(function (el) {
-        var speed = parseFloat(el.getAttribute('data-speed') || '0.1');
-        el.style.transform = 'translateY(' + Math.max(-40, Math.min(40, scrollY * speed)).toFixed(1) + 'px)';
-      });
-
-      // Rotating elements on scroll (preserving base degree)
-      rotatables.forEach(function (el) {
-        var speed = parseFloat(el.getAttribute('data-speed') || '0.1');
-        var styleAttr = el.getAttribute('style') || '';
-        var baseMatch = styleAttr.match(/--r:\s*([-\d.]+)deg/);
-        var baseDeg = baseMatch ? parseFloat(baseMatch[1]) : 0;
-        el.style.transform = 'rotate(' + (baseDeg + Math.max(-15, Math.min(15, scrollY * speed / 25))).toFixed(1) + 'deg)';
-      });
-
-      // Translating hazard tapes & marquees
-      translatables.forEach(function (el) {
-        var speed = parseFloat(el.getAttribute('data-speed') || '0.5');
-        el.style.transform = 'translateX(' + (scrollY * speed).toFixed(1) + 'px)';
-      });
-
-      // Keep all content legible, including content below the fold.
-      scalables.forEach(function (el) {
-        el.style.opacity = '1';
-      });
+  document.querySelectorAll('[data-print]').forEach(button => button.addEventListener('click', () => window.print()));
+  const links = [...document.querySelectorAll('.site-header nav a')];
+  function setNav() {
+    const threshold = 140;
+    const active = [...links].reverse().find(link => {
+      const target = document.querySelector(link.hash);
+      return target && target.getBoundingClientRect().top <= threshold;
+    }) || links[0];
+    links.forEach(link => active === link ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+  }
+  let scheduled = false;
+  const refresh = () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; setNav(); });
     }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  })();
-
-  // 5. Navigation Dock Active Link Highlighting
-  (function initNavDock() {
-    var navLinks = document.querySelectorAll('.nav-dock-link');
-    var sections = Array.prototype.slice.call(navLinks).map(function (link) {
-      var href = link.getAttribute('href');
-      return href && href.startsWith('#') ? document.querySelector(href) : null;
-    }).filter(Boolean);
-
-    function updateActiveNav() {
-      var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      var currentId = sections[0] && sections[0].id;
-      sections.forEach(function (sec) {
-        if (sec.getBoundingClientRect().top <= Math.min(180, window.innerHeight / 3)) currentId = sec.id;
-      });
-      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
-        currentId = sections[sections.length - 1].id;
-      }
-      navLinks.forEach(function (link) {
-        var active = link.getAttribute('href') === '#' + currentId;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current','location');
-        else link.removeAttribute('aria-current');
-      });
-    }
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
-  })();
-
+  };
+  window.addEventListener('scroll', refresh, { passive:true });
+  window.addEventListener('resize', refresh, { passive:true });
+  window.addEventListener('hashchange', refresh);
+  setNav();
 })();

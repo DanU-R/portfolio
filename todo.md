@@ -17,8 +17,15 @@ Basis audit: commit `b09df74711b6c310350a243c4996e8cb240475ce`.
 - [x] Rapikan dock, kartu proyek di layar kecil, dan dokumen cetak A4.
 - [x] Hapus CSS mockup proyek yang sudah tidak ditampilkan.
 
+## Folded Exhibition (basis ad660da)
+
+- [x] Ganti tata letak menjadi ruang galeri, plaque identitas, panel aktif dan panel berengsel.
+- [x] Prioritaskan visual aktual RuangASN dan ilustrasi konsep Temanten yang ditandai jelas.
+- [x] Pemilih proyek, swipe, tombol, fokus keyboard, detail proyek aktif, reduced motion.
+- [x] Pertahankan konten profil, perjalanan, teknologi dan CV cetak.
+
 ## Verifikasi dan rilis
 
-- [x] Pemeriksaan Chromium desktop/mobile/keyboard, fallback aset eksternal dan cetak A4 satu halaman.
+- [x] Pemeriksaan ulang Chromium desktop/mobile/keyboard, fallback aset eksternal, gesture, reduced motion dan cetak A4.
 - [ ] Review pemilik atas salinan perubahan.
 - [ ] Push dan deploy hanya setelah disetujui; verifikasi publik setelah penayangan.
