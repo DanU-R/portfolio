@@ -37,6 +37,13 @@ Basis audit: commit `b09df74711b6c310350a243c4996e8cb240475ce`.
 - [x] Pergantian lembar berlapis, deep link, keyboard, gesture mobile dan reduced motion; CV cetak terpisah.
 - [x] Chromium 1440/390/320, klik proyek/kontak, semua tab, keyboard, swipe event, back/deep link, page-turn timeline, pergantian cepat, dan CV A4 satu halaman.
 
+## Controlled Chaos (basis f077ce79, UI awal ad660da)
+
+- [x] Kembalikan identitas visual neon gelap, tipografi besar, sticker, dock dan skill cloud.
+- [x] Cursor kontekstual responsif, magnetism visual, orbit SVG dan project switchboard sinkron.
+- [x] Tombol/keyboard/swipe, reduced motion, no-JS dan mode CV tanpa bergantung pada hover.
+- [x] Chromium desktop 1440, mobile 390/320, cursor dan magnetic hitbox, selector sinkron, keyboard, gesture event, tautan, rapid switch, no-JS dan CV A4 satu halaman.
+
 ## Verifikasi dan rilis
 
 - [x] Pemeriksaan ulang Chromium desktop/mobile/keyboard, fallback aset eksternal, gesture, reduced motion dan cetak A4.

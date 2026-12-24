@@ -23,24 +23,23 @@ Buka `http://localhost:8000/`. Situs produksi yang digunakan adalah [portofolio.
 
 ## Fitur
 
-- Working Archive: dossier fisik interaktif dengan indeks, tab map, ring binder, specimen screenshot, dan pergantian lembar berlapis. Navigasi berkas lewat tautan, keyboard dan swipe horizontal antarproyek.
-- Tata letak mobile mempertahankan indeks dan map ringkas; preferensi *reduced motion* meniadakan animasi. Tanpa JavaScript, semua berkas tetap dapat dibaca.
+- Controlled Chaos: gaya neon gelap eksperimental dari portofolio awal, dengan cursor responsif berlabel, kontrol magnetik visual, orbit interaktif SVG, dan project switchboard sinkron.
+- Perangkat sentuh menggunakan tombol dan swipe proyek; cursor, efek magnetik dan gerak terus-menerus dinonaktifkan untuk perangkat sentuh atau preferensi reduced motion. Tanpa JavaScript, kedua karya tetap dapat dibaca dan tautan berfungsi.
 - Tombol **CV / Cetak** memanggil `window.print()`. CSS khusus cetak menyajikan CV berformat A4 dengan kontak, profil, pendidikan/pengalaman, proyek, dan teknologi. Pengguna memilih Save as PDF dari dialog browser.
 - Tautan kontak tersedia tanpa perlu formulir atau login.
 
 ## Teknologi dan dependensi
 
-HTML, CSS, JavaScript. Google Fonts memasok DM Sans dan Newsreader; CSS memiliki fallback font lokal. Ikon dibuat dengan SVG inline. Font eksternal bukan dependensi build; teks, navigasi, lembar arsip, dan fungsi cetak tetap bekerja dengan fallback. Aset gambar proyek, favicon, dan gambar OG berada di repo.
+HTML, CSS, JavaScript. Google Fonts memasok Archivo Black, Outfit, dan JetBrains Mono; CSS memiliki fallback font lokal. Orbit interaktif menggunakan SVG inline; ikon dekoratif Iconify 1.0.7 dari CDN. Font dan ikon eksternal bukan dependensi build; teks, navigasi, proyek, dan fungsi cetak tetap bekerja dengan fallback. Aset gambar proyek, favicon, dan gambar OG berada di repo.
 
 ## Struktur
 
 ```text
 index.html                 Konten, metadata, header CV
 styles.css                 Desain, responsif, reduced motion, cetak A4
-script.js                  Navigasi berkas, page-turn, gesture, print
+script.js                  Pointer field, selector proyek, gesture, navigasi, print
 assets/ruangasn-home.jpg   Tangkapan layar publik RuangASN
-assets/archive-paper.webp  Tekstur kertas original
-assets/archive-cloth.webp  Tekstur kain penjilidan original
+assets/archive-paper.webp / archive-cloth.webp  Aset konsep 06 sebelumnya (disimpan dalam riwayat)
 assets/folded-gallery-room.webp / gallery-basalt.webp  Aset konsep sebelumnya (disimpan dalam riwayat)
 assets/hero-bg.webp        Aset visual versi sebelumnya
 og-image.jpg               Gambar pratinjau berbagi
