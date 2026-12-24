@@ -1,49 +1,47 @@
 # Danu Ranggana — Portofolio Web Developer
 
-Portofolio pribadi **Danu Ranggana**: fresh graduate S1 Teknik Informatika (IPK 3,53 · Dengan Pujian) yang membangun aplikasi web dan memanfaatkan AI untuk mempercepat kerja.
+Portofolio pribadi lulusan S1 Teknik Informatika dari Pemalang, Jawa Tengah. Situs statis satu halaman ini memperkenalkan profil, karya, teknologi, pengalaman, pendidikan, sertifikasi, dan kontak.
 
-Situs satu halaman, statis, tanpa framework: **HTML + CSS + JavaScript murni**. Tidak ada build tool dan tidak ada dependensi eksternal — seluruh aset (ikon, gambar latar) disajikan sendiri, hanya berkas font yang diambil dari Google Fonts. Satu halaman memuat seluruh profil — dari hero sampai kontak — dan **halaman yang sama bisa dicetak langsung jadi CV A4**.
+## Karya pilihan
 
-## Isi halaman
+| Proyek | Ringkasan | Teknologi | Akses |
+|---|---|---|---|
+| Temanten | Aplikasi undangan pernikahan digital dengan tema, editor, tautan tamu, dan RSVP | Next.js 14, TypeScript, PostgreSQL, Drizzle ORM | Repositori privat; demo melalui kontak |
+| RuangASN | Persiapan ASN: formasi, latihan SKD/SKB, simulasi CAT 110 soal, dan latihan psikotes | JavaScript, Vite, PostgreSQL, Prisma ORM | [Website](https://ruangasn.danur.web.id/); repositori privat |
 
-| Bagian | Isi |
-|--------|-----|
-| Hero | Latar bergradasi gelap, tagline, dan aksi cepat: **Jelajahi Karya**, **Download CV**, **Hubungi Saya** |
-| Project Pilihan | 4 proyek: Website Profil Sekolah, Temanten (Undangan Digital), Readmeify, Traffic Index |
-| Tentang | Ringkasan profil singkat |
-| Pengalaman | Magang pengolahan data & IT support di BPS Kabupaten Pemalang (2024) |
-| Teknologi | Frontend · Backend & Data · Workflow |
-| Education | S1 Teknik Informatika, SMK TKJ, sertifikasi CCNAv7 & BNSP TKJ |
-| Contact | Email, LinkedIn, GitHub, WhatsApp, telepon |
+Temanten masih dalam pengembangan; ilustrasi pada kartunya bukan tangkapan layar aplikasi. Gambar RuangASN adalah tangkapan layar beranda publik.
+
+## Menjalankan secara lokal
+
+Tidak ada build step atau instalasi dependensi aplikasi. Dari direktori repo:
+
+```sh
+python -m http.server 8000
+```
+
+Buka `http://localhost:8000/`. Situs produksi yang digunakan adalah [portofolio.danur.web.id](https://portofolio.danur.web.id/).
 
 ## Fitur
 
-- **Tema gelap/terang** — mengikuti preferensi sistem (`prefers-color-scheme`), bisa diganti manual lewat tombol di navbar.
-- **CV sekali klik** — tombol *Download CV* memanggil `window.print()`; stylesheet `@media print` menyusun ulang halaman jadi CV: header profil + baris kontak, lalu About → Education → Experience → Projects → Skills → Contact. Hasil print-to-PDF terverifikasi **2 halaman A4**.
-- **Navigasi lengket** dengan penanda posisi antar bagian, smooth scroll, dan menu lipat di layar kecil.
-- **Kartu proyek** yang bisa dibuka untuk detail; tautan repo muncul hanya untuk proyek yang repositorinya memang publik.
-- **Animasi halus** (latar bergerak, kilau skill) yang otomatis meredup saat pengguna mengaktifkan *reduce motion*.
-- **Aksesibilitas dasar**: label ARIA pada ikon, kontras aman, target sentuh lega, fokus keyboard terlihat.
+- Halaman responsif dengan tema gelap, navigasi dock, dan indikator posisi.
+- Efek visual dekoratif; gerakan dikurangi pada perangkat sentuh atau jika pengguna memilih *reduced motion*.
+- Tombol **Download CV** memanggil `window.print()`. CSS khusus cetak menyajikan CV berformat A4 dengan kontak, profil, pendidikan/pengalaman, proyek, dan teknologi. Pengguna memilih Save as PDF dari dialog browser.
+- Tautan kontak tersedia tanpa perlu formulir atau login.
 
-## Teknologi & keputusan
+## Teknologi dan dependensi
 
-- **Tanpa framework, tanpa build** — berkas statis yang bisa dilayani langsung oleh hosting mana pun.
-- **Nol permintaan eksternal untuk aset** — ikon berupa inline SVG, latar hero berupa WebP lokal, sehingga waktu muat tetap ringan.
-- **Konten terpusat** — `prd.md` §5 adalah sumber data tunggal; perubahan teks mengikuti dokumen itu.
-- **Aset dioptimalkan** — latar hero dikecilkan ke WebP (957 KB → 409 KB).
+HTML, CSS, JavaScript. Google Fonts memasok Archivo Black, Outfit, dan JetBrains Mono; CSS memiliki fallback font lokal. Ikon berupa web component Iconify (`iconify-icon` versi 1.0.7) dari CDN, yang dapat mengambil data ikon dari API Iconify. Keduanya merupakan dependensi eksternal visual, bukan dependensi build; teks, navigasi, kartu, dan fungsi cetak tidak bergantung pada keberhasilan ikon. Aset gambar proyek, favicon, dan gambar OG berada di repo.
 
-## Berkas
+## Struktur
 
-```
-index.html            seluruh konten halaman
-styles.css            tampilan, responsif, + stylesheet print (CV)
-script.js             tema, navigasi, scroll, expand proyek, tombol CV
-favicon.svg           ikon SVG
-favicon-32.png        ikon raster
-apple-touch-icon.png  ikon iOS
-og-image.jpg          gambar pratinjau saat dibagikan (1200×630)
-assets/
-  hero-bg.webp        latar hero
-prd.md                PRD: requirement + data konten
-todo.md               catatan pengerjaan
+```text
+index.html                 Konten, metadata, header CV
+styles.css                 Desain, responsif, reduced motion, cetak A4
+script.js                  Navigasi, efek dekoratif, print
+assets/ruangasn-home.jpg   Tangkapan layar publik RuangASN
+assets/hero-bg.webp        Aset visual tersimpan
+og-image.jpg               Gambar pratinjau berbagi
+favicon.svg                Ikon situs
+prd.md                     Persyaratan produk dan konten
+todo.md                    Catatan perubahan dan QA
 ```

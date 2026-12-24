@@ -11,6 +11,10 @@
 (function () {
   'use strict';
 
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  function allowEffects() { return !reducedMotion.matches && finePointer.matches; }
+
   // 1. Download / Print CV Trigger
   var printButtons = document.querySelectorAll('[data-print]');
   printButtons.forEach(function (btn) {
@@ -23,7 +27,7 @@
   (function initCursor() {
     var dot = document.getElementById('cursor-dot');
     var aura = document.getElementById('cursor-aura');
-    if (!dot || !aura) return;
+    if (!dot || !aura || !allowEffects()) return;
 
     var mouseX = window.innerWidth / 2;
     var mouseY = window.innerHeight / 2;
@@ -36,7 +40,9 @@
       mouseY = e.clientY;
       dot.style.left = mouseX + 'px';
       dot.style.top = mouseY + 'px';
+      if (!allowEffects()) return;
       if (!hasMoved) {
+        document.body.classList.add('has-custom-cursor');
         dot.style.opacity = '1';
         aura.style.opacity = '1';
         hasMoved = true;
@@ -48,7 +54,8 @@
       auraY += (mouseY - auraY) * 0.16;
       aura.style.left = auraX + 'px';
       aura.style.top = auraY + 'px';
-      requestAnimationFrame(loopAura);
+      if (allowEffects()) requestAnimationFrame(loopAura);
+      else document.body.classList.remove('has-custom-cursor');
     }
     requestAnimationFrame(loopAura);
 
@@ -67,9 +74,12 @@
 
   // 3. 3D Perspective Tilt Cards with Dynamic Specular Glare
   (function initTilt() {
+    if (!allowEffects()) return;
     var cards = document.querySelectorAll('.tilt-card');
     cards.forEach(function (card) {
+      var baseTransform = card.style.transform;
       card.addEventListener('mousemove', function (e) {
+        if (!allowEffects()) return;
         var rect = card.getBoundingClientRect();
         var x = e.clientX - rect.left;
         var y = e.clientY - rect.top;
@@ -85,7 +95,7 @@
       });
 
       card.addEventListener('mouseleave', function () {
-        card.style.transform = '';
+        card.style.transform = baseTransform;
       });
     });
   })();
@@ -96,7 +106,8 @@
     var rotatables = document.querySelectorAll('.scroll-rotate');
     var translatables = document.querySelectorAll('.scroll-translate-x');
     var scalables = document.querySelectorAll('.scroll-scale');
-    var parallaxes = document.querySelectorAll('.scroll-parallax');
+    // Only decorative overlays may move out of normal layout; text/buttons remain in place.
+    var parallaxes = Array.from(document.querySelectorAll('.scroll-parallax')).filter(function(el){return el.getAttribute('aria-hidden')==='true';});
 
     function onScroll() {
       var scrollY = window.pageYOffset || document.documentElement.scrollTop;
@@ -110,10 +121,12 @@
         scrollProgress.textContent = roundedPercent + '%';
       }
 
-      // Parallax text & backgrounds
+      if (!allowEffects()) return;
+
+      // Bounded parallax for decoration only.
       parallaxes.forEach(function (el) {
         var speed = parseFloat(el.getAttribute('data-speed') || '0.1');
-        el.style.transform = 'translateY(' + (scrollY * speed).toFixed(1) + 'px)';
+        el.style.transform = 'translateY(' + Math.max(-40, Math.min(40, scrollY * speed)).toFixed(1) + 'px)';
       });
 
       // Rotating elements on scroll (preserving base degree)
@@ -122,7 +135,7 @@
         var styleAttr = el.getAttribute('style') || '';
         var baseMatch = styleAttr.match(/--r:\s*([-\d.]+)deg/);
         var baseDeg = baseMatch ? parseFloat(baseMatch[1]) : 0;
-        el.style.transform = 'rotate(' + (baseDeg + (scrollY * speed)).toFixed(1) + 'deg)';
+        el.style.transform = 'rotate(' + (baseDeg + Math.max(-15, Math.min(15, scrollY * speed / 25))).toFixed(1) + 'deg)';
       });
 
       // Translating hazard tapes & marquees
@@ -131,15 +144,9 @@
         el.style.transform = 'translateX(' + (scrollY * speed).toFixed(1) + 'px)';
       });
 
-      // Viewport visibility scale trigger
+      // Keep all content legible, including content below the fold.
       scalables.forEach(function (el) {
-        var rect = el.getBoundingClientRect();
-        var isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        if (isVisible) {
-          el.style.opacity = '1';
-        } else {
-          el.style.opacity = '0.5';
-        }
+        el.style.opacity = '1';
       });
     }
 
@@ -157,21 +164,19 @@
 
     function updateActiveNav() {
       var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-      var currentId = '';
-
+      var currentId = sections[0] && sections[0].id;
       sections.forEach(function (sec) {
-        var top = sec.offsetTop - 180;
-        var height = sec.offsetHeight;
-        if (scrollY >= top && scrollY < top + height) {
-          currentId = sec.getAttribute('id');
-        }
+        if (sec.getBoundingClientRect().top <= Math.min(180, window.innerHeight / 3)) currentId = sec.id;
       });
-
-      if (currentId) {
-        navLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-        });
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+        currentId = sections[sections.length - 1].id;
       }
+      navLinks.forEach(function (link) {
+        var active = link.getAttribute('href') === '#' + currentId;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
     }
 
     window.addEventListener('scroll', updateActiveNav, { passive: true });

@@ -7,26 +7,30 @@
   <meta name="color-scheme" content="dark" />
   <title>Danu Ranggana | Web Developer</title>
   <meta name="description"
-    content="Fresh graduate S1 Teknik Informatika. Web developer spesialisasi Laravel, Next.js, modern UI/UX, dan AI agents. Pemalang, Jawa Tengah." />
+    content="Portofolio Danu Ranggana, lulusan S1 Teknik Informatika dan web developer dari Pemalang. Karya pilihan: Temanten dan RuangASN." />
   <meta name="author" content="Danu Ranggana" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Danu Ranggana" />
   <meta property="og:title" content="Danu Ranggana | Web Developer" />
   <meta property="og:description"
-    content="Portfolio Danu Ranggana — Web Developer & Fresh Graduate S1 TI. Explore selected works, tech arsenal, dan background." />
-  <meta property="og:image" content="og-image.jpg" />
+    content="Portofolio web developer Danu Ranggana: Temanten, RuangASN, teknologi, pengalaman, dan CV." />
+  <link rel="canonical" href="https://portofolio.danur.web.id/" />
+  <meta property="og:url" content="https://portofolio.danur.web.id/" />
+  <meta property="og:image" content="https://portofolio.danur.web.id/og-image.jpg" />
+  <meta property="og:image:alt" content="Danu Ranggana — Web Developer" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#0a0a0c" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" async></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <!-- Custom Magnetic Cursor Elements -->
   <div id="cursor-dot" aria-hidden="true"></div>
   <div id="cursor-aura" aria-hidden="true"></div>
@@ -59,7 +63,7 @@
 
     <!-- Navigation Dock -->
     <nav class="nav-dock" id="main-nav" aria-label="Navigasi Utama">
-      <a href="#hero" class="nav-dock-link active" id="nav-home">Home</a>
+      <a href="#hero" class="nav-dock-link active" id="nav-home" aria-current="location">Home</a>
       <a href="#arsenal" class="nav-dock-link" id="nav-skills">Skills</a>
       <a href="#work" class="nav-dock-link" id="nav-work">Work</a>
       <a href="#experience" class="nav-dock-link" id="nav-experience">Experience</a>
@@ -70,6 +74,7 @@
       </button>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
       <!-- Ambient Glows -->
@@ -124,10 +129,10 @@
 
             <!-- Floating Stickers -->
             <div class="sticker sticker-hero-1 scroll-rotate" style="--r:-5deg" data-speed="0.2" aria-hidden="true">
-              LARAVEL 12 ARCHITECT
+              WEB DEVELOPMENT
             </div>
             <div class="sticker sticker-hero-2 scroll-rotate" style="--r:8deg" data-speed="-0.15" aria-hidden="true">
-              BPS PEMALANG ALUMNI
+              MAGANG BPS · 2024
             </div>
           </div>
 
@@ -142,15 +147,14 @@
                   <span class="dot yellow"></span>
                   <span class="dot green"></span>
                 </div>
-                <span class="terminal-title">guest@danu-terminal:~</span>
+                <span class="terminal-title">profile@portfolio · ilustrasi</span>
               </div>
               <div class="terminal-body">
                 <div><span class="t-prompt">$</span> cat init.sh</div>
                 <div class="t-dim">&gt; Initializing Danu Ranggana profile...</div>
-                <div><span class="t-prompt">$</span> laravel -v</div>
-                <div class="t-dim">&gt; Laravel Framework 12.0.x [Ready]</div>
-                <div><span class="t-prompt">$</span> ping bps_pemalang -c 1</div>
-                <div class="t-dim">&gt; 64 bytes from data_systems: time=0.01ms</div>
+                <div><span class="t-prompt">$</span> cat projects.txt</div>
+                <div class="t-dim">&gt; Temanten · Next.js / TypeScript</div>
+                <div class="t-dim">&gt; RuangASN · JavaScript / PostgreSQL</div>
                 <div><span class="t-prompt">$</span> status --academic</div>
                 <div class="t-dim">&gt; S1 Teknik Informatika · Available For Work</div>
                 <div class="t-cursor-line"><span class="t-prompt">$</span> <span class="t-blink"></span></div>
@@ -169,7 +173,7 @@
               </svg>
               <div class="rotating-badge-center">
                 <div class="badge-icon-box wiggle-hover">
-                  <iconify-icon icon="lucide:code-2"></iconify-icon>
+                  <iconify-icon aria-hidden="true" icon="lucide:code-2"></iconify-icon>
                 </div>
               </div>
             </div>
@@ -238,7 +242,7 @@
 
       <div class="section-container">
         <div class="section-heading-wrap scroll-parallax" data-speed="0.05">
-          <h2 class="section-title glitch-text" data-text="TECH ARSENAL MATRIX">TECH ARSENAL MATRIX</h2>
+          <h2 class="section-title glitch-text" data-text="TECH ARSENAL MATRIX"><span class="screen-label">TECH ARSENAL MATRIX</span><span class="print-label">Teknologi</span></h2>
           <div class="heading-line"></div>
         </div>
 
@@ -246,38 +250,38 @@
         <div class="sticker-cloud">
           <!-- Central Large Badges -->
           <div class="tilt-card sticker-chip chip-laravel scroll-scale" style="transform: rotate(-3deg)">
-            <iconify-icon icon="logos:laravel"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:laravel"></iconify-icon>
             <span class="chip-text">Laravel 12</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-php scroll-scale" style="transform: rotate(2deg)">
-            <iconify-icon icon="logos:php"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:php"></iconify-icon>
             <span class="chip-text">PHP 8.x</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-nextjs scroll-scale" style="transform: rotate(-1deg)">
-            <iconify-icon icon="logos:nextjs-icon"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:nextjs-icon"></iconify-icon>
             <span class="chip-text dark">Next.js</span>
           </div>
 
           <!-- Medium Badges -->
           <div class="tilt-card sticker-chip chip-js scroll-scale" style="transform: rotate(5deg)">
-            <iconify-icon icon="logos:javascript"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:javascript"></iconify-icon>
             <span class="chip-text">JavaScript</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-mysql scroll-scale" style="transform: rotate(-6deg)">
-            <iconify-icon icon="logos:mysql"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:mysql"></iconify-icon>
             <span class="chip-text">MySQL</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-postgres scroll-scale" style="transform: rotate(4deg) skewX(-10deg)">
-            <iconify-icon icon="logos:postgresql"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:postgresql"></iconify-icon>
             <span class="chip-text skew-back">PostgreSQL</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-python scroll-scale" style="transform: rotate(-8deg)">
-            <iconify-icon icon="logos:python"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:python"></iconify-icon>
             <span class="chip-text dark">Python</span>
           </div>
 
@@ -295,13 +299,13 @@
           </div>
 
           <div class="tilt-card sticker-chip chip-rest scroll-scale" style="transform: rotate(-4deg)">
-            <iconify-icon icon="lucide:network"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="lucide:network"></iconify-icon>
             <span>REST API</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-docker scroll-scale" style="transform: rotate(7deg)">
             <span class="sub-label">Container</span>
-            <span class="chip-bold"><iconify-icon icon="logos:docker-icon"></iconify-icon> Docker</span>
+            <span class="chip-bold"><iconify-icon aria-hidden="true" icon="logos:docker-icon"></iconify-icon> Docker</span>
           </div>
 
           <div class="tilt-card sticker-chip chip-vite scroll-scale" style="transform: rotate(-10deg)">
@@ -313,7 +317,7 @@
           </div>
 
           <div class="tilt-card sticker-chip chip-node scroll-scale" style="transform: rotate(-12deg)">
-            <iconify-icon icon="logos:nodejs-icon"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="logos:nodejs-icon"></iconify-icon>
             <span>Node.js</span>
           </div>
 
@@ -334,12 +338,12 @@
 
     <!-- Work Bento Section -->
     <section id="work" class="work-section">
-      <div class="parallax-watermark wm-work scroll-parallax" data-speed="-0.1" aria-hidden="true">04</div>
+      <div class="parallax-watermark wm-work scroll-parallax" data-speed="-0.1" aria-hidden="true">02</div>
 
       <div class="section-container">
         <div class="work-header-wrap">
           <h2 class="section-title-large scroll-parallax" data-speed="0.05">
-            Selected <br><span class="text-outline glitch-text" data-text="Work">Work</span>
+            <span class="screen-label">Selected <br><span class="text-outline glitch-text" data-text="Work">Work</span></span><span class="print-label">Proyek Pilihan</span>
           </h2>
           <div class="work-header-meta">
             <div class="work-nodes-badge">[ 02 ] PROJECTS</div>
@@ -361,40 +365,41 @@
                 <span class="dot green"></span>
               </div>
               <div class="browser-url-bar">
-                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
-                <span>https://temanten.id</span>
+                <iconify-icon aria-hidden="true" icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>Temanten · Proyek privat</span>
               </div>
-              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
             </div>
 
             <div class="card-tag-row">
-              <span class="tag gold-tag">Client Project</span>
+              <span class="tag gold-tag">Pengembangan aplikasi</span>
             </div>
 
             <div class="card-content-wrap">
               <h3 class="card-title glitch-text" data-text="Temanten">Temanten</h3>
               <p class="card-desc">
-                Platform undangan pernikahan digital interaktif dengan sistem RSVP real-time, live countdown timer,
-                audio background player, dan generator link undangan tamu yang dapat dikustomisasi secara elegan.
+                Platform undangan pernikahan digital dengan pilihan tema, editor undangan, tautan tamu, dan pengelolaan RSVP. Proyek dalam pengembangan; demo dapat diminta melalui kontak.
               </p>
               <div class="tech-pills-row">
-                <span class="tech-pill pill-laravel"><iconify-icon icon="logos:laravel"></iconify-icon> Laravel
-                  12</span>
-                <span class="tech-pill pill-alpine">Alpine.js</span>
-                <span class="tech-pill pill-mysql"><iconify-icon icon="logos:mysql"></iconify-icon> MySQL</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:nextjs-icon"></iconify-icon> Next.js 14</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:typescript-icon"></iconify-icon> TypeScript</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:postgresql"></iconify-icon> PostgreSQL</span>
+                <span class="tech-pill">Drizzle ORM</span>
               </div>
             </div>
 
-            <div class="mockup-frame mockup-center">
+            <div class="mockup-frame mockup-center temanten-concept" role="img" aria-label="Ilustrasi konsep undangan, bukan tangkapan layar aplikasi">
+              <span class="mockup-caption" aria-hidden="true">Ilustrasi konsep</span>
               <div class="mockup-gradient-bg gold-grad"></div>
               <div class="mockup-phone">
-                <iconify-icon icon="lucide:heart" class="phone-heart-icon"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:heart" class="phone-heart-icon"></iconify-icon>
                 <div class="phone-line-1"></div>
                 <div class="phone-line-2"></div>
                 <div class="phone-badge">Nama Tamu</div>
                 <div class="phone-btn-group">
                   <div class="phone-btn-rsvp">Hadir</div>
-                  <div class="phone-btn-absent">Absen</div>
+                  <div class="phone-btn-absent">Ragu</div>
+                  <div class="phone-btn-absent">Tidak</div>
                 </div>
               </div>
             </div>
@@ -403,11 +408,11 @@
               <button type="button" disabled class="btn-card-disabled" id="proj-code-2"
                 title="Repositori proyek ini bersifat privat">
                 <span>Private Repo</span>
-                <iconify-icon icon="lucide:lock"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:lock"></iconify-icon>
               </button>
               <a href="#contact" class="btn-card-demo gold-glow" id="proj-demo-2">
                 <span>Request Demo</span>
-                <iconify-icon icon="lucide:external-link"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:external-link"></iconify-icon>
               </a>
             </div>
 
@@ -425,10 +430,10 @@
                 <span class="dot green"></span>
               </div>
               <div class="browser-url-bar">
-                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
-                <span>https://ruangasn-tau.vercel.app/</span>
+                <iconify-icon aria-hidden="true" icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>https://ruangasn.danur.web.id/</span>
               </div>
-              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
             </div>
 
             <div class="card-tag-row">
@@ -438,29 +443,31 @@
             <div class="card-content-wrap">
               <h3 class="card-title glitch-text" data-text="RuangASN">RuangASN</h3>
               <p class="card-desc">
-                Platform persiapan seleksi ASN dengan materi, latihan TWK/TIU/TKP, dan simulasi tryout 110 soal dalam 100 menit.
+                Platform persiapan seleksi ASN dengan informasi formasi, latihan SKD (TWK/TIU/TKP) dan SKB, simulasi CAT 110 soal, serta Pusat Latihan Psikotes.
               </p>
               <div class="tech-pills-row">
-                <span class="tech-pill"><iconify-icon icon="logos:javascript"></iconify-icon> JavaScript</span>
-                <span class="tech-pill"><iconify-icon icon="logos:postgresql"></iconify-icon> PostgreSQL (Prisma Postgres)</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:javascript"></iconify-icon> JavaScript</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:vitejs"></iconify-icon> Vite</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:postgresql"></iconify-icon> PostgreSQL</span>
+                <span class="tech-pill">Prisma ORM</span>
               </div>
             </div>
 
             <div class="mockup-frame ruangasn-screenshot">
-              <img src="assets/ruangasn-home.jpg" width="1280" height="700" loading="lazy" decoding="async"
-                alt="Beranda RuangASN dengan judul Asah Kemampuan dan panel formasi CPNS.">
+              <img src="assets/ruangasn-home.jpg" width="1280" height="760" loading="lazy" decoding="async"
+                alt="Tangkapan layar beranda publik RuangASN: Kenali peluangmu. Siapkan langkahmu, navigasi latihan dan panel formasi CPNS.">
             </div>
 
             <div class="card-btn-row">
               <button type="button" disabled class="btn-card-disabled" id="proj-code-4"
                 title="Repositori proyek ini bersifat privat">
                 <span>Private Repo</span>
-                <iconify-icon icon="lucide:lock"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:lock"></iconify-icon>
               </button>
-              <a href="https://ruangasn-tau.vercel.app/" target="_blank" rel="noopener noreferrer"
+              <a href="https://ruangasn.danur.web.id/" target="_blank" rel="noopener noreferrer"
                 class="btn-card-demo orange-glow" id="proj-demo-4">
                 <span>Lihat Website</span>
-                <iconify-icon icon="lucide:external-link"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:external-link"></iconify-icon>
               </a>
             </div>
 
@@ -474,18 +481,19 @@
     <section id="experience" class="credentials-section">
       <div class="credentials-tape" aria-hidden="true">
         <div class="credentials-tape-text scroll-translate-x" data-speed="1.5">
-          SYSTEM INITIALIZED /// CREDENTIALS VERIFIED /// S1 Teknik Informatika /// SYSTEM INITIALIZED /// CREDENTIALS VERIFIED
+          SYSTEM INITIALIZED /// LEARNING JOURNEY /// S1 Teknik Informatika /// SYSTEM INITIALIZED /// LEARNING JOURNEY
           ///
         </div>
       </div>
 
       <div class="section-container">
+        <h2 class="print-section-title">Pengalaman &amp; Pendidikan</h2>
         <div class="credentials-grid">
           <!-- Experience Card -->
           <div class="tilt-card credential-card scroll-scale">
             <div class="shine"></div>
             <div class="card-ghost-icon" aria-hidden="true">
-              <iconify-icon icon="lucide:briefcase"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:briefcase"></iconify-icon>
             </div>
             <div class="cred-category cyan-text">Experience</div>
             <h3 class="cred-title">BPS Pemalang</h3>
@@ -502,15 +510,14 @@
           <div class="tilt-card credential-card gold-border scroll-scale" style="transition-delay: 100ms">
             <div class="shine"></div>
             <div class="card-ghost-icon gold-text" aria-hidden="true">
-              <iconify-icon icon="lucide:graduation-cap"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:graduation-cap"></iconify-icon>
             </div>
             <div class="cred-category gold-text">Academic</div>
             <h3 class="cred-title">S1 Teknik Informatika</h3>
             <div class="cred-place">Institut Widya Pratama Pekalongan</div>
             <div class="cred-date">2021 – 2025</div>
             <p class="cred-body">
-              Fokus pada rekayasa perangkat lunak web, arsitektur database, dan algoritma cerdas. Mempertahankan
-              konsistensi akademik tinggi sepanjang perkuliahan.
+              Fokus pada pengembangan perangkat lunak web, pengelolaan database, dan pemecahan masalah.
             </p>
           </div>
 
@@ -518,14 +525,14 @@
           <div class="tilt-card credential-card scroll-scale" style="transition-delay: 200ms">
             <div class="shine"></div>
             <div class="card-ghost-icon orange-text" aria-hidden="true">
-              <iconify-icon icon="lucide:award"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:award"></iconify-icon>
             </div>
             <div class="cred-category orange-text">Certifications</div>
             <h3 class="cred-title">Kompetensi</h3>
             <div class="cert-list">
               <div class="cert-item">
                 <div class="cert-icon-box orange-box">
-                  <iconify-icon icon="lucide:network"></iconify-icon>
+                  <iconify-icon aria-hidden="true" icon="lucide:network"></iconify-icon>
                 </div>
                 <div>
                   <h4 class="cert-name">CCNA v7</h4>
@@ -534,7 +541,7 @@
               </div>
               <div class="cert-item">
                 <div class="cert-icon-box cyan-box">
-                  <iconify-icon icon="lucide:shield-check"></iconify-icon>
+                  <iconify-icon aria-hidden="true" icon="lucide:shield-check"></iconify-icon>
                 </div>
                 <div>
                   <h4 class="cert-name">BNSP TKJ</h4>
@@ -546,6 +553,8 @@
         </div>
       </div>
     </section>
+
+    </main>
 
     <!-- Contact & Footer Strip -->
     <footer id="contact" class="site-footer">
@@ -574,22 +583,22 @@
 
         <div class="footer-social-links">
           <a href="mailto:danuranggana9@gmail.com" class="social-btn" title="Email: danuranggana9@gmail.com">
-            <iconify-icon icon="lucide:mail"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="lucide:mail"></iconify-icon>
             <span>Email</span>
           </a>
           <a href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener noreferrer" class="social-btn"
             title="LinkedIn: Danu Ranggana">
-            <iconify-icon icon="lucide:linkedin"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="lucide:linkedin"></iconify-icon>
             <span>LinkedIn</span>
           </a>
           <a href="https://github.com/DanU-R" target="_blank" rel="noopener noreferrer" class="social-btn"
             title="GitHub: DanU-R">
-            <iconify-icon icon="lucide:github"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="lucide:github"></iconify-icon>
             <span>GitHub</span>
           </a>
           <a href="https://wa.me/6289501927317" target="_blank" rel="noopener noreferrer" class="social-btn"
             title="WhatsApp: +62 895-0192-7317">
-            <iconify-icon icon="lucide:message-circle"></iconify-icon>
+            <iconify-icon aria-hidden="true" icon="lucide:message-circle"></iconify-icon>
             <span>WhatsApp</span>
           </a>
         </div>
