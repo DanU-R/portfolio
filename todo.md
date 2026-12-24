@@ -30,6 +30,13 @@ Basis audit: commit `b09df74711b6c310350a243c4996e8cb240475ce`.
 - [x] Dua muka proyek tetap pada satu instalasi batu berputar, alas tetap dan tekstur original.
 - [x] Drag desktop, swipe mobile, tombol dan keyboard; gerak idle halus, reduced motion.
 
+## Working Archive (basis ebbe14ab)
+
+- [x] Konsep alternatif arsip fisik dengan indeks, ring binder, tekstur kertas dan cloth, tab map, cap dan clip.
+- [x] Dua berkas proyek aktual, catatan cakupan fitur tanpa timeline rekaan, akses profil, pengalaman, teknologi, kontak.
+- [x] Pergantian lembar berlapis, deep link, keyboard, gesture mobile dan reduced motion; CV cetak terpisah.
+- [x] Chromium 1440/390/320, klik proyek/kontak, semua tab, keyboard, swipe event, back/deep link, page-turn timeline, pergantian cepat, dan CV A4 satu halaman.
+
 ## Verifikasi dan rilis
 
 - [x] Pemeriksaan ulang Chromium desktop/mobile/keyboard, fallback aset eksternal, gesture, reduced motion dan cetak A4.
