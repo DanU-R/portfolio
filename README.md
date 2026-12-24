@@ -23,8 +23,8 @@ Buka `http://localhost:8000/`. Situs produksi yang digunakan adalah [portofolio.
 
 ## Fitur
 
-- Folded Exhibition: pameran digital dengan panel berengsel 3D, navigasi proyek melalui tombol, keyboard, dan swipe horizontal. Informasi detail mengikuti proyek aktif.
-- Tata letak mobile menampilkan satu panel yang mudah dibaca; gerakan dikurangi jika pengguna memilih *reduced motion*. Tanpa JavaScript, kedua panel dan catatan proyek tetap dapat dibaca.
+- Folded Exhibition: pameran digital dengan plakat dinding yang disorot lampu dan instalasi batu 3D dua muka pada alas putar. Navigasi proyek melalui tombol, keyboard, drag atau swipe horizontal. Informasi detail mengikuti proyek aktif.
+- Tata letak mobile menggunakan instalasi berukuran ringkas dengan muka aktif yang mudah dibaca; gerakan dikurangi jika pengguna memilih *reduced motion*. Tanpa JavaScript, kedua panel dan catatan proyek tetap dapat dibaca.
 - Tombol **CV / Cetak** memanggil `window.print()`. CSS khusus cetak menyajikan CV berformat A4 dengan kontak, profil, pendidikan/pengalaman, proyek, dan teknologi. Pengguna memilih Save as PDF dari dialog browser.
 - Tautan kontak tersedia tanpa perlu formulir atau login.
 
@@ -40,6 +40,7 @@ styles.css                 Desain, responsif, reduced motion, cetak A4
 script.js                  Navigasi panel, gesture, print
 assets/ruangasn-home.jpg   Tangkapan layar publik RuangASN
 assets/folded-gallery-room.webp  Latar galeri dekoratif original
+assets/gallery-basalt.webp   Tekstur batu dekoratif original
 assets/hero-bg.webp        Aset visual versi sebelumnya
 og-image.jpg               Gambar pratinjau berbagi
 favicon.svg                Ikon situs

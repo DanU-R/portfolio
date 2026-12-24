@@ -24,6 +24,12 @@ Basis audit: commit `b09df74711b6c310350a243c4996e8cb240475ce`.
 - [x] Pemilih proyek, swipe, tombol, fokus keyboard, detail proyek aktif, reduced motion.
 - [x] Pertahankan konten profil, perjalanan, teknologi dan CV cetak.
 
+## Polesan instalasi fisik (basis 7c503f6)
+
+- [x] Plakat menempel pada dinding, lampu kuningan terpisah di atas dan pencahayaan jatuh lembut.
+- [x] Dua muka proyek tetap pada satu instalasi batu berputar, alas tetap dan tekstur original.
+- [x] Drag desktop, swipe mobile, tombol dan keyboard; gerak idle halus, reduced motion.
+
 ## Verifikasi dan rilis
 
 - [x] Pemeriksaan ulang Chromium desktop/mobile/keyboard, fallback aset eksternal, gesture, reduced motion dan cetak A4.

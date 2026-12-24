@@ -43,3 +43,143 @@
   .technology-list dt,.technology-list dd{font-size:11px}
   .stack li,.journey-date{font-size:10px}
 }
+
+/* Wall-mounted plaque and a genuine solid rotating exhibition installation. */
+.identity{padding:110px 0 25px;isolation:isolate}
+.plaque-light{left:calc(50% - 13px);top:0;width:94px;height:90px;transform:translateX(-50%);border:0;border-radius:0;filter:none;z-index:4;pointer-events:none}
+.plaque-light:before,.plaque-light:after{content:none}
+.sconce-mount{position:absolute;left:4px;top:27px;width:27px;height:39px;border-radius:50%;background:radial-gradient(ellipse at 31% 28%,#d8ac78,#755032 39%,#31231e 75%);border:1px solid #aa8056;box-shadow:3px 4px 3px #070505d9,inset 0 0 0 3px #3f2c1d}
+.sconce-mount:after{content:"";position:absolute;inset:5px 8px;border-top:1px solid #f1c28e;border-bottom:1px solid #37251a}
+.sconce-arm{position:absolute;left:16px;top:6px;width:51px;height:43px;border:3px solid #a77843;border-left-color:#dcb17c;border-right-color:#684622;border-bottom:0;border-radius:50% 50% 0 0;filter:drop-shadow(2px 2px 2px #080607);transform:rotate(-5deg)}
+.sconce-shade{position:absolute;left:51px;top:37px;width:38px;height:46px;clip-path:polygon(27% 0,72% 0,87% 13%,100% 95%,86% 100%,15% 100%,0 95%,13% 13%);background:linear-gradient(95deg,#3b2415 2%,#8b623c 16%,#e4b47b 42%,#ab7948 60%,#4d301a 90%);border:1px solid #8f663b;filter:drop-shadow(1px 4px 3px #0009)}
+.sconce-bulb{position:absolute;left:53px;top:78px;width:34px;height:8px;border-radius:50%;background:#fff0bd;box-shadow:0 0 6px 2px #fff0bf,0 2px 20px 6px #ffb45e85,0 9px 45px 12px #e6a45a30}
+.plaque-beam{position:absolute;top:83px;left:-9%;width:118%;height:calc(100% - 83px);pointer-events:none;z-index:3;background:radial-gradient(ellipse at 56% 4%,#ffd0986a 0%,#eaa65d28 28%,#d89b4a0c 57%,transparent 72%);clip-path:polygon(54% 0,60% 0,100% 88%,0 88%);mix-blend-mode:screen}
+.plaque{z-index:1;transform:perspective(950px) rotateY(13deg) rotateZ(1.2deg);transform-origin:left center;border:1px solid #b68a62;border-top-color:#e0ad7c;border-left-color:#725136;padding:26px 22px 24px;background:radial-gradient(ellipse at 58% 0,#f3be8054,transparent 64%),repeating-linear-gradient(1deg,#c4a17f07 0 1px,#110d1106 1px 3px),linear-gradient(115deg,#735038 0%,#33272a 32%,#231d24 73%,#563a2e);box-shadow:2px 3px 0 #0a0809c9,7px 8px 11px #0009,0 0 1px #000,inset 1px 1px 1px #edc4944a,inset -2px -2px 4px #110f15b0}
+.plaque:before,.plaque:after,.plaque-fasteners:before,.plaque-fasteners:after{width:8px;height:8px;background:radial-gradient(circle at 30% 26%,#ffe0af,#b78249 35%,#684420 70%,#291c12);border:1px solid #9d6b3c;border-radius:50%;box-shadow:1px 2px 2px #0b0807,inset 0 0 1px #fff5d4a3}
+.plaque-fasteners:before,.plaque-fasteners:after{content:"";position:absolute;bottom:9px}
+.plaque-fasteners:before{left:9px}.plaque-fasteners:after{right:9px}
+.sculpture-rotor{display:grid;gap:20px}.sculpture-cap,.sculpture-wall,.stone-plinth{display:none}
+.js-gallery .stage{--face-size:700px;--face-height:calc(var(--face-size)*.59375 + 94px);--angle:-14deg;--pivot:calc(var(--face-size)/-2);height:calc(var(--face-height) + 54px);perspective:2150px;perspective-origin:49% 32%;transform-style:preserve-3d;isolation:auto;overflow:visible;cursor:grab}
+.js-gallery .stage[data-face="1"]{--angle:-76deg}
+.js-gallery .sculpture-rotor{position:absolute;display:block;left:49%;top:0;margin-left:calc(var(--face-size)/-2);width:var(--face-size);height:var(--face-height);transform-style:preserve-3d;transform:translateZ(var(--pivot)) rotateY(var(--angle));transition:transform 1.2s cubic-bezier(.35,.06,.18,.99);will-change:transform;z-index:3;animation:monolith-idle 11s ease-in-out infinite;transform-origin:center center}
+@keyframes monolith-idle{0%,100%{rotate:y 0deg}45%{rotate:y -1.1deg}73%{rotate:y .55deg}}
+.js-gallery .stage:hover .sculpture-rotor,.js-gallery .stage:focus-within .sculpture-rotor,.js-gallery .stage.is-switching .sculpture-rotor{animation-play-state:paused}
+.js-gallery .stage.is-initializing .sculpture-rotor{transition:none!important;animation:none!important}
+.js-gallery .stage.is-dragging .sculpture-rotor{transition:none;animation-play-state:paused;transform:translateZ(var(--pivot)) rotateY(calc(var(--angle) + var(--drag-turn,0deg)))}
+.js-gallery .stage.is-dragging{cursor:grabbing}
+.js-gallery .sculpture-rotor .exhibit-panel{position:absolute;inset:0;margin:0;width:var(--face-size);height:var(--face-height);left:0;top:0;box-sizing:border-box;display:flex;flex-direction:column;transform-origin:center;transition:filter .8s ease;transform-style:preserve-3d;backface-visibility:hidden;visibility:visible;opacity:1;z-index:auto;animation:none!important;box-shadow:inset 0 0 0 1px #0009,inset 0 0 12px #0b0a0d,0 2px 3px #0008;border:2px solid #9f7955;border-top-color:#d7b48f;border-left-color:#604730;border-right-color:#a78560;border-bottom-color:#5e493c;background:linear-gradient(135deg,#ae8a6760,transparent 12%,#13131a97 47%,#81614837 85%),url('assets/gallery-basalt.webp') 50% 50% / 340px 340px,linear-gradient(120deg,#37343a,#15151b 50%,#4c4443);padding:12px 12px 0}
+.js-gallery .sculpture-rotor .exhibit-panel[data-panel="0"]{transform:translateZ(calc(var(--face-size)/2))}
+.js-gallery .sculpture-rotor .exhibit-panel[data-panel="1"]{transform:rotateY(90deg) translateZ(calc(var(--face-size)/2))}
+.js-gallery .sculpture-rotor .exhibit-panel.is-active{filter:brightness(1);pointer-events:auto}
+.js-gallery .sculpture-rotor .exhibit-panel.is-wing{filter:brightness(.57) saturate(.8);pointer-events:none}
+.js-gallery .sculpture-rotor .panel-screen{flex:none;border:3px solid #130f14;outline:1px solid #d1ad7dae;box-shadow:0 0 0 3px #71593d56,0 3px 10px #04040795}
+.js-gallery .sculpture-rotor .panel-caption{flex:1;min-height:0;padding:15px 8px;gap:12px}
+.js-gallery .sculpture-rotor .hinge{display:none}
+.js-gallery .sculpture-cap,.js-gallery .sculpture-wall{display:block;position:absolute;width:var(--face-size);background:linear-gradient(156deg,#71675d4d,#0d0d13bc),url('assets/gallery-basalt.webp') 50% 50% / 340px 340px,#27262d;backface-visibility:hidden;border:2px solid #7f654c;box-shadow:inset 0 0 12px #06060b86}
+.js-gallery .sculpture-cap{height:var(--face-size);top:calc(var(--face-size)/-2);left:0;transform:rotateX(90deg);border-color:#b58f67 #75604d #8c7054}
+.js-gallery .sculpture-wall{height:var(--face-height);top:0;left:0}
+.js-gallery .sculpture-back{transform:rotateY(180deg) translateZ(calc(var(--face-size)/2))}
+.js-gallery .sculpture-left{transform:rotateY(-90deg) translateZ(calc(var(--face-size)/2))}
+.js-gallery .stone-plinth{display:block;position:absolute;left:2%;width:96%;bottom:0;height:68px;border-radius:50%/35%;background:linear-gradient(180deg,#22222b 0%,#423b37 35%,#1b1b23 78%,#101018 100%);box-shadow:0 16px 17px #05040a9c,0 6px 3px #000b,inset 0 -1px 0 #bc9471a3;border:1px solid #8f735680;z-index:1;pointer-events:none}
+.js-gallery .stone-plinth:before{content:"";position:absolute;top:-9px;left:1%;width:98%;height:42px;border-radius:50%;background:radial-gradient(ellipse at 52% 35%,#08080fba,#4039417a 60%,#594d3fe8 93%),url('assets/gallery-basalt.webp') 50% 50% / 240px 240px,#312e32;border:1px solid #c39c75;box-shadow:inset 0 -4px 7px #08080db0,0 3px 4px #06060c}
+.plinth-ring{position:absolute;left:2%;right:2%;bottom:7px;height:32px;border-bottom:2px solid #d2a5779c;border-radius:0 0 50% 50%;box-shadow:0 6px 6px -5px #ffc38c8a}
+.js-gallery .stage .wing-target{top:13%;height:63%;width:18%;right:0;left:auto;align-items:flex-end;z-index:6}
+.js-gallery .stage[data-face="1"] .wing-target{left:0;right:auto}
+.js-gallery .gallery-controls{margin-top:19px;padding-right:0}
+.js-gallery .stage .wing-target>span{background:#211b22d9;border-color:#a78b6b;padding:7px 10px;font-size:11px}
+@media(min-width:801px) and (max-width:1100px){
+ .identity{padding-top:108px}
+ .js-gallery .sculpture-rotor .panel-caption{padding:10px 3px;gap:7px}
+ .js-gallery .stage{--face-height:calc(var(--face-size)*.59375 + 88px)}
+}
+@media(max-width:800px){
+ .identity{padding-top:62px;padding-bottom:21px}
+ .plaque-light{display:block;top:-11px;left:calc(50% - 8px);width:94px;height:90px;transform:translateX(-50%) scale(.62);transform-origin:center top}
+ .plaque-beam{top:43px;height:calc(100% - 43px);left:0;width:100%;background:radial-gradient(ellipse at 55% 2%,#ffd09b6b,transparent 69%)}
+ .plaque{transform:perspective(1000px) rotateY(3deg) rotateZ(.4deg);padding:17px 17px 15px}
+ .plaque-location{margin-top:10px}
+ .js-gallery .stage{display:block;aspect-ratio:auto;perspective:1250px;perspective-origin:50% 35%;--angle:-7deg;--face-height:calc(var(--face-size)*.59375 + 91px);height:calc(var(--face-height) + 41px);cursor:auto}
+ .js-gallery .stage[data-face="1"]{--angle:-83deg}
+ .js-gallery .sculpture-rotor{left:49.5%;transition-duration:1.05s}
+ .js-gallery .sculpture-rotor .exhibit-panel{padding:8px 8px 0}
+ .js-gallery .sculpture-rotor .panel-caption{padding:8px 1px;gap:6px;flex-wrap:wrap;align-content:center}
+ .js-gallery .sculpture-rotor .panel-caption h3{font-size:clamp(15px,4.6vw,23px)}
+ .js-gallery .sculpture-rotor .panel-caption p{font-size:8.5px;margin-top:3px;line-height:1.3}
+ .js-gallery .sculpture-rotor .exhibit-number{font-size:20px;padding-left:4px}
+ .js-gallery .sculpture-rotor .exhibit-action{font-size:10px;min-height:40px;padding:7px 8px;gap:3px}
+ .js-gallery .stone-plinth{height:45px;left:1%;width:98%}
+ .js-gallery .stone-plinth:before{height:25px;top:-5px}
+ .plinth-ring{bottom:4px;height:20px}
+ .js-gallery .stage .wing-target{display:none}
+ .js-gallery .gallery-controls{margin-top:15px}
+ .js-gallery .gallery-hint{font-size:9px!important}
+}
+@media(max-width:390px){
+ .plaque{padding:15px 13px 14px}
+ .js-gallery .stage{--face-height:calc(var(--face-size)*.59375 + 100px)}
+ .js-gallery .sculpture-rotor .panel-caption{gap:5px}
+ .js-gallery .sculpture-rotor .panel-caption p{font-size:8px}
+ .js-gallery .sculpture-rotor .exhibit-action{font-size:10px;padding:6px 7px;min-height:37px}
+}
+@media(prefers-reduced-motion:reduce){
+ .js-gallery .sculpture-rotor{animation:none!important;transition:none!important;rotate:none!important;will-change:auto!important}
+}
+/* The wall wash falls off naturally; the lamp never intersects the sign. */
+@media(min-width:801px){
+ .identity{align-self:start;margin-top:8px}
+ .exhibition-inner{padding-top:24px}
+ .js-gallery .stage{--angle:-18deg;height:calc(var(--face-height) + 73px)}
+ .js-gallery .stage[data-face="1"]{--angle:-72deg}
+ .js-gallery .stone-plinth{height:52px;transform:translateZ(-25px);bottom:0}
+ .js-gallery .stone-plinth:before{top:-5px;height:30px}
+ .plinth-ring{height:23px;bottom:5px}
+}
+.plaque-beam{clip-path:none;filter:blur(9px);background:radial-gradient(ellipse 37% 48% at 56% 8%,#ffce9263 0%,#fac17c44 24%,#e2a35d20 51%,transparent 96%);mask-image:radial-gradient(ellipse 65% 70% at 56% 22%,#000 15%,#000b 55%,transparent 100%)}
+.js-gallery .stage.is-switching .wing-target,.js-gallery .stage.is-dragging .wing-target{visibility:hidden}
+.js-gallery .stage .wing-target{padding:0 0 8px;justify-content:center}
+.js-gallery .stage .wing-target>span{font-size:10px;padding:5px 7px;line-height:1.3;box-shadow:0 2px 5px #0005}
+@media(max-width:800px){
+ .identity{margin-top:0}
+ .plaque-beam{filter:blur(6px);background:radial-gradient(ellipse 38% 55% at 56% 3%,#ffce9263 0%,#f0b87f36 32%,transparent 98%)}
+ .js-gallery .stone-plinth{transform:translateZ(-15px)}
+}
+/* Physical plinth: stacked horizontal stone discs share the rotor's actual floor plane. */
+.js-gallery .stone-plinth{
+ --base-diameter:calc(var(--face-size)*1.43);
+ position:absolute;left:49%;right:auto;bottom:auto;top:var(--face-height);
+ width:var(--face-size);height:0;margin-left:calc(var(--face-size)/-2);
+ border:0;border-radius:0;background:none;box-shadow:none;
+ transform:translateZ(var(--pivot));transform-style:preserve-3d;z-index:1
+}
+.js-gallery .stone-plinth:before{content:none}
+.js-gallery .plinth-disc{
+ position:absolute;display:block;left:calc((var(--face-size) - var(--base-diameter))/2);top:calc(var(--base-diameter)/-2);
+ width:var(--base-diameter);height:var(--base-diameter);border-radius:50%;
+ transform:translateY(var(--drop)) rotateX(90deg);transform-origin:center center;
+ border:2px solid #51473c;background:linear-gradient(100deg,#353238,#16141b);box-shadow:0 0 3px #09080c;
+ backface-visibility:hidden
+}
+.js-gallery .plinth-disc:first-child{
+ border:3px solid #332b29;
+ box-shadow:0 0 24px 8px #06050cb0,0 0 6px 2px #af815255
+}
+.js-gallery .plinth-copper{border:3px solid #c59e72;box-shadow:0 0 3px #d9a56f90}
+.js-gallery .plinth-top{
+ background:radial-gradient(ellipse at 50% 40%,#1b161db8,#3a343c83 58%,#6e5c4973 96%),url('assets/gallery-basalt.webp') 50% 50% / 300px 300px,#25242d;
+ border:2px solid #c4a079;box-shadow:inset 0 0 16px #09080dad
+}
+@media(max-width:800px){
+ .js-gallery .stone-plinth{left:49.5%;--base-diameter:calc(var(--face-size)*1.30)}
+ .js-gallery .plinth-disc{transform:translateY(calc(var(--drop)*.68)) rotateX(90deg);border-width:1px}
+}
+/* Actual accessible controls sit on a stable 2D interaction plane above the
+   projected visuals: Chromium can paint a 3D face yet miss its pointer hit. */
+.gallery>.project-hit-target{display:none}
+.js-gallery .gallery>.wing-target{display:flex;position:absolute;z-index:8;background:transparent;border:0;padding:0 0 8px;color:#fff2dd;align-items:flex-end;justify-content:center}
+.js-gallery .gallery>.project-hit-target{display:block;position:absolute;z-index:10;border-radius:4px;background:transparent;min-width:34px;min-height:34px;cursor:pointer}
+.js-gallery .gallery>.project-hit-target:hover{box-shadow:0 0 14px #ffe0ac80}
+.js-gallery .gallery>.project-hit-target:focus-visible{outline:3px solid #ffe1a9;outline-offset:2px}
+.js-gallery .gallery.is-switching>.wing-target,.js-gallery .gallery.is-switching>.project-hit-target,.js-gallery .gallery.is-dragging>.wing-target,.js-gallery .gallery.is-dragging>.project-hit-target{visibility:hidden;pointer-events:none}
+.js-gallery .gallery:hover .sculpture-rotor,.js-gallery .gallery:focus-within .sculpture-rotor{animation-play-state:paused}
+@media(max-width:800px){.js-gallery .gallery>.wing-target{display:none}}
+@media print{.gallery>.wing-target,.gallery>.project-hit-target{display:none!important}}

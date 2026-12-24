@@ -7,7 +7,7 @@
 
 ## 1. Tujuan
 
-Portofolio satu halaman yang kredibel, responsif, dan dapat dicetak sebagai CV A4 untuk recruiter, HR, atau pewawancara teknis. Pertahankan identitas Danu Ranggana; gaya visual Folded Exhibition berupa galeri ruang indigo dengan lampu hangat, bingkai panel berengsel, dan satu proyek aktif; perubahan proyek mengikuti aplikasi yang benar-benar digunakan. Tidak perlu akun, database, framework frontend, atau proses build untuk situs portofolio ini.
+Portofolio satu halaman yang kredibel, responsif, dan dapat dicetak sebagai CV A4 untuk recruiter, HR, atau pewawancara teknis. Pertahankan identitas Danu Ranggana; gaya visual Folded Exhibition berupa galeri ruang indigo dengan lampu hangat, plakat dinding dengan lampu, instalasi batu berputar dengan dua muka tetap, dan satu proyek aktif; perubahan proyek mengikuti aplikasi yang benar-benar digunakan. Tidak perlu akun, database, framework frontend, atau proses build untuk situs portofolio ini.
 
 ## 2. Konten yang dipertahankan
 
@@ -34,7 +34,7 @@ Jangan menambahkan karya lain tanpa arahan pemilik. Hindari klaim pembayaran akt
 | P0 | Navigasi utama dan pemilih panel bekerja pada desktop, mobile dan dengan keyboard; fokus terlihat, posisi bagian ditandai dengan `aria-current`, dan tidak menutupi konten penting. |
 | P0 | Tombol CV / Cetak membuka print dialog; CV berformat A4 dengan header/kontak, pengalaman dan pendidikan, dua proyek serta teknologi. Target satu halaman yang terbaca, bebas dekorasi animasi. |
 | P0 | Halaman dapat dibaca pada 320–1440 px tanpa overflow horizontal dan tidak ada judul atau elemen dekoratif menutupi CTA. |
-| P1 | Pameran panel berengsel dengan transisi lipat; pemilih proyek melalui tombol, keyboard, swipe. Mobile menampilkan panel datar dan preferensi reduced motion meniadakan animasi. Jangan mengunci scroll. |
+| P1 | Instalasi dua muka yang terhubung kaku berputar pada satu poros dengan alas tetap; pemilih proyek melalui tombol, keyboard, drag atau swipe. Plakat identitas melekat di dinding dengan lampu terpisah dan sorot hangat. Mobile mempertahankan bentuk ringkas, reduced motion meniadakan animasi. Jangan mengunci scroll. |
 | P1 | Gambar proyek memiliki alternatif teks. Ikon dekoratif disembunyikan dari pembaca layar; fungsi utama tetap bekerja bila sumber ikon/font gagal. |
 | P1 | Metadata berbagi dan tautan canonical menggunakan alamat portofolio sebenarnya; aset lokal berada di repo. |
 
