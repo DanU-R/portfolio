@@ -346,11 +346,13 @@
         <div class="project-console" aria-label="Pilih proyek">
           <div class="console-kicker"><span><i></i> PROJECT SWITCHBOARD</span><span>ACTIVE / <b data-project-status>02 RUANGASN</b></span></div>
           <div class="project-tabs" role="group" aria-label="Proyek pilihan">
-            <button type="button" class="project-tab" data-project-select="temanten" aria-pressed="false" data-cursor="VIEW"><span class="tab-no">01</span><span><b>Temanten</b><small>Digital invitation</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" class="project-tab" data-project-select="ruangasn" aria-pressed="true" data-cursor="VIEW"><span class="tab-no">02</span><span><b>RuangASN</b><small>ASN learning platform</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="project-tab" data-project-select="temanten" aria-pressed="false" data-cursor="TUNE"><span class="tab-no">01</span><span><b>Temanten</b><small>Digital invitation</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="project-tab" data-project-select="ruangasn" aria-pressed="true" data-cursor="TUNE"><span class="tab-no">02</span><span><b>RuangASN</b><small>ASN learning platform</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
           </div>
+          <p class="project-hint" aria-hidden="true"><span>←</span> SELECT / SWIPE <span>→</span></p>
         </div>
         <div class="projects-bento-grid" data-project-stage data-spotlight>
+          <div class="project-scan-field" aria-hidden="true"><span></span></div>
           <!-- Project 1: Temanten -->
           <article class="project-bento-card laser-border" data-project="temanten"
             style="--laser-color:#E7BC69; --laser-color2:#00F0FF;">
@@ -389,9 +391,10 @@
               <span class="mockup-caption" aria-hidden="true">Ilustrasi konsep</span>
               <div class="mockup-gradient-bg gold-grad"></div>
               <div class="mockup-phone">
-                <iconify-icon aria-hidden="true" icon="lucide:heart" class="phone-heart-icon"></iconify-icon>
-                <div class="phone-line-1"></div>
-                <div class="phone-line-2"></div>
+                <span class="phone-concept-kicker">THE WEDDING OF</span>
+                <svg class="phone-ornament" viewBox="0 0 100 108" fill="none" aria-hidden="true"><path d="M10 100V48C10 21 32 8 50 3c18 5 40 18 40 45v52" stroke="currentColor"/><path d="M17 100V48C17 25 34 13 50 9c16 4 33 16 33 39v52" stroke="currentColor" opacity=".45"/><path d="M50 68C21 48 38 34 50 48c12-14 29 0 0 20Z" stroke="currentColor"/><path d="M28 83h44M40 90h20M5 76l4-6 4 6-4 6-4-6Zm82 0 4-6 4 6-4 6-4-6Z" stroke="currentColor"/></svg>
+                <span class="phone-concept-names">Ayu &amp; Raka</span>
+                <span class="phone-concept-divider" aria-hidden="true">✧</span>
                 <div class="phone-badge">Nama Tamu</div>
                 <div class="phone-btn-group">
                   <div class="phone-btn-rsvp">Hadir</div>
@@ -407,7 +410,7 @@
                 <span>Private Repo</span>
                 <iconify-icon aria-hidden="true" icon="lucide:lock"></iconify-icon>
               </button>
-              <a href="#contact" class="btn-card-demo gold-glow" id="proj-demo-2">
+              <a href="#contact" class="btn-card-demo gold-glow" id="proj-demo-2" data-cursor="DEMO">
                 <span>Request Demo</span>
                 <iconify-icon aria-hidden="true" icon="lucide:external-link"></iconify-icon>
               </a>
@@ -462,7 +465,7 @@
                 <iconify-icon aria-hidden="true" icon="lucide:lock"></iconify-icon>
               </button>
               <a href="https://ruangasn.danur.web.id/" target="_blank" rel="noopener noreferrer"
-                class="btn-card-demo orange-glow" id="proj-demo-4">
+                class="btn-card-demo orange-glow" id="proj-demo-4" data-cursor="LIVE">
                 <span>Lihat Website</span>
                 <iconify-icon aria-hidden="true" icon="lucide:external-link"></iconify-icon>
               </a>
