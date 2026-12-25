@@ -139,11 +139,11 @@
             <section class="arcade-cabinet" data-arcade aria-labelledby="arcade-title">
               <div class="arcade-chrome"><span><i></i> PLAYFIELD / 03 GAMES</span><span>DR. ARCADE / 001</span></div>
               <div class="arcade-header"><div><span>INSERT NO COIN</span><h2 id="arcade-title">Code<span>cade</span></h2></div><span class="arcade-stamp" aria-hidden="true">PLAY<br>TEST<br>REPEAT</span></div>
-              <p class="arcade-fallback">Mini-game: Bug Blaster, Circuit Rush dan Byte Snake. Aktifkan JavaScript untuk bermain. <a href="#work">Jelajahi karya</a> tanpa perlu bermain.</p>
+              <p class="arcade-fallback">Mini-game: Bug Blaster, Stackfall (blok jatuh bergaya Tetris) dan Byte Snake. Aktifkan JavaScript untuk bermain. <a href="#work">Jelajahi karya</a> tanpa perlu bermain.</p>
               <div class="arcade-ui" hidden>
                 <div class="arcade-tabs" role="group" aria-label="Pilih game">
                   <button type="button" data-game="blaster" data-cursor="PLAY" aria-pressed="true"><span>01</span> BUG BLASTER</button>
-                  <button type="button" data-game="circuit" data-cursor="PLAY" aria-pressed="false"><span>02</span> CIRCUIT RUSH</button>
+                  <button type="button" data-game="stack" data-cursor="PLAY" aria-pressed="false"><span>02</span> STACKFALL <small>TETRIS-STYLE</small></button>
                   <button type="button" data-game="snake" data-cursor="PLAY" aria-pressed="false"><span>03</span> BYTE SNAKE</button>
                 </div>
                 <div class="arcade-hud" aria-label="Statistik permainan">
@@ -153,7 +153,6 @@
                 </div>
                 <div class="arcade-screen" data-arcade-screen>
                   <canvas width="320" height="200" data-arcade-canvas tabindex="0" role="img" aria-label="Papan permainan Bug Blaster">Papan permainan arcade.</canvas>
-                  <div class="arcade-circuit" data-arcade-circuit hidden aria-label="Papan Circuit Rush. Putar sambungan menuju chip."></div>
                   <div class="arcade-overlay" data-arcade-overlay>
                     <span data-arcade-kicker>GAME / 01</span><strong data-arcade-message>BUG BLASTER</strong><small data-arcade-prompt>Tembak bug sebelum mencapai batas bawah.</small>
                     <button type="button" data-arcade-overlay-start data-cursor="PLAY">MULAI <span aria-hidden="true">▶</span></button>
@@ -525,56 +524,38 @@
 
     </main>
 
-    <!-- Contact & Footer Strip -->
-    <footer id="contact" class="site-footer">
-      <div class="footer-soundwave" aria-hidden="true">
-        <div class="f-bar"></div>
-        <div class="f-bar"></div>
-        <div class="f-bar"></div>
-        <div class="f-bar orange-bar"></div>
-        <div class="f-bar"></div>
-        <div class="f-bar cyan-bar"></div>
-        <div class="f-bar"></div>
-      </div>
-
-      <div class="sticker sticker-footer scroll-rotate" style="--r:-5deg" data-speed="0.1" aria-hidden="true">
-        CODE FLOWS LIKE WATER
-      </div>
-
+    <!-- Contact finale: a live signal, quiet invitation to connect. -->
+    <footer id="contact" class="site-footer footer-finale">
       <div class="section-container footer-inner">
-        <h2 class="footer-title glitch-text scroll-parallax" data-speed="0.05" data-text="Code Flows Like Water">
-          Code Flows Like Water
-        </h2>
-
-        <p class="footer-sub">
-          Terbuka untuk posisi Web Developer, Fullstack Engineer, atau kolaborasi proyek digital inovatif.
-        </p>
-
-        <div class="footer-social-links">
-          <a href="mailto:danuranggana9@gmail.com" class="social-btn" title="Email: danuranggana9@gmail.com">
-            <iconify-icon aria-hidden="true" icon="lucide:mail"></iconify-icon>
-            <span>Email</span>
-          </a>
-          <a href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener noreferrer" class="social-btn"
-            title="LinkedIn: Danu Ranggana">
-            <iconify-icon aria-hidden="true" icon="lucide:linkedin"></iconify-icon>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://github.com/DanU-R" target="_blank" rel="noopener noreferrer" class="social-btn"
-            title="GitHub: DanU-R">
-            <iconify-icon aria-hidden="true" icon="lucide:github"></iconify-icon>
-            <span>GitHub</span>
-          </a>
-          <a href="https://wa.me/6289501927317" target="_blank" rel="noopener noreferrer" class="social-btn"
-            title="WhatsApp: +62 895-0192-7317">
-            <iconify-icon aria-hidden="true" icon="lucide:message-circle"></iconify-icon>
-            <span>WhatsApp</span>
-          </a>
+        <div class="finale-meta"><span><i></i> END OF TRANSMISSION / 04</span><span>CONTACT CHANNEL · OPEN</span></div>
+        <div class="finale-layout">
+          <div class="finale-copy">
+            <p class="finale-kicker">FROM IDEA TO EXECUTION <span aria-hidden="true">///</span></p>
+            <h2 class="footer-title"><span>CODE FLOWS</span><br><span class="finale-outline">LIKE WATER.</span></h2>
+            <p class="footer-sub">Terbuka untuk posisi Web Developer, Fullstack Engineer, atau kolaborasi proyek digital inovatif.</p>
+            <a href="mailto:danuranggana9@gmail.com" class="finale-contact" data-cursor="CONNECT"><span>LET'S CONNECT</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="finale-signal" data-finale-wave aria-hidden="true">
+            <div class="finale-signal-top"><span>DR / SIGNAL FIELD</span><span><i></i> IN FLOW</span></div>
+            <svg viewBox="0 0 640 270" class="finale-wave" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="flow-ink" x1="0%" x2="100%"><stop offset="0%" stop-color="#ff6b2e"/><stop offset="55%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#c5fbff"/></linearGradient></defs>
+              <g stroke="#527273" stroke-width=".6" opacity=".44"><path d="M0 50H640M0 100H640M0 135H640M0 170H640M0 220H640M80 0V270M160 0V270M240 0V270M320 0V270M400 0V270M480 0V270M560 0V270" stroke-dasharray="3 6"/><circle cx="320" cy="135" r="93"/><circle cx="320" cy="135" r="122" stroke-dasharray="3 9"/></g>
+              <path class="flow-trail flow-trail-a" data-wave-trail-a d="M0 135Q80 35 160 135T320 135T480 135T640 135" stroke="#12a0b5" stroke-width="1"/>
+              <path class="flow-trail flow-trail-b" data-wave-trail-b d="M0 135Q80 235 160 135T320 135T480 135T640 135" stroke="#ff6b2e" stroke-width="1"/>
+              <path class="flow-main" data-wave-main d="M0 135Q80 75 160 135T320 135T480 135T640 135" stroke="url(#flow-ink)" stroke-width="3"/>
+              <path class="flow-pulse" data-wave-pulse d="M0 135Q80 75 160 135T320 135T480 135T640 135" stroke="#f4ffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 680"/>
+              <circle class="flow-point" data-wave-point cx="320" cy="135" r="6" fill="#00f0ff" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+            <div class="finale-signal-bottom"><span>01 / IDEATE — BUILD — ITERATE</span><span>MOVE TO TRACE <b>↗</b></span></div>
+          </div>
         </div>
-
-        <p class="copyright-text">
-          &copy; 2026 Danu Ranggana · Pemalang, Jawa Tengah · Living Portfolio &amp; Interactive Resume.
-        </p>
+        <div class="finale-links" aria-label="Kontak dan profil">
+          <a href="mailto:danuranggana9@gmail.com" class="finale-link"><span>01 / EMAIL</span><strong>danuranggana9@gmail.com</strong><b aria-hidden="true">↗</b></a>
+          <a href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener noreferrer" class="finale-link"><span>02 / LINKEDIN</span><strong>LinkedIn</strong><b aria-hidden="true">↗</b></a>
+          <a href="https://github.com/DanU-R" target="_blank" rel="noopener noreferrer" class="finale-link"><span>03 / GITHUB</span><strong>DanU-R</strong><b aria-hidden="true">↗</b></a>
+          <a href="https://wa.me/6289501927317" target="_blank" rel="noopener noreferrer" class="finale-link"><span>04 / WHATSAPP</span><strong>WhatsApp</strong><b aria-hidden="true">↗</b></a>
+        </div>
+        <div class="finale-signoff"><span>&copy; 2026 Danu Ranggana · Pemalang, Jawa Tengah</span><span>Living Portfolio &amp; Interactive Resume.</span><a href="#hero">BACK TO TOP ↑</a></div>
       </div>
     </footer>
   </div>

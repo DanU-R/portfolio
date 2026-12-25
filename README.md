@@ -24,7 +24,7 @@ Buka `http://localhost:8000/`. Situs produksi yang digunakan adalah [portofolio.
 ## Fitur
 
 - Controlled Chaos: gaya neon gelap eksperimental dari portofolio awal, dengan cursor responsif berlabel, kontrol magnetik visual, kabinet arcade dengan tiga mini-game, dan project switchboard sinkron dengan sapuan sinyal serta pengungkapan konten berlapis. Ukuran area proyek tetap stabil saat berganti karya.
-- Perangkat sentuh menggunakan tombol dan swipe proyek; mini-game Bug Blaster, Circuit Rush dan Byte Snake mendukung keyboard atau touch, berjalan hanya ketika dimulai dan menyimpan rekor di perangkat. Cursor, efek magnetik dan gerak terus-menerus dinonaktifkan untuk perangkat sentuh atau preferensi reduced motion. Tanpa JavaScript, kedua karya tetap dapat dibaca dan tautan berfungsi.
+- Perangkat sentuh menggunakan tombol dan swipe proyek; mini-game Bug Blaster, Stackfall (blok jatuh bergaya Tetris) dan Byte Snake mendukung keyboard atau touch, berjalan hanya ketika dimulai dan menyimpan rekor di perangkat. Cursor, efek magnetik dan gerak terus-menerus dinonaktifkan untuk perangkat sentuh atau preferensi reduced motion. Tanpa JavaScript, kedua karya tetap dapat dibaca dan tautan berfungsi.
 - Tech Arsenal memakai circuit patchbay: 21 teknologi di 4 zona; hover, fokus, tap atau tombol panah menyalakan jalur dan menampilkan konteks singkat. Tautan proyek hanya tersedia untuk teknologi yang terkonfirmasi di proyek. Semua nama teknologi tetap terbaca tanpa JavaScript dan pada CV.
 - Tombol **CV / Cetak** memanggil `window.print()`. CSS khusus cetak menyajikan CV berformat A4 dengan kontak, profil, pendidikan/pengalaman, proyek, dan teknologi. Pengguna memilih Save as PDF dari dialog browser.
 - Tautan kontak tersedia tanpa perlu formulir atau login.
@@ -52,4 +52,4 @@ todo.md                    Catatan perubahan dan QA
 
 ## Pengujian game
 
-Jalankan `node tests/arcade.test.cjs` untuk menguji logika puzzle, tabrakan Snake, dan Bug Blaster tanpa browser.
+Jalankan `node tests/arcade.test.cjs` untuk menguji logika falling-block, tabrakan Snake, dan Bug Blaster tanpa browser.

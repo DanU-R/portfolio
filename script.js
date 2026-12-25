@@ -175,6 +175,21 @@
     select(current,false);
   })();
 
+  // Contact wave: pointer shapes the live field; no audio, timers, or GPU dependencies.
+  (function initFinale(){
+    var box=document.querySelector('[data-finale-wave]');if(!box)return;
+    var main=box.querySelector('[data-wave-main]'),pulse=box.querySelector('[data-wave-pulse]'),a=box.querySelector('[data-wave-trail-a]'),b=box.querySelector('[data-wave-trail-b]'),point=box.querySelector('[data-wave-point]'),raf=0,x=320,y=135;
+    if(!main||!pulse||!a||!b||!point)return;
+    function wave(offset,amp){var d='',n=48;for(var i=0;i<=n;i++){var px=i*640/n,dist=px-x,envelope=Math.exp(-Math.pow(dist/156,2)),py=135+Math.sin(px*.026+offset)*amp+(y-135)*.68*envelope;d+=(i?'L':'M')+px.toFixed(1)+' '+py.toFixed(1)+' ';}return d;}
+    function draw(){raf=0;var d=wave(0,31);main.setAttribute('d',d);pulse.setAttribute('d',d);a.setAttribute('d',wave(.95,51));b.setAttribute('d',wave(-.86,44));point.setAttribute('cx',x);point.setAttribute('cy',135+Math.sin(x*.026)*31+(y-135)*.68);}
+    function request(){if(!raf)raf=requestAnimationFrame(draw);}
+    box.addEventListener('pointermove',function(e){if(!allowEffects()||e.pointerType!=='mouse')return;var r=box.querySelector('svg').getBoundingClientRect();x=Math.max(0,Math.min(640,(e.clientX-r.left)/r.width*640));y=Math.max(35,Math.min(235,(e.clientY-r.top)/r.height*270));request();},{passive:true});
+    function reset(){x=320;y=135;request();}
+    box.addEventListener('pointerleave',reset);
+    [reducedMotion,finePointer].forEach(function(q){if(q.addEventListener)q.addEventListener('change',reset);});
+    if(allowEffects())draw();
+  })();
+
   // 3. 3D Perspective Tilt Cards with Dynamic Specular Glare
   (function initTilt() {
     if (!allowEffects()) return;

@@ -2055,3 +2055,72 @@ body[data-cursor-mode=switch] #cursor-aura,body[data-cursor-mode=trace] #cursor-
  .hero-actions .cta-primary{grid-column:1/-1}
  .hero-actions .cta-primary,.hero-actions .cta-secondary,.hero-actions .cta-ghost{justify-content:center;width:100%;min-height:44px;padding:9px 5px;font-size:11px;letter-spacing:.015em}
 }
+
+/* Stackfall: portrait well within the same cabinet and a readable side preview. */
+.arcade-tabs button small{display:block;font:600 7px/1.1 var(--font-mono);letter-spacing:.02em;color:var(--game-color);margin:3px 0 0 17px}
+.arcade-cabinet[data-game=stack] .arcade-screen canvas{aspect-ratio:5/6;height:100%;width:100%;object-fit:contain}
+.arcade-cabinet[data-game=stack] .arcade-control-panel{flex-wrap:wrap}
+.arcade-cabinet[data-game=stack] .arcade-keys button{min-width:36px}
+.arcade-cabinet[data-game=stack] .arcade-keys .arcade-fire{min-width:47px}
+@media(max-width:720px){
+ .arcade-cabinet[data-game=stack] .arcade-screen{height:280px;min-height:280px}
+ .arcade-cabinet[data-game=stack] .arcade-keys button{min-width:44px}
+ .arcade-cabinet[data-game=stack] .arcade-keys{flex:1;justify-content:space-between}
+ .arcade-cabinet[data-game=stack] .arcade-actions{margin-left:auto}
+ .arcade-tabs button small{margin-left:0;font-size:6.5px}
+}
+@media(max-width:360px){.arcade-cabinet[data-game=stack] .arcade-keys{flex-basis:100%}.arcade-cabinet[data-game=stack] .arcade-keys button{min-width:42px}}
+
+/* Contact finale — flowing signal, asymmetric display, actionable address rail. */
+@media screen{
+ .footer-finale{position:relative;text-align:left;background:radial-gradient(ellipse at 78% 46%,#0b3034 0,transparent 60%),radial-gradient(ellipse at 5% 40%,#361b10aa 0,transparent 50%),#090e11;padding:64px 24px max(106px,var(--dock-clearance,96px));isolation:isolate}
+ .footer-finale::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#7b979b0b 1px,transparent 1px),linear-gradient(90deg,#7b979b0b 1px,transparent 1px);background-size:42px 42px}
+ .footer-finale .footer-inner{max-width:1360px;margin:0 auto}
+ .finale-meta{display:flex;justify-content:space-between;gap:14px;color:#b7c6c9;font:700 10px/1.4 var(--font-mono);letter-spacing:.10em;padding:0 0 15px;border-bottom:1px solid #8197994d}
+ .finale-meta span:first-child{display:flex;align-items:center;gap:8px}
+ .finale-meta i,.finale-signal-top i{width:7px;height:7px;background:#00f0ff;border-radius:50%;box-shadow:0 0 9px #00f0ff;display:inline-block}
+ .finale-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(30px,5vw,68px) 0}
+ .finale-copy{min-width:0}
+ .finale-kicker{font:700 11px/1.4 var(--font-mono);letter-spacing:.12em;color:#ff8650;margin-bottom:14px}
+ .finale-kicker span{margin-left:6px;color:#00f0ff}
+ .footer-finale .footer-title{font:900 clamp(36px,6.15vw,88px)/.97 var(--font-display);letter-spacing:-.062em;color:#fff;margin:0 0 20px;text-shadow:0 4px 30px #0005;user-select:text}
+ .finale-outline{color:transparent;-webkit-text-stroke:1.5px #00f0ff;text-shadow:0 0 22px #00f0ff16}
+ .footer-finale .footer-sub{max-width:480px;color:#c5cdd0;font:500 16px/1.55 var(--font-body);margin:0 0 24px}
+ .finale-contact{display:inline-flex;align-items:center;justify-content:space-between;gap:34px;min-height:47px;padding:12px 18px;background:#00f0ff;color:#081114;border:1px solid #a9ffff;box-shadow:5px 5px 0 #087d83;font:900 13px/1 var(--font-mono);letter-spacing:.055em;text-decoration:none;transition:background .2s,box-shadow .2s}
+ .finale-contact:hover{background:#f4ffff;box-shadow:5px 5px 0 #ff6b2e}
+ .finale-contact>span:last-child{font-size:19px}
+ .finale-signal{position:relative;min-width:0;border-top:1px solid #71a8b080;border-bottom:1px solid #71a8b080;background:radial-gradient(ellipse at 50% 50%,#072a32b8,#0a1618a0 65%,#090e11b0);box-shadow:0 20px 50px #0004;cursor:crosshair}
+ .finale-signal-top,.finale-signal-bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#b4cacf;font:700 9px/1.2 var(--font-mono);letter-spacing:.09em;padding:13px 15px}
+ .finale-signal-top span:last-child{color:#00f0ff;display:flex;align-items:center;gap:6px}
+ .finale-signal-bottom b{color:#ff8650}
+ .finale-wave{display:block;width:100%;height:auto;overflow:hidden;background:linear-gradient(110deg,#ff6b2e09,transparent,#00f0ff0a)}
+ .flow-trail{opacity:.62}
+ .flow-main,.flow-point{filter:drop-shadow(0 0 5px #00f0ff);vector-effect:non-scaling-stroke}
+ .flow-pulse{filter:drop-shadow(0 0 6px #00f0ff);animation:footer-flow 5s linear infinite}
+ @keyframes footer-flow{to{stroke-dashoffset:-687}}
+ .finale-links{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));border-top:1px solid #849c9d66;border-bottom:1px solid #849c9d66}
+ .finale-link{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-content:center;padding:17px 14px;min-height:84px;min-width:0;text-decoration:none;color:#fff;border-right:1px solid #849c9d44;background:#09141666;transition:background .2s,color .2s}
+ .finale-link:first-child{padding-left:0}
+ .finale-link:last-child{border-right:0}
+ .finale-link>span{grid-column:1/-1;font:700 9px/1.2 var(--font-mono);color:#87a9ac;letter-spacing:.10em}
+ .finale-link>strong{font:800 clamp(12px,1.22vw,17px)/1.25 var(--font-body);overflow-wrap:anywhere}
+ .finale-link>b{color:#00f0ff;align-self:center;font:600 15px/1 var(--font-mono);transition:transform .2s}
+ .finale-link:hover{color:#00f0ff;background:#12272a}
+ .finale-link:hover>b{transform:translate(3px,-3px)}
+ .finale-signoff{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding-top:18px;color:#a8b7b9;font:500 10px/1.4 var(--font-mono)}
+ .finale-signoff a{font-weight:700;color:#00f0ff;text-decoration:none;white-space:nowrap}
+ @media(max-width:900px){.finale-layout{grid-template-columns:1fr;gap:28px}.footer-finale .footer-title{font-size:clamp(42px,9vw,72px)}.finale-links{grid-template-columns:repeat(2,minmax(0,1fr))}.finale-link{min-height:72px}.finale-link:nth-child(even){border-right:0}.finale-link:nth-child(1),.finale-link:nth-child(2){border-bottom:1px solid #849c9d44}.finale-link:nth-child(3){padding-left:0}}
+ @media(max-width:480px){.footer-finale{padding:42px 16px max(150px,var(--dock-clearance,120px))}.finale-meta{font-size:8px;letter-spacing:.04em;gap:7px;flex-wrap:wrap}.finale-kicker{font-size:9px}.footer-finale .footer-title{font-size:clamp(34px,9.5vw,46px);margin-bottom:14px}.footer-finale .footer-sub{font-size:14px;margin-bottom:18px}.finale-layout{padding:25px 0;gap:24px}.finale-signal-top,.finale-signal-bottom{font-size:7px;padding:9px 8px;letter-spacing:.04em}.finale-contact{font-size:11px;min-height:44px}.finale-link{padding:13px 9px;min-height:76px}.finale-link>span{font-size:8px}.finale-link>strong{font-size:13px}.finale-signoff{font-size:9px;gap:8px;flex-direction:column;align-items:flex-start}}
+ @media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.flow-pulse{animation:none!important}.finale-signal{cursor:default}.finale-signal-bottom>span:last-child{display:none}}
+}
+/* A portrait canvas must fit the cabinet's entire well, not enlarge to its landscape width. */
+.arcade-cabinet[data-game=stack] .arcade-screen{height:clamp(260px,25vw,320px);min-height:0;aspect-ratio:auto;grid-template-rows:minmax(0,1fr)}
+.arcade-cabinet[data-game=stack] .arcade-screen canvas{width:auto;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;aspect-ratio:auto;object-fit:contain}
+@media(min-width:1025px) and (max-height:850px){.arcade-cabinet[data-game=stack] .arcade-screen{height:clamp(207px,31vh,252px)}}
+@media(max-width:720px){.arcade-cabinet[data-game=stack] .arcade-screen{height:280px}}
+@media(max-width:480px){
+ .finale-link:first-child{grid-column:1/-1;border-right:0}
+ .finale-link:nth-child(2){border-right:1px solid #849c9d44;padding-left:0}
+ .finale-link:nth-child(3){border-right:0;border-bottom:1px solid #849c9d44;padding-left:9px}
+ .finale-link:last-child{grid-column:1/-1;padding-left:0}
+}
