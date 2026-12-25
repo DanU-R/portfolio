@@ -6,8 +6,8 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function snakeFood(body,rng=Math.random){const occupied=new Set(body.map(p=>p.x+','+p.y)),free=[];for(let y=0;y<SH;y++)for(let x=0;x<SW;x++)if(!occupied.has(x+','+y))free.push({x,y});return free.length?free[Math.min(free.length-1,Math.floor(rng()*free.length))]:null;}
 function snakeCreate(rng=Math.random){const body=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];return{body,dir:'right',pending:'right',food:snakeFood(body,rng),score:0,over:false,won:false};}
 function snakeDirection(s,dir){if(!DIR[dir]||s.over||s.pending!==s.dir)return;const a=DIR[s.dir],b=DIR[dir];if(a[0]+b[0]||a[1]+b[1])s.pending=dir;}
-function snakeStep(s,rng=Math.random){if(s.over)return;s.dir=s.pending;const [dx,dy]=DIR[s.dir],head={x:s.body[0].x+dx,y:s.body[0].y+dy},eat=s.food&&head.x===s.food.x&&head.y===s.food.y;
- if(head.x<0||head.x>=SW||head.y<0||head.y>=SH||s.body.slice(0,eat?undefined:-1).some(p=>p.x===head.x&&p.y===head.y)){s.over=true;return;}
+function snakeStep(s,rng=Math.random){if(s.over)return;s.dir=s.pending;const [dx,dy]=DIR[s.dir],head={x:(s.body[0].x+dx+SW)%SW,y:(s.body[0].y+dy+SH)%SH},eat=s.food&&head.x===s.food.x&&head.y===s.food.y;
+ if(s.body.slice(0,eat?undefined:-1).some(p=>p.x===head.x&&p.y===head.y)){s.over=true;return;}
  s.body.unshift(head);if(eat){s.score+=10;s.food=snakeFood(s.body,rng);if(!s.food){s.over=true;s.won=true;}}else s.body.pop();}
 function blasterCreate(){return{x:W/2,bugs:[],shots:[],score:0,lives:3,elapsed:0,spawn:0,fire:0,over:false};}
 function blasterTick(s,dt,input,rng=Math.random){if(s.over)return;dt=clamp(dt,0,.06);s.elapsed+=dt;const direction=Number(input.has('right'))-Number(input.has('left'));s.x=clamp(s.x+direction*145*dt,13,W-13);s.fire=Math.max(0,s.fire-dt);s.spawn-=dt;
@@ -42,7 +42,7 @@ if(!ctx)return;
 const meta={
  blaster:{title:'BUG BLASTER',no:'01',color:'#00f0ff',extra:'NYAWA',description:'Tembak bug sebelum mencapai batas bawah.',rules:'← / → atau A / D untuk bergerak. Spasi / FIRE untuk menembak.'},
  stack:{title:'STACKFALL',no:'02',color:'#e7bc69',extra:'LEVEL / BARIS',description:'Blok jatuh bergaya Tetris. Susun untuk menghapus baris.',rules:'← → / A D geser · ↑ / W putar · ↓ / S turun · Spasi DROP langsung.'},
- snake:{title:'BYTE SNAKE',no:'03',color:'#a8ff4f',extra:'PANJANG',description:'Makan data node, hindari dinding dan tubuh sendiri.',rules:'Panah / WASD atau tombol arah. Geser langsung di papan pada layar sentuh.'}
+ snake:{title:'BYTE SNAKE',no:'03',color:'#a8ff4f',extra:'PANJANG',description:'Makan node oranye. Tembus batas arena, hindari tubuh sendiri.',rules:'Panah / WASD, tombol arah atau swipe. Makan node oranye; keluar dari tepi, masuk dari sisi seberang.'}
 };
 const safeNumber=n=>Number.isFinite(n)&&Number.isInteger(n)&&n>=0&&n<=99999999?n:0;
 let best={blaster:0,stack:0,snake:0};try{let saved=JSON.parse(localStorage.getItem('danur-arcade-v1')||'{}');for(const g in best)best[g]=safeNumber(saved&&saved[g]);}catch{}
@@ -63,8 +63,13 @@ function drawBlaster(){drawGrid();ctx.fillStyle='#f76b2c';ctx.globalAlpha=.75;ct
  state.bugs.forEach(b=>pixel(b.x-10,b.y-8,bug,'#ff7845',2.2));
  ctx.fillStyle='#fff1c8';state.shots.forEach(b=>ctx.fillRect(b.x-1,b.y-6,3,8));pixel(state.x-10,170,ship,'#00f0ff',2.4);
  ctx.fillStyle='#69949b';ctx.font='8px monospace';ctx.fillText('DEFENSE LINE',8,197);}
-function drawSnake(){drawGrid();const cw=W/SW,ch=H/SH;ctx.strokeStyle='#a8ff4f';ctx.lineWidth=1;ctx.strokeRect(.6,.6,W-1.2,H-1.2);
- if(state.food){let x=state.food.x*cw+cw/2,y=state.food.y*ch+ch/2;ctx.fillStyle='#ff7d43';ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x,y+5);ctx.lineTo(x-5,y);ctx.closePath();ctx.fill();}
+function drawSnake(){const cw=W/SW,ch=H/SH;ctx.fillStyle='#071114';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#244346';ctx.lineWidth=.4;ctx.beginPath();for(let x=1;x<SW;x++){ctx.moveTo(x*cw,0);ctx.lineTo(x*cw,H);}for(let y=1;y<SH;y++){ctx.moveTo(0,y*ch);ctx.lineTo(W,y*ch);}ctx.stroke();
+ ctx.strokeStyle='#a8ff4f';ctx.lineWidth=1;ctx.strokeRect(.6,.6,W-1.2,H-1.2);
+ if(state.food){const x=state.food.x*cw+cw/2,y=state.food.y*ch+ch/2;
+  ctx.save();ctx.fillStyle='#ff7d43';ctx.shadowColor='#ff7d43';ctx.shadowBlur=6;ctx.fillRect(x-7,y-7,14,14);ctx.restore();
+  ctx.strokeStyle='#fff1b0';ctx.lineWidth=1.5;ctx.strokeRect(x-6.5,y-6.5,13,13);ctx.fillStyle='#fff1b0';ctx.fillRect(x-2,y-2,4,4);
+ }
  state.body.forEach((b,i)=>{ctx.fillStyle=i===0?'#d7ffb9':'#81d936';ctx.fillRect(b.x*cw+1,b.y*ch+1,cw-2,ch-2);if(!i){ctx.fillStyle='#153d1b';ctx.fillRect(b.x*cw+4,b.y*ch+4,3,3);ctx.fillRect(b.x*cw+10,b.y*ch+4,3,3);}});}
 function drawStack(){
  const cell=11,ox=26,oy=10;ctx.fillStyle='#081114';ctx.fillRect(0,0,200,240);
