@@ -1,49 +1,55 @@
 # Danu Ranggana — Portofolio Web Developer
 
-Portofolio pribadi **Danu Ranggana**: fresh graduate S1 Teknik Informatika (IPK 3,53 · Dengan Pujian) yang membangun aplikasi web dan memanfaatkan AI untuk mempercepat kerja.
+Portofolio pribadi lulusan S1 Teknik Informatika dari Pemalang, Jawa Tengah. Situs statis satu halaman ini memperkenalkan profil, karya, teknologi, pengalaman, pendidikan, sertifikasi, dan kontak.
 
-Situs satu halaman, statis, tanpa framework: **HTML + CSS + JavaScript murni**. Tidak ada build tool dan tidak ada dependensi eksternal — seluruh aset (ikon, gambar latar) disajikan sendiri, hanya berkas font yang diambil dari Google Fonts. Satu halaman memuat seluruh profil — dari hero sampai kontak — dan **halaman yang sama bisa dicetak langsung jadi CV A4**.
+## Karya pilihan
 
-## Isi halaman
+| Proyek | Ringkasan | Teknologi | Akses |
+|---|---|---|---|
+| Temanten | Aplikasi undangan pernikahan digital dengan tema, editor, tautan tamu, dan RSVP | Next.js 14, TypeScript, PostgreSQL, Drizzle ORM | Repositori privat; demo melalui kontak |
+| RuangASN | Persiapan ASN: formasi, latihan SKD/SKB, simulasi CAT 110 soal, dan latihan psikotes | JavaScript, Vite, PostgreSQL, Prisma ORM | [Website](https://ruangasn.danur.web.id/); repositori privat |
 
-| Bagian | Isi |
-|--------|-----|
-| Hero | Latar bergradasi gelap, tagline, dan aksi cepat: **Jelajahi Karya**, **Download CV**, **Hubungi Saya** |
-| Project Pilihan | 4 proyek: Website Profil Sekolah, Temanten (Undangan Digital), Readmeify, Traffic Index |
-| Tentang | Ringkasan profil singkat |
-| Pengalaman | Magang pengolahan data & IT support di BPS Kabupaten Pemalang (2024) |
-| Teknologi | Frontend · Backend & Data · Workflow |
-| Education | S1 Teknik Informatika, SMK TKJ, sertifikasi CCNAv7 & BNSP TKJ |
-| Contact | Email, LinkedIn, GitHub, WhatsApp, telepon |
+Temanten masih dalam pengembangan; ilustrasi pada panel pameran bukan tangkapan layar aplikasi. Gambar RuangASN adalah tangkapan layar beranda publik.
+
+## Menjalankan secara lokal
+
+Tidak ada build step atau instalasi dependensi aplikasi. Dari direktori repo:
+
+```sh
+python -m http.server 8000
+```
+
+Buka `http://localhost:8000/`. Situs produksi yang digunakan adalah [portofolio.danur.web.id](https://portofolio.danur.web.id/).
 
 ## Fitur
 
-- **Tema gelap/terang** — mengikuti preferensi sistem (`prefers-color-scheme`), bisa diganti manual lewat tombol di navbar.
-- **CV sekali klik** — tombol *Download CV* memanggil `window.print()`; stylesheet `@media print` menyusun ulang halaman jadi CV: header profil + baris kontak, lalu About → Education → Experience → Projects → Skills → Contact. Hasil print-to-PDF terverifikasi **2 halaman A4**.
-- **Navigasi lengket** dengan penanda posisi antar bagian, smooth scroll, dan menu lipat di layar kecil.
-- **Kartu proyek** yang bisa dibuka untuk detail; tautan repo muncul hanya untuk proyek yang repositorinya memang publik.
-- **Animasi halus** (latar bergerak, kilau skill) yang otomatis meredup saat pengguna mengaktifkan *reduce motion*.
-- **Aksesibilitas dasar**: label ARIA pada ikon, kontras aman, target sentuh lega, fokus keyboard terlihat.
+- Controlled Chaos: gaya neon gelap eksperimental dari portofolio awal, dengan cursor responsif berlabel, kontrol magnetik visual, kabinet arcade dengan tiga mini-game, dan project switchboard sinkron dengan sapuan sinyal serta pengungkapan konten berlapis. Ukuran area proyek tetap stabil saat berganti karya.
+- Perangkat sentuh menggunakan tombol dan swipe proyek; mini-game Bug Blaster, Stackfall (blok jatuh bergaya Tetris) dan Byte Snake mendukung keyboard atau touch, berjalan hanya ketika dimulai dan menyimpan rekor di perangkat. Cursor, efek magnetik dan gerak terus-menerus dinonaktifkan untuk perangkat sentuh atau preferensi reduced motion. Tanpa JavaScript, kedua karya tetap dapat dibaca dan tautan berfungsi.
+- Tech Arsenal memakai circuit patchbay: 21 teknologi di 4 zona; hover, fokus, tap atau tombol panah menyalakan jalur dan menampilkan konteks singkat. Tautan proyek hanya tersedia untuk teknologi yang terkonfirmasi di proyek. Semua nama teknologi tetap terbaca tanpa JavaScript dan pada CV.
+- Tombol **CV / Cetak** memanggil `window.print()`. CSS khusus cetak menyajikan CV berformat A4 dengan kontak, profil, pendidikan/pengalaman, proyek, dan teknologi. Pengguna memilih Save as PDF dari dialog browser.
+- Tautan kontak tersedia tanpa perlu formulir atau login.
 
-## Teknologi & keputusan
+## Teknologi dan dependensi
 
-- **Tanpa framework, tanpa build** — berkas statis yang bisa dilayani langsung oleh hosting mana pun.
-- **Nol permintaan eksternal untuk aset** — ikon berupa inline SVG, latar hero berupa WebP lokal, sehingga waktu muat tetap ringan.
-- **Konten terpusat** — `prd.md` §5 adalah sumber data tunggal; perubahan teks mengikuti dokumen itu.
-- **Aset dioptimalkan** — latar hero dikecilkan ke WebP (957 KB → 409 KB).
+HTML, CSS, JavaScript. Google Fonts memasok Archivo Black, Outfit, dan JetBrains Mono; CSS memiliki fallback font lokal. Sirkuit Tech Arsenal menggunakan SVG inline; mini-game dirender dengan Canvas dan tombol HTML; ikon dekoratif Iconify 1.0.7 dari CDN. Font dan ikon eksternal bukan dependensi build; teks, navigasi, proyek, dan fungsi cetak tetap bekerja dengan fallback. Aset gambar proyek, favicon, dan gambar OG berada di repo.
 
-## Berkas
+## Struktur
 
+```text
+index.html                 Konten, metadata, header CV
+styles.css                 Desain, responsif, reduced motion, cetak A4
+script.js                  Pointer field, selector proyek, gesture, navigasi, print
+arcade.js                  Tiga mini-game dengan logika permainan mandiri
+assets/ruangasn-home.jpg   Tangkapan layar publik RuangASN
+assets/archive-paper.webp / archive-cloth.webp  Aset konsep 06 sebelumnya (disimpan dalam riwayat)
+assets/folded-gallery-room.webp / gallery-basalt.webp  Aset konsep sebelumnya (disimpan dalam riwayat)
+assets/hero-bg.webp        Aset visual versi sebelumnya
+og-image.jpg               Gambar pratinjau berbagi
+favicon.svg                Ikon situs
+prd.md                     Persyaratan produk dan konten
+todo.md                    Catatan perubahan dan QA
 ```
-index.html            seluruh konten halaman
-styles.css            tampilan, responsif, + stylesheet print (CV)
-script.js             tema, navigasi, scroll, expand proyek, tombol CV
-favicon.svg           ikon SVG
-favicon-32.png        ikon raster
-apple-touch-icon.png  ikon iOS
-og-image.jpg          gambar pratinjau saat dibagikan (1200×630)
-assets/
-  hero-bg.webp        latar hero
-prd.md                PRD: requirement + data konten
-todo.md               catatan pengerjaan
-```
+
+## Pengujian game
+
+Jalankan `node tests/arcade.test.cjs` untuk menguji logika falling-block, tabrakan Snake, dan Bug Blaster tanpa browser.

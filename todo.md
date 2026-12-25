@@ -1,83 +1,51 @@
-# TODO — Portfolio Website Danu Ranggana
+# Catatan pemeliharaan portofolio
 
-**Status:** Selesai — desain import terpasang, konten & fitur wajib dipulihkan
-**Ref:** `prd.md` (v1.1) — sumber requirement & data
+Basis audit: commit `b09df74711b6c310350a243c4996e8cb240475ce`.
 
----
+## Pembaruan konten
 
-## A. Keputusan teknis
+- [x] Dua kartu proyek yang sesuai sumber: Temanten (Next.js 14, TypeScript, PostgreSQL, Drizzle ORM) dan RuangASN (JavaScript, Vite, PostgreSQL, Prisma ORM).
+- [x] Pertahankan akses privat untuk kedua repo. Temanten memiliki Request Demo; RuangASN menuju website publik.
+- [x] Tangkapan layar RuangASN aktual dari beranda publik.
+- [x] Perbarui metadata, README, PRD, status proyek, dan hilangkan klaim yang tidak didukung.
+- [x] Pertahankan identitas, pengalaman, sertifikasi, dan kontak yang ada.
 
-### A1. Print → CV PDF (P0-3)
-- `@page{size:A4;margin:12mm 14mm}`; margin via `@page`, bukan padding body.
-- Urutan print **berbeda** dari urutan layar: About → Education → Experience → Projects → Skills → Contact (diatur lewat `order` + `display:contents` pada pembungkus `.story`/`.lower`).
-- Hero tidak dicetak — hero hanya menghasilkan noise di kertas. Diganti `<header class="cv-head">` (print-only, anak pertama `<main>`) berisi nama, tagline, dan baris kontak; `#home{display:none!important}`.
-- `.contact-links` disembunyikan saat print: barisnya ikon-saja sehingga tercetak sebagai kotak kosong. Baris kontak teks tetap ada via `.cv-head` dan `.contact-note`.
-- Detail proyek dipaksa statis (`opacity:1`, `transform:none`) agar tidak hilang di kertas.
-- Hasil terverifikasi: **2 halaman A4** (Chrome/Edge `--print-to-pdf`).
+## Perbaikan interaksi dan tata letak
 
-### A2. Tema & palet
-- Palet desain import: latar gelap `#061018`, aksen cyan `#55e4ec` + gold `#e7bc69`.
-- Tema gelap default mengikuti sistem; `body.light-view` / `body.dark-view` di-set JS dari `prefers-color-scheme`, tombol navbar menimpanya. → **P2-1 kini terimplementasi** (dulu non-goal v1).
-- Font: `Outfit` + `Noto Sans SC` (aksen glyph CJK pada seal/nav/ilustrasi).
+- [x] Batasi efek gerak pada elemen dekoratif supaya judul dan tombol tidak saling menutupi.
+- [x] Reduced motion/perangkat sentuh, fokus keyboard, penanda posisi navigasi.
+- [x] Rapikan dock, kartu proyek di layar kecil, dan dokumen cetak A4.
+- [x] Hapus CSS mockup proyek yang sudah tidak ditampilkan.
 
-### A3. Ilustrasi hero
-- Berkas desain import menyembunyikan ilustrasinya di blok *"Clean single-subject coder layer"* (`.coder-scene{display:none}` dll). Sempat dihidupkan, tapi hasilnya berupa figur kecil mengambang di hero.
-- **Keputusan akhir: ilustrasi `coder-figure` dihapus seluruhnya** (markup `<figure class="coder-scene">`, semua CSS `.coder-scene`/`.coder-glow`/`.holo-link`/`.coder-caption`/`.coder-illustration`, `@keyframes coderFloat/screenGlow/holoSignal/portraitPulse`, dan aset `assets/coder-figure.webp`).
-- Hero kini murni latar `hero-bg.webp` + grid + partikel (`.dragon-energy`, `.cloud`, `.circuit-orb`, `.data-stream`, `.code-hud`) — tanpa figur mengambang.
-- CSS mati lain yang dihapus: `.rooftop-perch`, `.dragon-aura*`, `.dragon-motion`, `.temple-motion`, `.hero-roof-foreground`, figur coder gambar-CSS (`.coder-person` … `.code-line`), `@keyframes typeArm/blink/auraChase/auraPulse`.
-- Aset: `hero-bg.webp` 957 KB → 409 KB. Sisa aset = 1 berkas (409 KB).
+## Folded Exhibition (basis ad660da)
 
-### A4. QA tooling
-- Headless Edge (`--print-to-pdf`, `--dump-dom`) untuk verifikasi layout print & DOM tanpa membuka browser manual.
-- Deploy Vercel auto dari push ke `main` → verifikasi akhir di URL produksi, bukan di lokal.
+- [x] Ganti tata letak menjadi ruang galeri, plaque identitas, panel aktif dan panel berengsel.
+- [x] Prioritaskan visual aktual RuangASN dan ilustrasi konsep Temanten yang ditandai jelas.
+- [x] Pemilih proyek, swipe, tombol, fokus keyboard, detail proyek aktif, reduced motion.
+- [x] Pertahankan konten profil, perjalanan, teknologi dan CV cetak.
 
----
+## Polesan instalasi fisik (basis 7c503f6)
 
-## B. Task List
+- [x] Plakat menempel pada dinding, lampu kuningan terpisah di atas dan pencahayaan jatuh lembut.
+- [x] Dua muka proyek tetap pada satu instalasi batu berputar, alas tetap dan tekstur original.
+- [x] Drag desktop, swipe mobile, tombol dan keyboard; gerak idle halus, reduced motion.
 
-### Fase 1 — Audit desain import
-- [x] B1. Inventaris section & jumlah elemen sumber (`#home #projects #about #experience #skills #contact`, 4 `.project`, 3 `.skill-group`, 4 `.panel`, 4 `.contact-link` `aria-disabled`)
-- [x] B2. Konfirmasi `index.html`/`css`/`js`/`assets` sumber identik dengan arsipnya (sha256)
-- [x] B3. Temukan penyebab ilustrasi hilang (override `display:none`) + layer tanpa elemen HTML
+## Working Archive (basis ebbe14ab)
 
-### Fase 2 — Konten & fitur wajib (PRD §5)
-- [x] B4. Hero: headline, eyebrow, 3 aksi (Jelajahi Karya · Download CV · Hubungi Saya)
-- [x] B5. About: paragraf profil PRD §5.2 apa adanya
-- [x] B6. Experience: BPS Pemalang + 5 poin
-- [x] B7. Projects: 4 kartu, stack diverifikasi dari metadata repo, link repo publik saja
-- [x] B8. Skills: 3 grup (Frontend 5, Backend & Data 6, Workflow 4)
-- [x] B9. Education: panel `#education` baru (S1 · SMK · Sertifikasi)
-- [x] B10. Contact: mailto, LinkedIn, GitHub, WhatsApp, tel (link hidup, bukan `aria-disabled`)
+- [x] Konsep alternatif arsip fisik dengan indeks, ring binder, tekstur kertas dan cloth, tab map, cap dan clip.
+- [x] Dua berkas proyek aktual, catatan cakupan fitur tanpa timeline rekaan, akses profil, pengalaman, teknologi, kontak.
+- [x] Pergantian lembar berlapis, deep link, keyboard, gesture mobile dan reduced motion; CV cetak terpisah.
+- [x] Chromium 1440/390/320, klik proyek/kontak, semua tab, keyboard, swipe event, back/deep link, page-turn timeline, pergantian cepat, dan CV A4 satu halaman.
 
-### Fase 3 — Styling
-- [x] C1. Adopsi `styles.css` desain import + perbaikan jalur `url('assets/hero-bg.webp')` (semula `../assets/…` → rusak di root)
-- [x] C2. Hapus override yang mematikan ilustrasi + CSS mati
-- [x] C3. Print stylesheet A4 (P0-3)
-- [x] C4. Gaya tambahan: tombol CV, tautan repo, bullet pengalaman, panel education, fokus keyboard
+## Controlled Chaos (basis f077ce79, UI awal ad660da)
 
-### Fase 4 — JS
-- [x] D1. Handler `[data-print]` → `window.print()`
-- [x] D2. Klik `.plink` tidak lagi ikut membuka kartu proyek
-- [x] D3. Tema, nav toggle, scrollspy, reveal (bawaan desain import) tetap utuh
+- [x] Kembalikan identitas visual neon gelap, tipografi besar, sticker, dock dan skill cloud.
+- [x] Cursor kontekstual responsif, magnetism visual, orbit SVG dan project switchboard sinkron.
+- [x] Tombol/keyboard/swipe, reduced motion, no-JS dan mode CV tanpa bergantung pada hover.
+- [x] Chromium desktop 1440, mobile 390/320, cursor dan magnetic hitbox, selector sinkron, keyboard, gesture event, tautan, rapid switch, no-JS dan CV A4 satu halaman.
 
-### Fase 5 — QA
-- [x] E1. Layout 360–1440px: 0 overflow horizontal, 0 gambar rusak, 0 anchor mati, 0 ID duplikat
-- [x] E2. Konsol bersih (0 error) setelah load
-- [x] E3. Semua tautan proyek dicek HTTP; Temanten sengaja tanpa link (repositori privat)
-- [x] E4. Print-to-PDF: 2 halaman A4, urutan section benar, tidak ada elemen layar bocor
+## Verifikasi dan rilis
 
-### Fase 6 — Deploy
-- [x] F1. Commit + push `main` (Vercel auto-deploy)
-- [x] F2. Produksi 200: `https://portofolio.danur.web.id/` — aset & konten baru terverifikasi
-      (ilustrasi, tombol CV, WhatsApp, panel education, favicon/og-image)
-- [x] F3. Verifikasi ulang setelah push berikutnya (auto-deploy)
-
----
-
-## C. Catatan
-| # | Item | Status |
-|---|------|--------|
-| 1 | Q5 (tema) berubah: dark default + toggle, bukan light-only | Diterapkan |
-| 2 | Q7 (WhatsApp) dipakai → P2-6 terimplementasi | Diterapkan |
-| 3 | Temanten: organisasi GitHub tidak punya repo publik → tanpa tautan, detail menyebut repositori privat | Final |
-| 4 | `.superdesign/` = keluaran tooling agen, bukan konten situs | Dibiarkan (di luar scope) |
+- [x] Pemeriksaan ulang Chromium desktop/mobile/keyboard, fallback aset eksternal, gesture, reduced motion dan cetak A4.
+- [ ] Review pemilik atas salinan perubahan.
+- [ ] Push dan deploy hanya setelah disetujui; verifikasi publik setelah penayangan.

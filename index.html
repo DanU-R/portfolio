@@ -7,29 +7,34 @@
   <meta name="color-scheme" content="dark" />
   <title>Danu Ranggana | Web Developer</title>
   <meta name="description"
-    content="Fresh graduate S1 Teknik Informatika. Web developer spesialisasi Laravel, Next.js, modern UI/UX, dan AI agents. Pemalang, Jawa Tengah." />
+    content="Portofolio Danu Ranggana, lulusan S1 Teknik Informatika dan web developer dari Pemalang. Karya pilihan: Temanten dan RuangASN." />
   <meta name="author" content="Danu Ranggana" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="id_ID" />
   <meta property="og:site_name" content="Danu Ranggana" />
   <meta property="og:title" content="Danu Ranggana | Web Developer" />
   <meta property="og:description"
-    content="Portfolio Danu Ranggana — Web Developer & Fresh Graduate S1 TI. Explore selected works, tech arsenal, dan background." />
-  <meta property="og:image" content="og-image.jpg" />
+    content="Portofolio web developer Danu Ranggana: Temanten, RuangASN, teknologi, pengalaman, dan CV." />
+  <link rel="canonical" href="https://portofolio.danur.web.id/" />
+  <meta property="og:url" content="https://portofolio.danur.web.id/" />
+  <meta property="og:image" content="https://portofolio.danur.web.id/og-image.jpg" />
+  <meta property="og:image:alt" content="Danu Ranggana — Web Developer" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon-32.png" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#0a0a0c" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" async></script>
   <script src="script.js" defer></script>
+  <script src="arcade.js" defer></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <!-- Custom Magnetic Cursor Elements -->
   <div id="cursor-dot" aria-hidden="true"></div>
-  <div id="cursor-aura" aria-hidden="true"></div>
+  <div id="cursor-aura" aria-hidden="true"><span class="cursor-cross"></span><span id="cursor-caption"></span></div>
 
   <!-- Orbital Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true" style="--scroll: 0%">0%</div>
@@ -47,9 +52,8 @@
 
     <!-- Background Grid & Graphic Overlays -->
     <div class="bg-grid-overlay" aria-hidden="true"></div>
-    <div class="hud-top-left" aria-hidden="true">+ X:1440 Y:900 / GRID:ON</div>
-    <div class="hud-top-right" aria-hidden="true">REC ◈</div>
-    <div class="hud-bottom-left" aria-hidden="true">Pemalang, ID · UTC+7</div>
+    <div class="hud-top-left" aria-hidden="true">+ FIELD / CONTROLLED CHAOS</div>
+    <div class="hud-top-right" aria-hidden="true">● PORTFOLIO / 2026</div>
     <div class="soundwave-indicator" aria-hidden="true">
       <div class="sw-bar"></div>
       <div class="sw-bar"></div>
@@ -59,7 +63,7 @@
 
     <!-- Navigation Dock -->
     <nav class="nav-dock" id="main-nav" aria-label="Navigasi Utama">
-      <a href="#hero" class="nav-dock-link active" id="nav-home">Home</a>
+      <a href="#hero" class="nav-dock-link active" id="nav-home" aria-current="location">Home</a>
       <a href="#arsenal" class="nav-dock-link" id="nav-skills">Skills</a>
       <a href="#work" class="nav-dock-link" id="nav-work">Work</a>
       <a href="#experience" class="nav-dock-link" id="nav-experience">Experience</a>
@@ -70,8 +74,9 @@
       </button>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
-    <section id="hero" class="hero-section">
+    <section id="hero" class="hero-section" data-spotlight>
       <!-- Ambient Glows -->
       <div class="ambient-glow glow-1" aria-hidden="true"></div>
       <div class="ambient-glow glow-2" aria-hidden="true"></div>
@@ -94,7 +99,7 @@
             </div>
 
             <h1 class="hero-name scroll-parallax" data-speed="0.1">
-              <span class="glitch-text neon-strobe" data-text="Danu">Danu</span> <br>
+              <span class="glitch-text neon-strobe" data-text="Danu">Danu</span><span class="hero-slash" aria-hidden="true">/</span> <br>
               <span class="gradient-text glitch-text" data-text="Ranggana">Ranggana</span>
             </h1>
 
@@ -103,6 +108,7 @@
               Merancang Dunia Digital
             </h2>
 
+            <div class="hero-microline"><span aria-hidden="true">DESIGN × CODE</span><span aria-hidden="true">INTERACTION / 02 PROJECTS</span><span class="hero-location">Pemalang, ID · UTC+7</span></div>
             <p class="hero-bio">
               Saya Danu Ranggana. Fresh graduate S1 Teknik Informatika, mengubah ide menjadi pengalaman web
               yang tajam, intuitif, dan siap berkembang dengan kode, kreativitas modern, serta AI agents.
@@ -122,68 +128,55 @@
               </a>
             </div>
 
-            <!-- Floating Stickers -->
-            <div class="sticker sticker-hero-1 scroll-rotate" style="--r:-5deg" data-speed="0.2" aria-hidden="true">
-              LARAVEL 12 ARCHITECT
-            </div>
-            <div class="sticker sticker-hero-2 scroll-rotate" style="--r:8deg" data-speed="-0.15" aria-hidden="true">
-              BPS PEMALANG ALUMNI
+            <!-- Kinetic tags stay in their own reserved row, never across text. -->
+            <div class="hero-notes" aria-hidden="true">
+              <span class="hero-note note-web">WEB DEVELOPMENT</span><span class="hero-note note-bps">MAGANG BPS · 2024</span>
             </div>
           </div>
 
-          <!-- Right Column: Interactive Terminal & Rotating Badge -->
+          <!-- Interactive arcade cabinet, independent from Selected Work. -->
           <div class="hero-col-right">
-            <!-- Terminal Widget -->
-            <div class="terminal-card tilt-card scroll-parallax" data-speed="0.05">
-              <div class="shine"></div>
-              <div class="terminal-header">
-                <div class="traffic-dots">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
+            <section class="arcade-cabinet" data-arcade aria-labelledby="arcade-title">
+              <div class="arcade-chrome"><span><i></i> PLAYFIELD / 03 GAMES</span><span>DR. ARCADE / 001</span></div>
+              <div class="arcade-header"><div><span>INSERT NO COIN</span><h2 id="arcade-title">Code<span>cade</span></h2></div><span class="arcade-stamp" aria-hidden="true">PLAY<br>TEST<br>REPEAT</span></div>
+              <p class="arcade-fallback">Mini-game: Bug Blaster, Stackfall (blok jatuh bergaya Tetris) dan Byte Snake. Aktifkan JavaScript untuk bermain. <a href="#work">Jelajahi karya</a> tanpa perlu bermain.</p>
+              <div class="arcade-ui" hidden>
+                <div class="arcade-tabs" role="group" aria-label="Pilih game">
+                  <button type="button" data-game="blaster" data-cursor="PLAY" aria-pressed="true"><span>01</span> BUG BLASTER</button>
+                  <button type="button" data-game="stack" data-cursor="PLAY" aria-pressed="false"><span>02</span> STACKFALL <small>TETRIS-STYLE</small></button>
+                  <button type="button" data-game="snake" data-cursor="PLAY" aria-pressed="false"><span>03</span> BYTE SNAKE</button>
                 </div>
-                <span class="terminal-title">guest@danu-terminal:~</span>
-              </div>
-              <div class="terminal-body">
-                <div><span class="t-prompt">$</span> cat init.sh</div>
-                <div class="t-dim">&gt; Initializing Danu Ranggana profile...</div>
-                <div><span class="t-prompt">$</span> laravel -v</div>
-                <div class="t-dim">&gt; Laravel Framework 12.0.x [Ready]</div>
-                <div><span class="t-prompt">$</span> ping bps_pemalang -c 1</div>
-                <div class="t-dim">&gt; 64 bytes from data_systems: time=0.01ms</div>
-                <div><span class="t-prompt">$</span> status --academic</div>
-                <div class="t-dim">&gt; S1 Teknik Informatika · Available For Work</div>
-                <div class="t-cursor-line"><span class="t-prompt">$</span> <span class="t-blink"></span></div>
-              </div>
-            </div>
-
-            <!-- Rotating Badge & Central Icon -->
-            <div class="rotating-badge-wrap scroll-rotate" data-speed="0.5" aria-hidden="true">
-              <svg viewBox="0 0 100 100" class="animate-rotate">
-                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"></path>
-                <text class="circular-text" fill="currentColor">
-                  <textPath href="#circlePath">
-                    Danu Ranggana • Web Developer • Fresh Graduate • Available For Work •
-                  </textPath>
-                </text>
-              </svg>
-              <div class="rotating-badge-center">
-                <div class="badge-icon-box wiggle-hover">
-                  <iconify-icon icon="lucide:code-2"></iconify-icon>
+                <div class="arcade-hud" aria-label="Statistik permainan">
+                  <div><span data-arcade-stat-label>SKOR</span><strong data-arcade-score>000</strong></div>
+                  <div><span data-arcade-extra-label>NYAWA</span><strong data-arcade-extra>3</strong></div>
+                  <div><span>REKOR LOKAL</span><strong data-arcade-best>000</strong></div>
                 </div>
+                <div class="arcade-screen" data-arcade-screen>
+                  <canvas width="320" height="200" data-arcade-canvas tabindex="0" role="img" aria-label="Papan permainan Bug Blaster">Papan permainan arcade.</canvas>
+                  <div class="arcade-overlay" data-arcade-overlay>
+                    <span data-arcade-kicker>GAME / 01</span><strong data-arcade-message>BUG BLASTER</strong><small data-arcade-prompt>Tembak bug sebelum mencapai batas bawah.</small>
+                    <button type="button" data-arcade-overlay-start data-cursor="PLAY">MULAI <span aria-hidden="true">▶</span></button>
+                  </div>
+                </div>
+                <p class="arcade-rules" data-arcade-rules>← / → atau A / D untuk bergerak. Spasi untuk menembak.</p>
+                <div class="arcade-control-panel">
+                  <div class="arcade-keys" data-arcade-keys aria-label="Kontrol permainan">
+                    <button type="button" data-direction="left" aria-label="Kiri">←</button>
+                    <button type="button" data-direction="up" aria-label="Atas" hidden>↑</button>
+                    <button type="button" data-direction="down" aria-label="Bawah" hidden>↓</button>
+                    <button type="button" data-direction="right" aria-label="Kanan">→</button>
+                    <button type="button" class="arcade-fire" data-direction="fire" aria-label="Tembak">FIRE</button>
+                  </div>
+                  <div class="arcade-actions">
+                    <button type="button" data-arcade-toggle>MULAI</button>
+                    <button type="button" data-arcade-reset aria-label="Mulai ulang permainan">↻ ULANG</button>
+                  </div>
+                </div>
+                <span class="sr-only" data-arcade-announcement aria-live="polite"></span>
               </div>
-            </div>
-
-            <!-- Floating Stickers Right Side -->
-            <div class="sticker sticker-seal scroll-rotate" style="--r:-15deg" data-speed="0.3" aria-hidden="true">
-              丹 · 云
-            </div>
-            <div class="sticker sticker-db scroll-rotate" style="--r:12deg" data-speed="-0.2" aria-hidden="true">
-              POSTGRESQL &amp; MYSQL
-            </div>
-            <div class="sticker sticker-ai scroll-rotate" style="--r:5deg" data-speed="0.1" aria-hidden="true">
-              HERMES AI AGENT
-            </div>
+              <div class="arcade-foot"><span>BUILT WITH JS / NO LIBRARIES</span><span>LOCAL HIGH SCORE</span></div>
+            </section>
+            <div class="arcade-caption-row" aria-hidden="true"><span class="arcade-caption-note">CONTROLLED CHAOS</span><span class="signal-orbit-caption">ARCADE / KEYBOARD + TOUCH</span></div>
           </div>
         </div>
       </div>
@@ -227,7 +220,7 @@
       </div>
     </div>
 
-    <!-- Skills Arsenal Sticker Board Matrix -->
+    <!-- Tech Arsenal Circuit Patchbay -->
     <section id="arsenal" class="arsenal-section">
       <div class="hazard-tape-wrap" aria-hidden="true">
         <div class="hazard-tape-text scroll-translate-x" data-speed="-1">
@@ -238,108 +231,76 @@
 
       <div class="section-container">
         <div class="section-heading-wrap scroll-parallax" data-speed="0.05">
-          <h2 class="section-title glitch-text" data-text="TECH ARSENAL MATRIX">TECH ARSENAL MATRIX</h2>
+          <h2 class="section-title glitch-text" data-text="TECH ARSENAL MATRIX"><span class="screen-label">TECH ARSENAL MATRIX</span><span class="print-label">Teknologi</span></h2>
           <div class="heading-line"></div>
         </div>
 
-        <!-- Interactive Sticker Pile Matrix (No boring progress bars!) -->
-        <div class="sticker-cloud">
-          <!-- Central Large Badges -->
-          <div class="tilt-card sticker-chip chip-laravel scroll-scale" style="transform: rotate(-3deg)">
-            <iconify-icon icon="logos:laravel"></iconify-icon>
-            <span class="chip-text">Laravel 12</span>
+        <!-- Interactive circuit patchbay: the labels are real technologies, not skill scores. -->
+        <div class="tech-patchbay" data-patchbay data-zone="interface">
+          <div class="patch-chrome"><span class="patch-live"><i></i> TECH SIGNAL ROUTER</span><span>4 ZONES / 21 PORTS</span><span class="patch-instruction">HOVER / TAP TO TRACE</span></div>
+          <div class="patch-board" data-patch-board>
+            <svg class="patch-traces" data-patch-traces aria-hidden="true" preserveAspectRatio="none"><g data-patch-wires></g><path class="patch-live-wire" data-patch-active-wire d="M0 0"/><path class="patch-signal-pulse" data-patch-pulse d="M0 0"/></svg>
+            <div class="patch-wing patch-wing-left">
+<section class="patch-bank patch-bank-interface" aria-labelledby="bank-interface"><div class="patch-bank-heading"><span>01 /</span><h3 id="bank-interface">INTERFACE</h3><small>FRONTEND / UI</small></div>
+<div class="patch-ports" role="group" aria-label="INTERFACE">
+<button type="button" class="patch-port" data-tech="JS" data-mark="JS" data-detail="Interaksi browser, logika aplikasi, latihan dan navigasi RuangASN." data-projects="ruangasn" data-cursor="TRACE" aria-pressed="true" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">JS</span><span class="patch-port-name">JavaScript</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="TS" data-mark="TS" data-detail="Tipe statis untuk komponen dan logika aplikasi Next.js Temanten." data-projects="temanten" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">TS</span><span class="patch-port-name">TypeScript</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="NX" data-mark="N" data-detail="Framework aplikasi Next.js 14 untuk editor, katalog dan undangan Temanten." data-projects="temanten" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">NX</span><span class="patch-port-name">Next.js</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="VT" data-mark="V" data-detail="Tooling frontend untuk aplikasi JavaScript RuangASN." data-projects="ruangasn" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">VT</span><span class="patch-port-name">Vite.js</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="TW" data-mark="TW" data-detail="Utilitas CSS untuk menyusun antarmuka responsif." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">TW</span><span class="patch-port-name">Tailwind CSS</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="BS" data-mark="B5" data-detail="Komponen dan grid CSS untuk antarmuka web." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">BS</span><span class="patch-port-name">Bootstrap 5</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="AL" data-mark="A" data-detail="Interaksi deklaratif ringan pada halaman web." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">AL</span><span class="patch-port-name">Alpine.js</span><span class="patch-port-light" aria-hidden="true"></span></button>
+</div></section><section class="patch-bank patch-bank-runtime" aria-labelledby="bank-runtime"><div class="patch-bank-heading"><span>02 /</span><h3 id="bank-runtime">RUNTIME</h3><small>BACKEND / API</small></div>
+<div class="patch-ports" role="group" aria-label="RUNTIME">
+<button type="button" class="patch-port" data-tech="LV" data-mark="L" data-detail="Framework PHP untuk aplikasi web, routing dan pengelolaan data." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">LV</span><span class="patch-port-name">Laravel 12</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="PH" data-mark="PHP" data-detail="Bahasa server untuk logika aplikasi dan pemrosesan data." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">PH</span><span class="patch-port-name">PHP 8.x</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="ND" data-mark="NODE" data-detail="Runtime JavaScript untuk server dan tooling." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">ND</span><span class="patch-port-name">Node.js</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="RA" data-mark="API" data-detail="Antarmuka HTTP untuk menghubungkan frontend dan backend." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">RA</span><span class="patch-port-name">REST API</span><span class="patch-port-light" aria-hidden="true"></span></button>
+</div></section>
+            </div>
+            <article class="patch-inspector" aria-labelledby="tech-active-title" data-patch-inspector>
+              <div class="patch-inspector-top"><span>BUS / <b data-patch-zone>INTERFACE</b></span><span data-patch-code>PORT JS</span></div>
+              <div class="patch-chip" aria-hidden="true"><span class="patch-chip-pins"></span><span class="patch-chip-center"><span class="patch-chip-mark" data-patch-mark>JS</span><small>SELECTED / PORT</small></span><span class="patch-chip-pins"></span></div>
+              <div class="patch-readout">
+                <span class="patch-readout-label">SIGNAL LOCKED <i></i></span>
+                <h3 id="tech-active-title" data-patch-title>JavaScript</h3>
+                <p data-patch-detail>Interaksi browser, logika aplikasi, latihan dan navigasi RuangASN.</p>
+                <div class="patch-projects" aria-label="Proyek terkait"><a href="#work" data-arsenal-project="ruangasn" data-cursor="LIVE">RuangASN <span aria-hidden="true">↗</span></a><a href="#work" data-arsenal-project="temanten" data-cursor="DEMO" hidden>Temanten <span aria-hidden="true">↗</span></a><span data-patch-no-project hidden>Teknologi / tooling</span></div>
+              </div>
+              <span class="patch-socket socket-left" aria-hidden="true"></span><span class="patch-socket socket-right" aria-hidden="true"></span>
+            </article>
+            <div class="patch-wing patch-wing-right">
+<section class="patch-bank patch-bank-data" aria-labelledby="bank-data"><div class="patch-bank-heading"><span>03 /</span><h3 id="bank-data">DATA</h3><small>DATABASE / PROCESSING</small></div>
+<div class="patch-ports" role="group" aria-label="DATA">
+<button type="button" class="patch-port" data-tech="PG" data-mark="PG" data-detail="Basis data relasional untuk RuangASN dan Temanten." data-projects="ruangasn temanten" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">PG</span><span class="patch-port-name">PostgreSQL</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="PR" data-mark="P" data-detail="ORM yang digunakan RuangASN untuk akses PostgreSQL." data-projects="ruangasn" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">PR</span><span class="patch-port-name">Prisma ORM</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="DR" data-mark="D" data-detail="ORM yang digunakan Temanten untuk akses PostgreSQL." data-projects="temanten" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">DR</span><span class="patch-port-name">Drizzle ORM</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="MY" data-mark="MY" data-detail="Basis data relasional dan kueri SQL." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">MY</span><span class="patch-port-name">MySQL</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="PY" data-mark="PY" data-detail="Scripting, pemrosesan data dan otomasi." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">PY</span><span class="patch-port-name">Python</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="XL" data-mark="XL" data-detail="Pengolahan tabular dan analisis data sederhana." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">XL</span><span class="patch-port-name">Excel / Data</span><span class="patch-port-light" aria-hidden="true"></span></button>
+</div></section><section class="patch-bank patch-bank-ops" aria-labelledby="bank-ops"><div class="patch-bank-heading"><span>04 /</span><h3 id="bank-ops">OPERATIONS</h3><small>TOOLS / AUTOMATION</small></div>
+<div class="patch-ports" role="group" aria-label="OPERATIONS">
+<button type="button" class="patch-port" data-tech="GT" data-mark="GIT" data-detail="Kontrol versi, branch dan kolaborasi repositori." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">GT</span><span class="patch-port-name">Git / GitHub</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="LX" data-mark="LX" data-detail="Lingkungan terminal, sistem operasi dan tooling pengembangan." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">LX</span><span class="patch-port-name">Linux</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="DK" data-mark="DK" data-detail="Kontainer untuk lingkungan aplikasi dan dependensi." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">DK</span><span class="patch-port-name">Docker</span><span class="patch-port-light" aria-hidden="true"></span></button>
+<button type="button" class="patch-port" data-tech="HA" data-mark="AI" data-detail="Eksplorasi agen AI dan alur kerja otomasi." data-projects="" data-cursor="TRACE" aria-pressed="false" disabled><span class="patch-terminal" aria-hidden="true"></span><span class="patch-port-code" aria-hidden="true">HA</span><span class="patch-port-name">Hermes AI Agent</span><span class="patch-port-light" aria-hidden="true"></span></button>
+</div></section>
+            </div>
           </div>
-
-          <div class="tilt-card sticker-chip chip-php scroll-scale" style="transform: rotate(2deg)">
-            <iconify-icon icon="logos:php"></iconify-icon>
-            <span class="chip-text">PHP 8.x</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-nextjs scroll-scale" style="transform: rotate(-1deg)">
-            <iconify-icon icon="logos:nextjs-icon"></iconify-icon>
-            <span class="chip-text dark">Next.js</span>
-          </div>
-
-          <!-- Medium Badges -->
-          <div class="tilt-card sticker-chip chip-js scroll-scale" style="transform: rotate(5deg)">
-            <iconify-icon icon="logos:javascript"></iconify-icon>
-            <span class="chip-text">JavaScript</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-mysql scroll-scale" style="transform: rotate(-6deg)">
-            <iconify-icon icon="logos:mysql"></iconify-icon>
-            <span class="chip-text">MySQL</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-postgres scroll-scale" style="transform: rotate(4deg) skewX(-10deg)">
-            <iconify-icon icon="logos:postgresql"></iconify-icon>
-            <span class="chip-text skew-back">PostgreSQL</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-python scroll-scale" style="transform: rotate(-8deg)">
-            <iconify-icon icon="logos:python"></iconify-icon>
-            <span class="chip-text dark">Python</span>
-          </div>
-
-          <!-- Small Vibrant Badges -->
-          <div class="tilt-card sticker-chip chip-tailwind scroll-scale" style="transform: rotate(12deg)">
-            Tailwind CSS
-          </div>
-
-          <div class="tilt-card sticker-chip chip-git scroll-scale" style="transform: rotate(-15deg)">
-            Git / GitHub
-          </div>
-
-          <div class="tilt-card sticker-chip chip-linux scroll-scale" style="transform: rotate(8deg)">
-            Linux
-          </div>
-
-          <div class="tilt-card sticker-chip chip-rest scroll-scale" style="transform: rotate(-4deg)">
-            <iconify-icon icon="lucide:network"></iconify-icon>
-            <span>REST API</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-docker scroll-scale" style="transform: rotate(7deg)">
-            <span class="sub-label">Container</span>
-            <span class="chip-bold"><iconify-icon icon="logos:docker-icon"></iconify-icon> Docker</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-vite scroll-scale" style="transform: rotate(-10deg)">
-            Vite.js
-          </div>
-
-          <div class="tilt-card sticker-chip chip-bootstrap scroll-scale" style="transform: rotate(18deg)">
-            Bootstrap 5
-          </div>
-
-          <div class="tilt-card sticker-chip chip-node scroll-scale" style="transform: rotate(-12deg)">
-            <iconify-icon icon="logos:nodejs-icon"></iconify-icon>
-            <span>Node.js</span>
-          </div>
-
-          <div class="tilt-card sticker-chip chip-excel scroll-scale" style="transform: rotate(6deg)">
-            Excel / Data
-          </div>
-
-          <div class="tilt-card sticker-chip chip-ai scroll-scale" style="transform: rotate(-18deg)">
-            Hermes AI Agent
-          </div>
-
-          <div class="tilt-card sticker-chip chip-alpine scroll-scale" style="transform: rotate(22deg)">
-            Alpine.js
-          </div>
+          <div class="patch-footer"><span>TRACE THE STACK <b>///</b> EXPLORE THE WORK</span><span>NO SKILL SCORES / REAL TOOLS</span></div>
+          <span class="sr-only" aria-live="polite" data-patch-announcement></span>
         </div>
       </div>
     </section>
 
     <!-- Work Bento Section -->
     <section id="work" class="work-section">
-      <div class="parallax-watermark wm-work scroll-parallax" data-speed="-0.1" aria-hidden="true">04</div>
+      <div class="parallax-watermark wm-work scroll-parallax" data-speed="-0.1" aria-hidden="true">02</div>
 
       <div class="section-container">
         <div class="work-header-wrap">
           <h2 class="section-title-large scroll-parallax" data-speed="0.05">
-            Selected <br><span class="text-outline glitch-text" data-text="Work">Work</span>
+            <span class="screen-label">Selected <br><span class="work-slash" aria-hidden="true">/</span><span class="text-outline glitch-text" data-text="Work">Work</span></span><span class="print-label">Proyek Pilihan</span>
           </h2>
           <div class="work-header-meta">
             <div class="work-nodes-badge">[ 02 ] PROJECTS</div>
@@ -349,9 +310,18 @@
           </div>
         </div>
 
-        <div class="projects-bento-grid">
+        <div class="project-console" aria-label="Pilih proyek">
+          <div class="console-kicker"><span><i></i> PROJECT SWITCHBOARD</span><span>ACTIVE / <b data-project-status>02 RUANGASN</b></span></div>
+          <div class="project-tabs" role="group" aria-label="Proyek pilihan">
+            <button type="button" class="project-tab" data-project-select="temanten" aria-pressed="false" data-cursor="TUNE"><span class="tab-no">01</span><span><b>Temanten</b><small>Digital invitation</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" class="project-tab" data-project-select="ruangasn" aria-pressed="true" data-cursor="TUNE"><span class="tab-no">02</span><span><b>RuangASN</b><small>ASN learning platform</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <p class="project-hint" aria-hidden="true"><span>←</span> SELECT / SWIPE <span>→</span></p>
+        </div>
+        <div class="projects-bento-grid" data-project-stage data-spotlight>
+          <div class="project-scan-field" aria-hidden="true"><span></span></div>
           <!-- Project 1: Temanten -->
-          <article class="project-bento-card tilt-card laser-border scroll-scale"
+          <article class="project-bento-card laser-border" data-project="temanten"
             style="--laser-color:#E7BC69; --laser-color2:#00F0FF;">
             <div class="shine"></div>
             <div class="browser-chrome">
@@ -361,40 +331,42 @@
                 <span class="dot green"></span>
               </div>
               <div class="browser-url-bar">
-                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
-                <span>https://temanten.id</span>
+                <iconify-icon aria-hidden="true" icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>Temanten · Proyek privat</span>
               </div>
-              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
             </div>
 
             <div class="card-tag-row">
-              <span class="tag gold-tag">Client Project</span>
+              <span class="tag gold-tag">Pengembangan aplikasi</span>
             </div>
 
             <div class="card-content-wrap">
               <h3 class="card-title glitch-text" data-text="Temanten">Temanten</h3>
               <p class="card-desc">
-                Platform undangan pernikahan digital interaktif dengan sistem RSVP real-time, live countdown timer,
-                audio background player, dan generator link undangan tamu yang dapat dikustomisasi secara elegan.
+                Platform undangan pernikahan digital dengan pilihan tema, editor undangan, tautan tamu, dan pengelolaan RSVP. Proyek dalam pengembangan; demo dapat diminta melalui kontak.
               </p>
               <div class="tech-pills-row">
-                <span class="tech-pill pill-laravel"><iconify-icon icon="logos:laravel"></iconify-icon> Laravel
-                  12</span>
-                <span class="tech-pill pill-alpine">Alpine.js</span>
-                <span class="tech-pill pill-mysql"><iconify-icon icon="logos:mysql"></iconify-icon> MySQL</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:nextjs-icon"></iconify-icon> Next.js 14</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:typescript-icon"></iconify-icon> TypeScript</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:postgresql"></iconify-icon> PostgreSQL</span>
+                <span class="tech-pill">Drizzle ORM</span>
               </div>
             </div>
 
-            <div class="mockup-frame mockup-center">
+            <div class="mockup-frame mockup-center temanten-concept" data-cursor="TRACE" data-preview role="img" aria-label="Ilustrasi konsep undangan, bukan tangkapan layar aplikasi">
+              <span class="mockup-caption" aria-hidden="true">Ilustrasi konsep</span>
               <div class="mockup-gradient-bg gold-grad"></div>
               <div class="mockup-phone">
-                <iconify-icon icon="lucide:heart" class="phone-heart-icon"></iconify-icon>
-                <div class="phone-line-1"></div>
-                <div class="phone-line-2"></div>
+                <span class="phone-concept-kicker">THE WEDDING OF</span>
+                <svg class="phone-ornament" viewBox="0 0 100 108" fill="none" aria-hidden="true"><path d="M10 100V48C10 21 32 8 50 3c18 5 40 18 40 45v52" stroke="currentColor"/><path d="M17 100V48C17 25 34 13 50 9c16 4 33 16 33 39v52" stroke="currentColor" opacity=".45"/><path d="M50 68C21 48 38 34 50 48c12-14 29 0 0 20Z" stroke="currentColor"/><path d="M28 83h44M40 90h20M5 76l4-6 4 6-4 6-4-6Zm82 0 4-6 4 6-4 6-4-6Z" stroke="currentColor"/></svg>
+                <span class="phone-concept-names">Ayu &amp; Raka</span>
+                <span class="phone-concept-divider" aria-hidden="true">✧</span>
                 <div class="phone-badge">Nama Tamu</div>
                 <div class="phone-btn-group">
                   <div class="phone-btn-rsvp">Hadir</div>
-                  <div class="phone-btn-absent">Absen</div>
+                  <div class="phone-btn-absent">Ragu</div>
+                  <div class="phone-btn-absent">Tidak</div>
                 </div>
               </div>
             </div>
@@ -403,11 +375,11 @@
               <button type="button" disabled class="btn-card-disabled" id="proj-code-2"
                 title="Repositori proyek ini bersifat privat">
                 <span>Private Repo</span>
-                <iconify-icon icon="lucide:lock"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:lock"></iconify-icon>
               </button>
-              <a href="#contact" class="btn-card-demo gold-glow" id="proj-demo-2">
+              <a href="#contact" class="btn-card-demo gold-glow" id="proj-demo-2" data-cursor="DEMO">
                 <span>Request Demo</span>
-                <iconify-icon icon="lucide:external-link"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:external-link"></iconify-icon>
               </a>
             </div>
 
@@ -415,7 +387,7 @@
           </article>
 
           <!-- Project 2: RuangASN -->
-          <article class="project-bento-card tilt-card laser-border scroll-scale"
+          <article class="project-bento-card laser-border" data-project="ruangasn"
             style="--laser-color:#FF4D00; --laser-color2:#00F0FF;">
             <div class="shine"></div>
             <div class="browser-chrome">
@@ -425,10 +397,10 @@
                 <span class="dot green"></span>
               </div>
               <div class="browser-url-bar">
-                <iconify-icon icon="lucide:lock" class="url-lock-icon"></iconify-icon>
-                <span>https://ruangasn-tau.vercel.app/</span>
+                <iconify-icon aria-hidden="true" icon="lucide:lock" class="url-lock-icon"></iconify-icon>
+                <span>https://ruangasn.danur.web.id/</span>
               </div>
-              <iconify-icon icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:more-horizontal" class="browser-more-icon"></iconify-icon>
             </div>
 
             <div class="card-tag-row">
@@ -438,29 +410,31 @@
             <div class="card-content-wrap">
               <h3 class="card-title glitch-text" data-text="RuangASN">RuangASN</h3>
               <p class="card-desc">
-                Platform persiapan seleksi ASN dengan materi, latihan TWK/TIU/TKP, dan simulasi tryout 110 soal dalam 100 menit.
+                Platform persiapan seleksi ASN dengan informasi formasi, latihan SKD (TWK/TIU/TKP) dan SKB, simulasi CAT 110 soal, serta Pusat Latihan Psikotes.
               </p>
               <div class="tech-pills-row">
-                <span class="tech-pill"><iconify-icon icon="logos:javascript"></iconify-icon> JavaScript</span>
-                <span class="tech-pill"><iconify-icon icon="logos:postgresql"></iconify-icon> PostgreSQL (Prisma Postgres)</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:javascript"></iconify-icon> JavaScript</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:vitejs"></iconify-icon> Vite</span>
+                <span class="tech-pill"><iconify-icon aria-hidden="true" icon="logos:postgresql"></iconify-icon> PostgreSQL</span>
+                <span class="tech-pill">Prisma ORM</span>
               </div>
             </div>
 
-            <div class="mockup-frame ruangasn-screenshot">
-              <img src="assets/ruangasn-home.jpg" width="1280" height="700" loading="lazy" decoding="async"
-                alt="Beranda RuangASN dengan judul Asah Kemampuan dan panel formasi CPNS.">
+            <div class="mockup-frame ruangasn-screenshot" data-cursor="VIEW" data-preview>
+              <img draggable="false" src="assets/ruangasn-home.jpg" width="1280" height="760" loading="lazy" decoding="async"
+                alt="Tangkapan layar beranda publik RuangASN: Kenali peluangmu. Siapkan langkahmu, navigasi latihan dan panel formasi CPNS.">
             </div>
 
             <div class="card-btn-row">
               <button type="button" disabled class="btn-card-disabled" id="proj-code-4"
                 title="Repositori proyek ini bersifat privat">
                 <span>Private Repo</span>
-                <iconify-icon icon="lucide:lock"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:lock"></iconify-icon>
               </button>
-              <a href="https://ruangasn-tau.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn-card-demo orange-glow" id="proj-demo-4">
+              <a href="https://ruangasn.danur.web.id/" target="_blank" rel="noopener noreferrer"
+                class="btn-card-demo orange-glow" id="proj-demo-4" data-cursor="LIVE">
                 <span>Lihat Website</span>
-                <iconify-icon icon="lucide:external-link"></iconify-icon>
+                <iconify-icon aria-hidden="true" icon="lucide:external-link"></iconify-icon>
               </a>
             </div>
 
@@ -470,22 +444,24 @@
       </div>
     </section>
 
+    <span class="sr-only" id="project-announcement" aria-live="polite"></span>
     <!-- Credentials & Journey Section -->
     <section id="experience" class="credentials-section">
       <div class="credentials-tape" aria-hidden="true">
         <div class="credentials-tape-text scroll-translate-x" data-speed="1.5">
-          SYSTEM INITIALIZED /// CREDENTIALS VERIFIED /// S1 Teknik Informatika /// SYSTEM INITIALIZED /// CREDENTIALS VERIFIED
+          SYSTEM INITIALIZED /// LEARNING JOURNEY /// S1 Teknik Informatika /// SYSTEM INITIALIZED /// LEARNING JOURNEY
           ///
         </div>
       </div>
 
       <div class="section-container">
+        <h2 class="print-section-title">Pengalaman &amp; Pendidikan</h2>
         <div class="credentials-grid">
           <!-- Experience Card -->
           <div class="tilt-card credential-card scroll-scale">
             <div class="shine"></div>
             <div class="card-ghost-icon" aria-hidden="true">
-              <iconify-icon icon="lucide:briefcase"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:briefcase"></iconify-icon>
             </div>
             <div class="cred-category cyan-text">Experience</div>
             <h3 class="cred-title">BPS Pemalang</h3>
@@ -502,15 +478,14 @@
           <div class="tilt-card credential-card gold-border scroll-scale" style="transition-delay: 100ms">
             <div class="shine"></div>
             <div class="card-ghost-icon gold-text" aria-hidden="true">
-              <iconify-icon icon="lucide:graduation-cap"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:graduation-cap"></iconify-icon>
             </div>
             <div class="cred-category gold-text">Academic</div>
             <h3 class="cred-title">S1 Teknik Informatika</h3>
             <div class="cred-place">Institut Widya Pratama Pekalongan</div>
             <div class="cred-date">2021 – 2025</div>
             <p class="cred-body">
-              Fokus pada rekayasa perangkat lunak web, arsitektur database, dan algoritma cerdas. Mempertahankan
-              konsistensi akademik tinggi sepanjang perkuliahan.
+              Fokus pada pengembangan perangkat lunak web, pengelolaan database, dan pemecahan masalah.
             </p>
           </div>
 
@@ -518,14 +493,14 @@
           <div class="tilt-card credential-card scroll-scale" style="transition-delay: 200ms">
             <div class="shine"></div>
             <div class="card-ghost-icon orange-text" aria-hidden="true">
-              <iconify-icon icon="lucide:award"></iconify-icon>
+              <iconify-icon aria-hidden="true" icon="lucide:award"></iconify-icon>
             </div>
             <div class="cred-category orange-text">Certifications</div>
             <h3 class="cred-title">Kompetensi</h3>
             <div class="cert-list">
               <div class="cert-item">
                 <div class="cert-icon-box orange-box">
-                  <iconify-icon icon="lucide:network"></iconify-icon>
+                  <iconify-icon aria-hidden="true" icon="lucide:network"></iconify-icon>
                 </div>
                 <div>
                   <h4 class="cert-name">CCNA v7</h4>
@@ -534,7 +509,7 @@
               </div>
               <div class="cert-item">
                 <div class="cert-icon-box cyan-box">
-                  <iconify-icon icon="lucide:shield-check"></iconify-icon>
+                  <iconify-icon aria-hidden="true" icon="lucide:shield-check"></iconify-icon>
                 </div>
                 <div>
                   <h4 class="cert-name">BNSP TKJ</h4>
@@ -547,56 +522,40 @@
       </div>
     </section>
 
-    <!-- Contact & Footer Strip -->
-    <footer id="contact" class="site-footer">
-      <div class="footer-soundwave" aria-hidden="true">
-        <div class="f-bar"></div>
-        <div class="f-bar"></div>
-        <div class="f-bar"></div>
-        <div class="f-bar orange-bar"></div>
-        <div class="f-bar"></div>
-        <div class="f-bar cyan-bar"></div>
-        <div class="f-bar"></div>
-      </div>
+    </main>
 
-      <div class="sticker sticker-footer scroll-rotate" style="--r:-5deg" data-speed="0.1" aria-hidden="true">
-        CODE FLOWS LIKE WATER
-      </div>
-
+    <!-- Contact finale: a live signal, quiet invitation to connect. -->
+    <footer id="contact" class="site-footer footer-finale">
       <div class="section-container footer-inner">
-        <h2 class="footer-title glitch-text scroll-parallax" data-speed="0.05" data-text="Code Flows Like Water">
-          Code Flows Like Water
-        </h2>
-
-        <p class="footer-sub">
-          Terbuka untuk posisi Web Developer, Fullstack Engineer, atau kolaborasi proyek digital inovatif.
-        </p>
-
-        <div class="footer-social-links">
-          <a href="mailto:danuranggana9@gmail.com" class="social-btn" title="Email: danuranggana9@gmail.com">
-            <iconify-icon icon="lucide:mail"></iconify-icon>
-            <span>Email</span>
-          </a>
-          <a href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener noreferrer" class="social-btn"
-            title="LinkedIn: Danu Ranggana">
-            <iconify-icon icon="lucide:linkedin"></iconify-icon>
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://github.com/DanU-R" target="_blank" rel="noopener noreferrer" class="social-btn"
-            title="GitHub: DanU-R">
-            <iconify-icon icon="lucide:github"></iconify-icon>
-            <span>GitHub</span>
-          </a>
-          <a href="https://wa.me/6289501927317" target="_blank" rel="noopener noreferrer" class="social-btn"
-            title="WhatsApp: +62 895-0192-7317">
-            <iconify-icon icon="lucide:message-circle"></iconify-icon>
-            <span>WhatsApp</span>
-          </a>
+        <div class="finale-meta"><span><i></i> END OF TRANSMISSION / 04</span><span>CONTACT CHANNEL · OPEN</span></div>
+        <div class="finale-layout">
+          <div class="finale-copy">
+            <p class="finale-kicker">FROM IDEA TO EXECUTION <span aria-hidden="true">///</span></p>
+            <h2 class="footer-title"><span>CODE FLOWS</span><br><span class="finale-outline">LIKE WATER.</span></h2>
+            <p class="footer-sub">Terbuka untuk posisi Web Developer, Fullstack Engineer, atau kolaborasi proyek digital inovatif.</p>
+            <a href="mailto:danuranggana9@gmail.com" class="finale-contact" data-cursor="CONNECT"><span>LET'S CONNECT</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="finale-signal" data-finale-wave aria-hidden="true">
+            <div class="finale-signal-top"><span>DR / SIGNAL FIELD</span><span><i></i> IN FLOW</span></div>
+            <svg viewBox="0 0 640 270" class="finale-wave" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="flow-ink" x1="0%" x2="100%"><stop offset="0%" stop-color="#ff6b2e"/><stop offset="55%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#c5fbff"/></linearGradient></defs>
+              <g stroke="#527273" stroke-width=".6" opacity=".44"><path d="M0 50H640M0 100H640M0 135H640M0 170H640M0 220H640M80 0V270M160 0V270M240 0V270M320 0V270M400 0V270M480 0V270M560 0V270" stroke-dasharray="3 6"/><circle cx="320" cy="135" r="93"/><circle cx="320" cy="135" r="122" stroke-dasharray="3 9"/></g>
+              <path class="flow-trail flow-trail-a" data-wave-trail-a d="M0 135Q80 35 160 135T320 135T480 135T640 135" stroke="#12a0b5" stroke-width="1"/>
+              <path class="flow-trail flow-trail-b" data-wave-trail-b d="M0 135Q80 235 160 135T320 135T480 135T640 135" stroke="#ff6b2e" stroke-width="1"/>
+              <path class="flow-main" data-wave-main d="M0 135Q80 75 160 135T320 135T480 135T640 135" stroke="url(#flow-ink)" stroke-width="3"/>
+              <path class="flow-pulse" data-wave-pulse d="M0 135Q80 75 160 135T320 135T480 135T640 135" stroke="#f4ffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 680"/>
+              <circle class="flow-point" data-wave-point cx="320" cy="135" r="6" fill="#00f0ff" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+            <div class="finale-signal-bottom"><span>01 / IDEATE — BUILD — ITERATE</span><span>MOVE TO TRACE <b>↗</b></span></div>
+          </div>
         </div>
-
-        <p class="copyright-text">
-          &copy; 2026 Danu Ranggana · Pemalang, Jawa Tengah · Living Portfolio &amp; Interactive Resume.
-        </p>
+        <div class="finale-links" aria-label="Kontak dan profil">
+          <a href="mailto:danuranggana9@gmail.com" class="finale-link"><span>01 / EMAIL</span><strong>danuranggana9@gmail.com</strong><b aria-hidden="true">↗</b></a>
+          <a href="https://linkedin.com/in/danuranggana" target="_blank" rel="noopener noreferrer" class="finale-link"><span>02 / LINKEDIN</span><strong>LinkedIn</strong><b aria-hidden="true">↗</b></a>
+          <a href="https://github.com/DanU-R" target="_blank" rel="noopener noreferrer" class="finale-link"><span>03 / GITHUB</span><strong>DanU-R</strong><b aria-hidden="true">↗</b></a>
+          <a href="https://wa.me/6289501927317" target="_blank" rel="noopener noreferrer" class="finale-link"><span>04 / WHATSAPP</span><strong>WhatsApp</strong><b aria-hidden="true">↗</b></a>
+        </div>
+        <div class="finale-signoff"><span>&copy; 2026 Danu Ranggana · Pemalang, Jawa Tengah</span><span>Living Portfolio &amp; Interactive Resume.</span><a href="#hero">BACK TO TOP ↑</a></div>
       </div>
     </footer>
   </div>
