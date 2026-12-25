@@ -122,6 +122,67 @@
     stage.querySelectorAll('[data-preview]').forEach(function(preview){preview.addEventListener('pointermove',function(e){if(!allowEffects()||e.pointerType!=='mouse')return;var r=preview.getBoundingClientRect();preview.style.setProperty('--preview-x',((e.clientX-r.left)/r.width*100)+'%');preview.style.setProperty('--preview-y',((e.clientY-r.top)/r.height*100)+'%');},{passive:true});});
   })();
 
+  // Tech Arsenal: route the selected physical-style port to the central readout.
+  (function initPatchbay(){
+    var board=document.querySelector('[data-patchbay]');
+    if(!board)return;
+    var surface=board.querySelector('[data-patch-board]'),inspector=board.querySelector('[data-patch-inspector]'),
+      ports=Array.from(board.querySelectorAll('[data-tech]')),wires=board.querySelector('[data-patch-wires]'),
+      svg=board.querySelector('[data-patch-traces]'),activeWire=board.querySelector('[data-patch-active-wire]'),
+      pulse=board.querySelector('[data-patch-pulse]'),links=Array.from(board.querySelectorAll('[data-arsenal-project]'));
+    if(!surface||!inspector||!ports.length||!wires||!svg||!activeWire||!pulse)return;
+    var current=ports[0],frame=0,paths=new Map(),ns='http://www.w3.org/2000/svg',compact=window.matchMedia('(max-width:900px)');
+    ports.forEach(function(port){var path=document.createElementNS(ns,'path');path.setAttribute('class','patch-wire');wires.appendChild(path);paths.set(port,path);port.disabled=false;});
+    board.classList.add('patch-ready');
+    function draw(){
+      frame=0;
+      var r=surface.getBoundingClientRect(),panel=inspector.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+      ports.forEach(function(port){
+        var pr=port.getBoundingClientRect(),left=port.closest('.patch-wing-left')!==null,
+          x=(left?pr.right:pr.left)-r.left,y=pr.top+pr.height/2-r.top,
+          tx=(left?panel.left:panel.right)-r.left,ty=panel.top+panel.height*.38-r.top,
+          sign=left?1:-1,step=Math.max(7,Math.min(24,Math.abs(tx-x)/2)),
+          bend=x+sign*step,join=tx-sign*8;
+        var d='M '+x+' '+y+' H '+bend+' L '+join+' '+ty+' H '+tx;
+        if(compact.matches){var bus=r.width/2,end=panel.bottom-r.top;d='M '+x+' '+y+' H '+bus;paths.get(port).setAttribute('d',d);d+=' V '+end;}else paths.get(port).setAttribute('d',d);
+        if(port===current){activeWire.setAttribute('d',d);pulse.setAttribute('d',d);}
+      });
+    }
+    function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
+    function select(port,announce){
+      if(!port||!paths.has(port))return;
+      var changed=port!==current;current=port;
+      var bank=port.closest('.patch-bank'),zone=bank.querySelector('h3').textContent,
+        name=port.querySelector('.patch-port-name').textContent,related=port.dataset.projects.split(' ').filter(Boolean);
+      board.dataset.zone=bank.className.match(/patch-bank-(\w+)/)[1];
+      ports.forEach(function(p){p.setAttribute('aria-pressed',String(p===port));});
+      board.querySelector('[data-patch-title]').textContent=name;
+      board.querySelector('[data-patch-detail]').textContent=port.dataset.detail;
+      board.querySelector('[data-patch-code]').textContent='PORT '+port.dataset.tech;
+      board.querySelector('[data-patch-zone]').textContent=zone;
+      board.querySelector('[data-patch-mark]').textContent=port.dataset.mark;
+      links.forEach(function(a){a.hidden=!related.includes(a.dataset.arsenalProject);});
+      board.querySelector('[data-patch-no-project]').hidden=related.length!==0;
+      if(changed&&!reducedMotion.matches){inspector.classList.remove('patch-lock');void inspector.offsetWidth;inspector.classList.add('patch-lock');}
+      if(announce)board.querySelector('[data-patch-announcement]').textContent=name+'. '+port.dataset.detail;
+      schedule();
+    }
+    ports.forEach(function(port,index){
+      port.addEventListener('pointerenter',function(e){if(allowEffects()&&e.pointerType==='mouse')select(port,false);});
+      port.addEventListener('focus',function(){select(port,true);});
+      port.addEventListener('click',function(){select(port,true);});
+      port.addEventListener('keydown',function(e){var key=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(key))return;e.preventDefault();var next=key==='Home'?0:key==='End'?ports.length-1:(index+(key==='ArrowLeft'||key==='ArrowUp'?-1:1)+ports.length)%ports.length;ports[next].focus();});
+    });
+    links.forEach(function(link){link.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var tab=document.querySelector('.project-tab[data-project-select="'+link.dataset.arsenalProject+'"]');if(tab)tab.click();});});
+    if('ResizeObserver' in window)new ResizeObserver(schedule).observe(surface);
+    window.addEventListener('resize',schedule,{passive:true});
+    window.addEventListener('scroll',function(){if(compact.matches){var r=surface.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)schedule();}},{passive:true});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
+    select(current,false);
+  })();
+
   // 3. 3D Perspective Tilt Cards with Dynamic Specular Glare
   (function initTilt() {
     if (!allowEffects()) return;

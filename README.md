@@ -25,6 +25,7 @@ Buka `http://localhost:8000/`. Situs produksi yang digunakan adalah [portofolio.
 
 - Controlled Chaos: gaya neon gelap eksperimental dari portofolio awal, dengan cursor responsif berlabel, kontrol magnetik visual, orbit interaktif SVG, dan project switchboard sinkron dengan sapuan sinyal serta pengungkapan konten berlapis. Ukuran area proyek tetap stabil saat berganti karya.
 - Perangkat sentuh menggunakan tombol dan swipe proyek; cursor, efek magnetik dan gerak terus-menerus dinonaktifkan untuk perangkat sentuh atau preferensi reduced motion. Tanpa JavaScript, kedua karya tetap dapat dibaca dan tautan berfungsi.
+- Tech Arsenal memakai circuit patchbay: 21 teknologi di 4 zona; hover, fokus, tap atau tombol panah menyalakan jalur dan menampilkan konteks singkat. Tautan proyek hanya tersedia untuk teknologi yang terkonfirmasi di proyek. Semua nama teknologi tetap terbaca tanpa JavaScript dan pada CV.
 - Tombol **CV / Cetak** memanggil `window.print()`. CSS khusus cetak menyajikan CV berformat A4 dengan kontak, profil, pendidikan/pengalaman, proyek, dan teknologi. Pengguna memilih Save as PDF dari dialog browser.
 - Tautan kontak tersedia tanpa perlu formulir atau login.
 
