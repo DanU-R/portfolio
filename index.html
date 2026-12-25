@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" async></script>
   <script src="script.js" defer></script>
+  <script src="arcade.js" defer></script>
 </head>
 
 <body>
@@ -137,47 +138,52 @@
             </div>
           </div>
 
-          <!-- Right column: a genuinely interactive orbital project signal. -->
+          <!-- Interactive arcade cabinet, independent from Selected Work. -->
           <div class="hero-col-right">
-            <div class="signal-machine" data-signal="ruangasn" data-cursor="EXPLORE">
-              <div class="signal-chrome"><span><i></i> INTERACTIVE FIELD</span><span>DR / 02 SIGNALS</span></div>
-              <a class="signal-target" href="#work" data-signal-next data-cursor="SWITCH" aria-label="Jelajahi proyek">
-                <span class="signal-coordinate coord-a" aria-hidden="true">+ X</span><span class="signal-coordinate coord-b" aria-hidden="true">Y +</span>
-                <span class="signal-orbit-object" aria-hidden="true">
-                  <svg class="signal-svg" viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" fill="none">
-                    <defs><pattern id="signal-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="currentColor" stroke-width=".65" opacity=".22"/></pattern><radialGradient id="signal-glow"><stop offset="0" stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient><filter id="signal-halo" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-                    <circle cx="220" cy="210" r="167" stroke="currentColor" stroke-dasharray="1 11" stroke-width="2" opacity=".73"/>
-                    <circle cx="220" cy="210" r="140" fill="url(#signal-grid)" stroke="currentColor" opacity=".39"/>
-                    <circle cx="220" cy="210" r="137" fill="url(#signal-glow)"/>
-                    <path d="M23 210h394M220 19v382M79 69l282 282M361 69L79 351" stroke="currentColor" opacity=".24" stroke-dasharray="5 7"/>
-                    <g class="signal-ring ring-one"><ellipse cx="220" cy="210" rx="195" ry="82" transform="rotate(-28 220 210)" stroke="currentColor" opacity=".76" stroke-width="1.6" stroke-dasharray="130 10 4 8"/><circle cx="78" cy="303" r="6" fill="#ff4d00"/><circle cx="78" cy="303" r="14" stroke="#ff4d00" stroke-width="1.5" opacity=".7"/></g>
-                    <g class="signal-ring ring-two"><ellipse cx="220" cy="210" rx="176" ry="101" transform="rotate(56 220 210)" stroke="currentColor" stroke-width="1.3" opacity=".8" stroke-dasharray="20 4"/><circle cx="335" cy="340" r="5" fill="currentColor"/></g>
-                    <g class="signal-ring ring-three"><circle cx="220" cy="210" r="119" stroke="currentColor" stroke-width="2" stroke-dasharray="50 26 2 18" opacity=".76"/><path d="M220 82v17m0 222v17M92 210h17m222 0h17" stroke="#ff4d00" stroke-width="2"/></g>
-                    <g class="signal-shape signal-shape-ruang">
-                      <path d="M220 105 320 160 320 267 220 320 120 267 120 160Z" fill="currentColor" opacity=".08" stroke="currentColor" stroke-width="2"/>
-                      <path d="m220 105 100 55-100 54-100-54 100-55Zm0 109v106m100-160-100 54 100 53m-200-107 100 54-100 53m100-162v109" stroke="currentColor" stroke-width="2.3" opacity=".95"/>
-                      <path d="M220 137 285 175 285 250 220 288 155 250 155 175Z" stroke="#ff4d00" stroke-width="2" stroke-dasharray="6 5"/>
-                      <circle cx="220" cy="214" r="22" fill="currentColor" opacity=".52" filter="url(#signal-halo)"/><circle cx="220" cy="214" r="9" fill="#ff4d00" stroke="#fff" stroke-width="1.5"/>
-                      <path d="M205 214h30M220 199v30" stroke="#fff" stroke-width="1.2"/>
-                    </g>
-                    <g class="signal-shape signal-shape-temanten">
-                      <path d="M220 299 123 205c-71-79 23-145 97-69 74-76 168-10 97 69l-97 94Z" fill="currentColor" opacity=".08" stroke="currentColor" stroke-width="2.4"/>
-                      <path d="M220 299 148 187l72-51 72 51-72 112Zm0-163v163M123 205l97 27 97-27M148 187l144 0" stroke="currentColor" opacity=".75" stroke-width="1.7"/>
-                      <circle cx="220" cy="232" r="25" fill="currentColor" opacity=".35" filter="url(#signal-halo)"/><circle cx="220" cy="232" r="10" fill="#ff4d00" stroke="#fff" stroke-width="1.5"/>
-                    </g>
-                    <g stroke="currentColor" opacity=".8"><path d="M32 124h46m-46 0v21M408 296h-46m46 0v-21" stroke-width="1.3"/><rect x="26" y="118" width="10" height="10" fill="currentColor"/><rect x="402" y="290" width="10" height="10" fill="currentColor"/></g>
-                  </svg>
-                </span>
-                <span class="signal-reticle" aria-hidden="true"><span></span></span>
-                <span class="signal-callout">[ <span data-signal-action>EXPLORE PROJECTS</span> ]</span>
-              </a>
-              <div class="signal-readout"><div class="signal-id"><span class="readout-no" data-signal-number>02</span><div><span class="readout-meta">ACTIVE SIGNAL / PROJECT</span><strong data-signal-title>RuangASN</strong><small data-signal-stack>JavaScript / PostgreSQL / Prisma</small></div></div><a class="signal-jump" href="#work" data-open-project="ruangasn" data-cursor="VIEW">VIEW <span aria-hidden="true">↗</span></a></div>
-              <div class="signal-selectors" aria-label="Pilih sinyal proyek"><button type="button" data-project-select="temanten" aria-pressed="false"><span>01 /</span> TEMANTEN</button><button type="button" data-project-select="ruangasn" aria-pressed="true"><span>02 /</span> RUANGASN</button></div>
-              <span class="signal-side-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="chaos-sticker chaos-sticker-a" aria-hidden="true">HOVER // REACT</div>
+            <section class="arcade-cabinet" data-arcade aria-labelledby="arcade-title">
+              <div class="arcade-chrome"><span><i></i> PLAYFIELD / 03 GAMES</span><span>DR. ARCADE / 001</span></div>
+              <div class="arcade-header"><div><span>INSERT NO COIN</span><h2 id="arcade-title">Code<span>cade</span></h2></div><span class="arcade-stamp" aria-hidden="true">PLAY<br>TEST<br>REPEAT</span></div>
+              <p class="arcade-fallback">Mini-game: Bug Blaster, Circuit Rush dan Byte Snake. Aktifkan JavaScript untuk bermain. <a href="#work">Jelajahi karya</a> tanpa perlu bermain.</p>
+              <div class="arcade-ui" hidden>
+                <div class="arcade-tabs" role="group" aria-label="Pilih game">
+                  <button type="button" data-game="blaster" data-cursor="PLAY" aria-pressed="true"><span>01</span> BUG BLASTER</button>
+                  <button type="button" data-game="circuit" data-cursor="PLAY" aria-pressed="false"><span>02</span> CIRCUIT RUSH</button>
+                  <button type="button" data-game="snake" data-cursor="PLAY" aria-pressed="false"><span>03</span> BYTE SNAKE</button>
+                </div>
+                <div class="arcade-hud" aria-label="Statistik permainan">
+                  <div><span data-arcade-stat-label>SKOR</span><strong data-arcade-score>000</strong></div>
+                  <div><span data-arcade-extra-label>NYAWA</span><strong data-arcade-extra>3</strong></div>
+                  <div><span>REKOR LOKAL</span><strong data-arcade-best>000</strong></div>
+                </div>
+                <div class="arcade-screen" data-arcade-screen>
+                  <canvas width="320" height="200" data-arcade-canvas tabindex="0" role="img" aria-label="Papan permainan Bug Blaster">Papan permainan arcade.</canvas>
+                  <div class="arcade-circuit" data-arcade-circuit hidden aria-label="Papan Circuit Rush. Putar sambungan menuju chip."></div>
+                  <div class="arcade-overlay" data-arcade-overlay>
+                    <span data-arcade-kicker>GAME / 01</span><strong data-arcade-message>BUG BLASTER</strong><small data-arcade-prompt>Tembak bug sebelum mencapai batas bawah.</small>
+                    <button type="button" data-arcade-overlay-start data-cursor="PLAY">MULAI <span aria-hidden="true">▶</span></button>
+                  </div>
+                </div>
+                <p class="arcade-rules" data-arcade-rules>← / → atau A / D untuk bergerak. Spasi untuk menembak.</p>
+                <div class="arcade-control-panel">
+                  <div class="arcade-keys" data-arcade-keys aria-label="Kontrol permainan">
+                    <button type="button" data-direction="left" aria-label="Kiri">←</button>
+                    <button type="button" data-direction="up" aria-label="Atas" hidden>↑</button>
+                    <button type="button" data-direction="down" aria-label="Bawah" hidden>↓</button>
+                    <button type="button" data-direction="right" aria-label="Kanan">→</button>
+                    <button type="button" class="arcade-fire" data-direction="fire" aria-label="Tembak">FIRE</button>
+                  </div>
+                  <div class="arcade-actions">
+                    <button type="button" data-arcade-toggle>MULAI</button>
+                    <button type="button" data-arcade-reset aria-label="Mulai ulang permainan">↻ ULANG</button>
+                  </div>
+                </div>
+                <span class="sr-only" data-arcade-announcement aria-live="polite"></span>
+              </div>
+              <div class="arcade-foot"><span>BUILT WITH JS / NO LIBRARIES</span><span>LOCAL HIGH SCORE</span></div>
+            </section>
+            <div class="chaos-sticker chaos-sticker-a" aria-hidden="true">PRESS START</div>
             <div class="chaos-sticker chaos-sticker-b" aria-hidden="true">CONTROLLED CHAOS</div>
-            <span class="signal-orbit-caption" aria-hidden="true">NEON FIELD / MOTION REACTIVITY</span>
+            <span class="signal-orbit-caption" aria-hidden="true">ARCADE / KEYBOARD + TOUCH</span>
           </div>
         </div>
       </div>

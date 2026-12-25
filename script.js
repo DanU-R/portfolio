@@ -78,9 +78,9 @@
   (function initProjectField(){
     var cards=Array.from(document.querySelectorAll('[data-project]'));
     var buttons=Array.from(document.querySelectorAll('[data-project-select]'));
-    var machine=document.querySelector('.signal-machine'),stage=document.querySelector('[data-project-stage]');
-    var title=document.querySelector('[data-signal-title]'),number=document.querySelector('[data-signal-number]'),stack=document.querySelector('[data-signal-stack]'),status=document.querySelector('[data-project-status]'),announce=document.querySelector('#project-announcement'),jump=document.querySelector('.signal-jump'),action=document.querySelector('[data-signal-action]');
-    if(cards.length!==2||!machine||!stage||!title||!number||!stack||!status||!jump||!action)return;
+    var stage=document.querySelector('[data-project-stage]');
+    var status=document.querySelector('[data-project-status]'),announce=document.querySelector('#project-announcement');
+    if(cards.length!==2||!stage||!status)return;
     var projects={ruangasn:{name:'RuangASN',n:'02',stack:'JavaScript / PostgreSQL / Prisma'},temanten:{name:'Temanten',n:'01',stack:'Next.js 14 / TypeScript / Drizzle'}},current='ruangasn',timer,initialized=false;
     function select(key,{silent=false}={}){
       if(!Object.hasOwn(projects,key))return;
@@ -90,35 +90,27 @@
       if(changed&&oldCard.contains(document.activeElement)){var target=stage.parentNode.querySelector('.project-tab[data-project-select='+key+']');if(target)target.focus({preventScroll:true});}
       current=key;initialized=true;var p=projects[key];
       clearTimeout(timer);
-      machine.classList.remove('signal-switching');stage.classList.remove('stage-rephase');
+      stage.classList.remove('stage-rephase');
       cards.forEach(function(card){var active=card.dataset.project===key;card.hidden=!active;card.inert=!active;card.setAttribute('aria-hidden',String(!active));card.classList.toggle('is-active',active);card.classList.remove('is-entering');});
       buttons.forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.projectSelect===key));});
-      machine.dataset.signal=key;stage.dataset.signal=key;
-      machine.querySelector('[data-signal-next]').setAttribute('aria-label','Ganti sinyal proyek. Saat ini '+p.name+'.');
-      title.textContent=p.name;number.textContent=p.n;stack.textContent=p.stack;status.textContent=p.n+' '+p.name.toUpperCase();jump.dataset.openProject=key;
+      stage.dataset.signal=key;status.textContent=p.n+' '+p.name.toUpperCase();
       if(changed&&!reducedMotion.matches){
         var activeCard=cards.find(function(c){return c.dataset.project===key;});
-        void stage.offsetWidth;void machine.offsetWidth;activeCard.classList.add('is-entering');machine.classList.add('signal-switching');stage.classList.add('stage-rephase');
-        timer=setTimeout(function(){activeCard.classList.remove('is-entering');machine.classList.remove('signal-switching');stage.classList.remove('stage-rephase');},720);
+        void stage.offsetWidth;activeCard.classList.add('is-entering');stage.classList.add('stage-rephase');
+        timer=setTimeout(function(){activeCard.classList.remove('is-entering');stage.classList.remove('stage-rephase');},720);
       }
       if(changed&&!silent&&announce)announce.textContent='Proyek '+p.name+' dipilih.';
     }
     document.documentElement.classList.add('js-chaos');
-    action.textContent='CLICK TO SWITCH SIGNAL';
     select(current,{silent:true});
     buttons.forEach(function(b){b.addEventListener('click',function(){select(b.dataset.projectSelect);});});
-    document.querySelector('[data-signal-next]').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();select(current==='ruangasn'?'temanten':'ruangasn');});
-    jump.addEventListener('click',function(){select(jump.dataset.openProject,{silent:true});});
     var start=null;
     stage.style.touchAction='pan-y pinch-zoom';
     stage.addEventListener('pointerdown',function(e){if((e.pointerType==='touch'||e.pointerType==='pen')&&!e.target.closest('a,button'))start={id:e.pointerId,x:e.clientX,y:e.clientY};});
     stage.addEventListener('pointerup',function(e){if(!start||e.pointerId!==start.id)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)select(current==='ruangasn'?'temanten':'ruangasn');});
     stage.addEventListener('pointercancel',function(){start=null;});
     document.querySelectorAll('.signal-selectors,.project-tabs').forEach(function(group){group.addEventListener('keydown',function(e){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;var list=Array.from(group.querySelectorAll('button')),i=list.indexOf(document.activeElement);if(i<0)return;e.preventDefault();var next=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowLeft'?-1:1)+list.length)%list.length;list[next].focus();select(list[next].dataset.projectSelect);});});
-    if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',function(){if(reducedMotion.matches){clearTimeout(timer);machine.classList.remove('signal-switching');stage.classList.remove('stage-rephase');cards.forEach(function(c){c.classList.remove('is-entering');});}});
-    var signal=document.querySelector('.signal-target');
-    signal.addEventListener('pointermove',function(e){if(!allowEffects()||e.pointerType!=='mouse')return;var r=signal.getBoundingClientRect();var nx=(e.clientX-r.left-r.width/2)/(r.width/2),ny=(e.clientY-r.top-r.height/2)/(r.height/2);machine.style.setProperty('--orbit-x',(nx*12)+'deg');machine.style.setProperty('--orbit-y',(-ny*10)+'deg');machine.style.setProperty('--trace-x',(nx*13)+'px');machine.style.setProperty('--trace-y',(ny*13)+'px');},{passive:true});
-    signal.addEventListener('pointerleave',function(){['--orbit-x','--orbit-y','--trace-x','--trace-y'].forEach(v=>machine.style.removeProperty(v));});
+    if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',function(){if(reducedMotion.matches){clearTimeout(timer);stage.classList.remove('stage-rephase');cards.forEach(function(c){c.classList.remove('is-entering');});}});
     stage.querySelectorAll('[data-preview]').forEach(function(preview){preview.addEventListener('pointermove',function(e){if(!allowEffects()||e.pointerType!=='mouse')return;var r=preview.getBoundingClientRect();preview.style.setProperty('--preview-x',((e.clientX-r.left)/r.width*100)+'%');preview.style.setProperty('--preview-y',((e.clientY-r.top)/r.height*100)+'%');},{passive:true});});
   })();
 
