@@ -21,7 +21,7 @@ Portofolio satu halaman yang kredibel, responsif, dan dapat dicetak sebagai CV A
 
 | Nama | Deskripsi | Stack | Akses |
 | --- | --- | --- | --- |
-| Temanten | Platform undangan pernikahan digital dengan tema, editor undangan, tautan tamu, dan pengelolaan RSVP; masih dalam pengembangan | Next.js 14, TypeScript, PostgreSQL, Drizzle ORM | Repositori privat; tombol Request Demo menuju kontak. Jangan menyatakan sudah live atau menyertakan domain yang belum diverifikasi. Mockup ilustrasi diberi label jelas. |
+| Temanten | Platform undangan pernikahan digital dengan 20 tema interaktif, Studio editor, tautan tamu, RSVP, dan dashboard klien; beta publik, pembayaran simulasi | Next.js 15, TypeScript, PostgreSQL, Drizzle ORM | [temanten.web.id](https://temanten.web.id/), repositori privat. Gunakan tangkapan layar aktual beranda publik tanpa data akun. |
 | RuangASN | Platform persiapan seleksi ASN: formasi, latihan SKD/SKB, CAT 110 soal, Pusat Latihan Psikotes | JavaScript, Vite, PostgreSQL, Prisma ORM | [ruangasn.danur.web.id](https://ruangasn.danur.web.id/), repositori privat. Gunakan tangkapan layar aktual beranda publik tanpa data akun. |
 
 Jangan menambahkan karya lain tanpa arahan pemilik. Hindari klaim pembayaran aktif, fungsi/fitur produksi yang belum terbukti, atau link ke repositori privat.

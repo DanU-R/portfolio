@@ -81,7 +81,7 @@
     var stage=document.querySelector('[data-project-stage]');
     var status=document.querySelector('[data-project-status]'),announce=document.querySelector('#project-announcement');
     if(cards.length!==2||!stage||!status)return;
-    var projects={ruangasn:{name:'RuangASN',n:'02',stack:'JavaScript / PostgreSQL / Prisma'},temanten:{name:'Temanten',n:'01',stack:'Next.js 14 / TypeScript / Drizzle'}},current='ruangasn',timer,initialized=false;
+    var projects={ruangasn:{name:'RuangASN',n:'02',stack:'JavaScript / PostgreSQL / Prisma'},temanten:{name:'Temanten',n:'01',stack:'Next.js 15 / TypeScript / Drizzle'}},current='temanten',timer,initialized=false;
     function select(key,{silent=false}={}){
       if(!Object.hasOwn(projects,key))return;
       var changed=key!==current;

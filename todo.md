@@ -49,3 +49,12 @@ Basis audit: commit `b09df74711b6c310350a243c4996e8cb240475ce`.
 - [x] Pemeriksaan ulang Chromium desktop/mobile/keyboard, fallback aset eksternal, gesture, reduced motion dan cetak A4.
 - [ ] Review pemilik atas salinan perubahan.
 - [ ] Push dan deploy hanya setelah disetujui; verifikasi publik setelah penayangan.
+
+## Pembaruan 31 Desember 2026 (basis 60c3865)
+
+- [x] Temanten kini beta publik: 20 tema dan Studio; pembayaran masih simulasi, repositori privat.
+- [x] Ganti ilustrasi konsep dengan tangkapan layar asli beranda, tombol website langsung, Next.js 15.
+- [x] Temanten tampil pertama, pembacaan teks glitch tidak berulang, dan CV memuat tautan dua proyek.
+- [x] Chromium 320/390/768/1440, perpindahan proyek, link, Tech Arsenal, no-JS, dan CV A4 satu halaman dengan kedua URL klik.
+- [x] Tambahkan Product Signal berisi fitur terukur dan tautan demo langsung, tanpa mengubah game atau identitas visual.
+- [x] Pemilik menyetujui push/deploy.
